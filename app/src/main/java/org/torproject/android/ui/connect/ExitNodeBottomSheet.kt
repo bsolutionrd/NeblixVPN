@@ -129,7 +129,18 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
             if (code.isEmpty()) holder.sub.text = getString(R.string.neblix_auto_best_route_sub)
             holder.current.visibility = if (isSelected) View.VISIBLE else View.GONE
             holder.itemView.setBackgroundResource(
-                if (isSelected) R.drawable.neblix_card_selected else R.drawable.neblix_card
+                if (isSelected) R.drawable.neblix_country_selected else R.drawable.neblix_country
+            )
+            holder.text.setTextColor(
+                androidx.core.content.ContextCompat.getColor(
+                    holder.itemView.context,
+                    if (isSelected) R.color.neblix_accent else R.color.neblix_text
+                )
+            )
+            holder.text.setTypeface(
+                null,
+                if (isSelected) android.graphics.Typeface.BOLD
+                else android.graphics.Typeface.NORMAL
             )
             holder.itemView.setOnClickListener {
                 selectedCode = code

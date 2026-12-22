@@ -25,8 +25,8 @@ kotlin {
 // versionName must match the GitHub release tag (v1.1.2 -> "1.1.2") so the
 // in-app update check compares against the real installed version, and
 // versionCode must never go down. Base 1799300200 was v1.1.0.
-val neblixVersionName = "1.1.2"
-val orbotBaseVersionCode = 1799300202
+val neblixVersionName = "1.1.3"
+val orbotBaseVersionCode = 1799300203
 
 configure<ApplicationExtension> {
     namespace = "org.torproject.android"
@@ -65,6 +65,20 @@ configure<ApplicationExtension> {
     testOptions { execution = "ANDROIDX_TEST_ORCHESTRATOR" }
 
     signingConfigs {
+        // NeblixVPN fixed signing: when CI provides the keystore through
+        // environment variables (from GitHub secrets), every published APK
+        // is signed with the same key and updates install in place. Without
+        // them (local builds) the default debug signing is used.
+        val neblixKeystoreFile = System.getenv("NEBLIX_KEYSTORE_FILE")
+        if (!neblixKeystoreFile.isNullOrBlank() && file(neblixKeystoreFile).exists()) {
+            create("neblixRelease") {
+                storeFile = file(neblixKeystoreFile)
+                storeType = "PKCS12"
+                storePassword = System.getenv("NEBLIX_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("NEBLIX_KEY_ALIAS")
+                keyPassword = System.getenv("NEBLIX_KEY_PASSWORD")
+            }
+        }
         create("release") {
             val keystorePropertiesFile = rootProject.file("keystore.properties")
             val keystoreProperties = Properties()
@@ -87,11 +101,13 @@ configure<ApplicationExtension> {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.txt"
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("neblixRelease")
+                ?: signingConfigs.getByName("release")
         }
         getByName("debug") {
             isDebuggable = true
             applicationIdSuffix = ".debug"
+            signingConfigs.findByName("neblixRelease")?.let { signingConfig = it }
         }
     }
 

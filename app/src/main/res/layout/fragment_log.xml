@@ -5,31 +5,29 @@
     android:layout_height="match_parent"
     android:background="@color/neblix_bg"
     android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="20dp"
-    android:paddingBottom="16dp">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/neblix_log_title"
         android:textColor="@color/neblix_text"
-        android:textSize="28sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:lineSpacingMultiplier="1.45"
         android:text="@string/neblix_log_sub"
         android:textColor="@color/neblix_text_secondary"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
@@ -37,6 +35,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/neblix_filter_all"
+            android:background="@drawable/neblix_chip_unselected"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="14dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="7dp"
+            android:textAllCaps="false"
+            android:textColor="@color/neblix_text_secondary"
+            android:textSize="13sp"
             app:cornerRadius="999dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -45,6 +57,20 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/neblix_filter_connection"
+            android:background="@drawable/neblix_chip_unselected"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="14dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="7dp"
+            android:textAllCaps="false"
+            android:textColor="@color/neblix_text_secondary"
+            android:textSize="13sp"
             app:cornerRadius="999dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -53,13 +79,27 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/neblix_filter_bridges"
+            android:background="@drawable/neblix_chip_unselected"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="14dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="7dp"
+            android:textAllCaps="false"
+            android:textColor="@color/neblix_text_secondary"
+            android:textSize="13sp"
             app:cornerRadius="999dp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
@@ -67,34 +107,56 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/neblix_card"
+android:background="@drawable/neblix_btn"
+                android:backgroundTint="@null"
+                android:fontFamily="sans-serif-medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="14dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="11dp"
+                android:textAllCaps="false"
+                android:textSize="15sp"
             android:text="@string/neblix_copy"
-            android:textColor="@color/neblix_accent"
-            app:cornerRadius="999dp"
-            app:strokeColor="@color/neblix_border"
-            app:strokeWidth="1dp" />
+            android:textColor="@color/neblix_text"
+            app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnClearLog"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/neblix_card"
+            android:background="@drawable/neblix_btn"
+                android:backgroundTint="@null"
+                android:fontFamily="sans-serif-medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="14dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="11dp"
+                android:textAllCaps="false"
+                android:textSize="15sp"
             android:text="@string/neblix_clear"
             android:textColor="@color/neblix_text"
-            app:cornerRadius="999dp"
-            app:strokeColor="@color/neblix_border"
-            app:strokeWidth="1dp" />
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:background="@drawable/neblix_card"
-        android:padding="14dp">
+        android:minHeight="220dp"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/logScroll"
@@ -105,19 +167,24 @@
                 android:id="@+id/tvLog"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
+                android:lineSpacingMultiplier="1.4"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
                 android:textColor="@color/neblix_text"
                 android:textIsSelectable="true"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
         </androidx.core.widget.NestedScrollView>
 
         <TextView
             android:id="@+id/tvLogEmpty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:layout_gravity="top|start"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
             android:text="@string/neblix_log_empty"
             android:textColor="@color/neblix_text_secondary"
+            android:textSize="14sp"
             android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

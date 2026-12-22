@@ -35,21 +35,20 @@
         android:id="@+id/appContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/neblix_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="14dp"
-        android:paddingTop="10dp"
+        android:paddingTop="12dp"
         android:paddingEnd="14dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="12dp"
         android:visibility="visible">
 
         <ImageView
             android:id="@+id/itemicon"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:importantForAccessibility="no"
-            android:padding="4dp"
+            android:padding="2dp"
             tools:src="@drawable/ic_neblix_apps" />
 
         <TextView
@@ -63,10 +62,11 @@
             android:focusable="true"
             android:singleLine="true"
             android:textColor="@color/neblix_text"
-            android:textSize="16sp"
+            android:textSize="15sp"
             tools:text="WhatsApp" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
+                style="@style/NeblixSwitch"
             android:id="@+id/itemcheck"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />

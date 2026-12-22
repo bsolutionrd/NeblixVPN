@@ -14,9 +14,17 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
+        android:layout_height="wrap_content"
         android:background="@color/neblix_surface"
+        android:minHeight="56dp"
+        app:itemActiveIndicatorStyle="@style/NeblixTabIndicator"
+        app:itemBackground="@drawable/neblix_tab_bg"
+        app:itemIconSize="22dp"
         app:itemIconTint="@color/bottom_nav_color"
+        app:itemPaddingTop="8dp"
+        app:itemPaddingBottom="10dp"
+        app:itemTextAppearanceActive="@style/NeblixTabLabelActive"
+        app:itemTextAppearanceInactive="@style/NeblixTabLabel"
         app:itemTextColor="@color/bottom_nav_color"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/main_bottom_nav" />

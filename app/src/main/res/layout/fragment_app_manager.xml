@@ -6,31 +6,32 @@
     android:layout_height="match_parent"
     android:background="@color/neblix_bg"
     android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="20dp">
+    android:paddingStart="16dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/neblix_apps_title"
         android:textColor="@color/neblix_text"
-        android:textSize="28sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:lineSpacingMultiplier="1.45"
         android:text="@string/neblix_apps_sub"
         android:textColor="@color/neblix_text_secondary"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:background="@drawable/neblix_surface"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/neblix_seg_container"
         android:orientation="horizontal"
         android:padding="4dp">
 
@@ -38,27 +39,55 @@
             android:id="@+id/btnAppsAll"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
+            android:background="@drawable/neblix_seg_active"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="6dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="10dp"
             android:text="@string/neblix_apps_all_phone"
-            app:cornerRadius="999dp" />
+            android:textAllCaps="false"
+            android:textColor="@color/neblix_bg"
+            android:textSize="14sp"
+            app:cornerRadius="9dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAppsChosen"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/neblix_seg_inactive"
+            android:backgroundTint="@null"
+            android:fontFamily="sans-serif-medium"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="6dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="10dp"
             android:text="@string/neblix_apps_only_chosen"
-            app:cornerRadius="999dp" />
+            android:textAllCaps="false"
+            android:textColor="@color/neblix_text_secondary"
+            android:textSize="14sp"
+            app:cornerRadius="9dp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
         android:layout_marginTop="14dp"
-        android:background="@drawable/neblix_card"
+        android:layout_marginEnd="2dp"
+        android:layout_marginBottom="10dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="16dp">
+        android:orientation="horizontal">
 
         <TextView
             android:layout_width="0dp"
@@ -72,8 +101,8 @@
             android:id="@+id/tvAppsCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/neblix_text"
-            android:textSize="17sp"
+            android:textColor="@color/neblix_accent"
+            android:textSize="14sp"
             android:textStyle="bold"
             tools:text="3 de 40" />
     </LinearLayout>
@@ -82,10 +111,9 @@
         android:id="@+id/cardAppsAll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:background="@drawable/neblix_card_selected"
+        android:background="@drawable/neblix_card"
         android:orientation="vertical"
-        android:padding="18dp"
+        android:padding="16dp"
         android:visibility="gone"
         tools:visibility="visible">
 
@@ -93,53 +121,66 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/neblix_apps_all_title"
-            android:textColor="@color/neblix_text"
-            android:textSize="17sp"
+            android:textColor="@color/neblix_accent"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:lineSpacingMultiplier="1.45"
             android:text="@string/neblix_apps_all_sub"
             android:textColor="@color/neblix_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/searchBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        app:boxBackgroundColor="@color/neblix_card"
+        android:layout_marginBottom="10dp"
+        app:boxBackgroundColor="@color/neblix_surface"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
         app:boxBackgroundMode="outline"
         app:boxStrokeColor="@color/neblix_border"
-        app:endIconDrawable="@drawable/ic_search"
-        app:endIconMode="custom"
         app:hintTextColor="@color/neblix_text_secondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/searchBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
             android:hint="@string/neblix_search_app"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:textSize="15sp"
             android:inputType="text"
             android:textColor="@color/neblix_text"
             android:textColorHint="@color/neblix_text_secondary" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <FrameLayout
+        android:id="@+id/appsListCard"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_marginBottom="16dp"
+        android:layout_weight="1"
+        android:background="@drawable/neblix_card"
+        android:clipToOutline="true">
 
         <GridView
             android:id="@+id/applistview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="8dp"
-            android:numColumns="1"
-            android:verticalSpacing="8dp" />
+            android:divider="@color/neblix_border"
+            android:dividerHeight="1dp"
+            android:numColumns="1" />
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -155,8 +196,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:padding="16dp"
             android:text="@string/neblix_app_not_found"
             android:textColor="@color/neblix_text_secondary"
+            android:textSize="14sp"
             android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

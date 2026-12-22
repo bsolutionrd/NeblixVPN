@@ -14,7 +14,6 @@ import androidx.preference.PreferenceManager
 import org.torproject.android.R
 import org.torproject.android.databinding.FragmentLogBinding
 import org.torproject.android.util.Prefs
-import org.torproject.android.util.showToast
 
 /**
  * NeblixVPN log tab over the existing service log (Prefs.getOrbotServiceLog),
@@ -50,7 +49,20 @@ class LogFragment : Fragment() {
             val clipboard =
                 requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("log", visibleLogText()))
-            requireContext().showToast(R.string.neblix_copied)
+            binding.btnCopyLog.text = getString(R.string.neblix_copied)
+            binding.btnCopyLog.setBackgroundResource(R.drawable.neblix_btn_filled)
+            binding.btnCopyLog.setTextColor(
+                ContextCompat.getColor(requireContext(), R.color.neblix_bg)
+            )
+            binding.btnCopyLog.postDelayed({
+                if (::binding.isInitialized) {
+                    binding.btnCopyLog.text = getString(R.string.neblix_copy)
+                    binding.btnCopyLog.setBackgroundResource(R.drawable.neblix_btn)
+                    binding.btnCopyLog.setTextColor(
+                        ContextCompat.getColor(requireContext(), R.color.neblix_text)
+                    )
+                }
+            }, 1600)
         }
         binding.btnClearLog.setOnClickListener {
             Prefs.orbotServiceLogClear()
@@ -97,18 +109,19 @@ class LogFragment : Fragment() {
 
     private fun renderLog() {
         if (!::binding.isInitialized) return
-        val accent = ContextCompat.getColor(requireContext(), R.color.neblix_accent)
-        val card = ContextCompat.getColor(requireContext(), R.color.neblix_card)
         val bg = ContextCompat.getColor(requireContext(), R.color.neblix_bg)
-        val text = ContextCompat.getColor(requireContext(), R.color.neblix_text)
+        val muted = ContextCompat.getColor(requireContext(), R.color.neblix_text_secondary)
         listOf(
             binding.chipAll to Filter.ALL,
             binding.chipConnection to Filter.CONNECTION,
             binding.chipBridges to Filter.BRIDGES
         ).forEach { (chip, f) ->
             val selected = filter == f
-            chip.setBackgroundColor(if (selected) accent else card)
-            chip.setTextColor(if (selected) bg else text)
+            chip.setBackgroundResource(
+                if (selected) R.drawable.neblix_chip_selected
+                else R.drawable.neblix_chip_unselected
+            )
+            chip.setTextColor(if (selected) bg else muted)
         }
         val visible = visibleLogText()
         binding.tvLog.text = visible

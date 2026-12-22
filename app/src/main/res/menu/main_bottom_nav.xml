@@ -12,6 +12,6 @@
         android:icon="@drawable/ic_neblix_log"
         android:title="@string/neblix_tab_log" />
     <item android:id="@+id/neblixSettingsFragment"
-        android:icon="@drawable/ic_settings_gear"
+        android:icon="@drawable/ic_neblix_settings"
         android:title="@string/neblix_tab_settings" />
 </menu>

@@ -403,6 +403,7 @@
     <string name="neblix_search_country">Buscar país...</string>
     <string name="neblix_close">Cerrar</string>
     <string name="neblix_auto_best_route">Automático (mejor ruta)</string>
+    <string name="neblix_auto_short">Automático</string>
     <string name="neblix_auto_best_route_sub">Elegimos la mejor salida por ti</string>
     <string name="neblix_current">Actual</string>
     <string name="neblix_country_not_found">No encontramos ese país.</string>
@@ -469,6 +470,7 @@
     <string name="neblix_setting_advanced">Ajustes avanzados</string>
     <string name="neblix_setting_more">Más funciones</string>
     <string name="neblix_about_title">Acerca de NeblixVPN</string>
+    <string name="neblix_about_full">VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción. Fork de código abierto de Orbot (licencia BSD de 3 cláusulas, The Guardian Project).</string>
     <string name="neblix_about_credit">NeblixVPN es un fork de código abierto de Orbot, creado por Nathan Freitas / The Guardian Project, bajo la licencia BSD de 3 cláusulas.</string>
     <string name="neblix_setting_updates">Avisarme de actualizaciones</string>
     <string name="neblix_setting_updates_sub">Te avisa con una notificación cuando salga una versión nueva.</string>

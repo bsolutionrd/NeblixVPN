@@ -85,17 +85,6 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 searchQuery.value = s?.toString().orEmpty()
-                if (s?.isEmpty() == true) {
-                    binding.searchBarLayout.endIconMode = TextInputLayout.END_ICON_CUSTOM
-                    binding.searchBarLayout.endIconDrawable = ResourcesCompat.getDrawable(
-                        resources, R.drawable.ic_search, null
-                    )
-                } else {
-                    binding.searchBarLayout.endIconMode = TextInputLayout.END_ICON_CLEAR_TEXT
-                    binding.searchBarLayout.endIconDrawable = ResourcesCompat.getDrawable(
-                        resources, R.drawable.ic_close, null
-                    )
-                }
             }
 
             override fun afterTextChanged(s: Editable?) {}
@@ -148,14 +137,18 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
         val accent = ContextCompat.getColor(requireContext(), R.color.neblix_accent)
         val card = ContextCompat.getColor(requireContext(), R.color.neblix_card)
         val bg = ContextCompat.getColor(requireContext(), R.color.neblix_bg)
-        val text = ContextCompat.getColor(requireContext(), R.color.neblix_text)
-        binding.btnAppsAll.setBackgroundColor(if (allPhoneMode) accent else card)
-        binding.btnAppsAll.setTextColor(if (allPhoneMode) bg else text)
-        binding.btnAppsChosen.setBackgroundColor(if (allPhoneMode) card else accent)
-        binding.btnAppsChosen.setTextColor(if (allPhoneMode) text else bg)
+        val muted = ContextCompat.getColor(requireContext(), R.color.neblix_text_secondary)
+        binding.btnAppsAll.setBackgroundResource(
+            if (allPhoneMode) R.drawable.neblix_seg_active else R.drawable.neblix_seg_inactive
+        )
+        binding.btnAppsAll.setTextColor(if (allPhoneMode) bg else muted)
+        binding.btnAppsChosen.setBackgroundResource(
+            if (allPhoneMode) R.drawable.neblix_seg_inactive else R.drawable.neblix_seg_active
+        )
+        binding.btnAppsChosen.setTextColor(if (allPhoneMode) muted else bg)
         binding.cardAppsAll.visibility = if (allPhoneMode) View.VISIBLE else View.GONE
         binding.searchBarLayout.visibility = if (allPhoneMode) View.GONE else View.VISIBLE
-        binding.applistview.visibility = if (allPhoneMode) View.GONE else View.VISIBLE
+        binding.appsListCard.visibility = if (allPhoneMode) View.GONE else View.VISIBLE
         if (allPhoneMode) binding.tvAppsNotFound.visibility = View.GONE
     }
 

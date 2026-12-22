@@ -145,7 +145,14 @@ class BridgesFragment : Fragment() {
 
     private fun markOption(view: TextView, selected: Boolean) {
         view.setBackgroundResource(
-            if (selected) R.drawable.neblix_card_selected else R.drawable.neblix_card
+            if (selected) R.drawable.neblix_option_selected else R.drawable.neblix_option
+        )
+        view.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            if (selected) R.drawable.neblix_radio_on else R.drawable.neblix_radio_off, 0, 0, 0
+        )
+        view.setTypeface(
+            null,
+            if (selected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL
         )
     }
 }

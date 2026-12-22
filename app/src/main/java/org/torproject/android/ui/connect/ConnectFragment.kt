@@ -86,12 +86,14 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
                 }
             }
         }
-        binding.btnChangeLocation.setOnClickListener {
+        val openPicker = View.OnClickListener {
             ExitNodeBottomSheet().show(
                 requireActivity().supportFragmentManager,
                 "ExitNodeBottomSheet"
             )
         }
+        binding.locRow.setOnClickListener(openPicker)
+        binding.btnChangeLocationOn.setOnClickListener(openPicker)
         updateLocationLabel()
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -244,17 +246,15 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         } catch (_: Throwable) {
             code.uppercase(Locale.ROOT)
         }
-        return try {
-            Regionalization.getFlagEmojiForCountryCode(code.uppercase(Locale.ROOT)) + " " + name
-        } catch (_: Throwable) {
-            name
-        }
+        return name
     }
 
     private fun updateLocationLabel() {
         if (!::binding.isInitialized) return
         binding.tvLocation.text = exitCountryLabel()
-        binding.tvExitCountry.text = exitCountryLabel()
+        binding.tvExitCountry.text =
+            if (selectedExitCode().isEmpty()) getString(R.string.neblix_auto_short)
+            else exitCountryLabel()
     }
 
     private fun setConnectButton(on: Boolean, connecting: Boolean) {
@@ -264,23 +264,43 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             else -> getString(R.string.neblix_connect)
         }
         binding.btnConnect.setBackgroundResource(
-            if (on || connecting) R.drawable.neblix_circle_on else R.drawable.neblix_circle_off
+            when {
+                on -> R.drawable.neblix_circle_on
+                connecting -> R.drawable.neblix_circle_connecting
+                else -> R.drawable.neblix_circle_off
+            }
         )
         binding.btnConnect.iconTint = ContextCompat.getColorStateList(
             requireContext(),
-            if (on || connecting) R.color.neblix_bg else R.color.neblix_accent
+            if (on) R.color.neblix_bg else R.color.neblix_accent
         )
         binding.btnConnect.setTextColor(
             ContextCompat.getColor(
                 requireContext(),
-                if (on || connecting) R.color.neblix_bg else R.color.neblix_text
+                if (on) R.color.neblix_bg else R.color.neblix_text
             )
         )
+        binding.statusPill.setBackgroundResource(
+            if (on) R.drawable.neblix_pill_on else R.drawable.neblix_pill
+        )
+        binding.statusDot.setBackgroundResource(
+            when {
+                on -> R.drawable.neblix_dot_on
+                connecting -> R.drawable.neblix_dot_connecting
+                else -> R.drawable.neblix_dot_off
+            }
+        )
+        binding.tvTitle.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (on) R.color.neblix_accent else R.color.neblix_text
+            )
+        )
+        binding.cardExit.visibility = if (on) View.VISIBLE else View.GONE
+        binding.offStack.visibility = if (on) View.GONE else View.VISIBLE
     }
 
     private fun doLayoutNoInternet() {
-        binding.progressBar.visibility = View.INVISIBLE
-        binding.cardExit.visibility = View.GONE
         binding.tvTitle.text = getString(R.string.neblix_no_internet)
         binding.tvSubtitle.text = getString(R.string.neblix_sub_no_internet)
         setConnectButton(on = false, connecting = false)
@@ -289,8 +309,6 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
 
     fun doLayoutOn(context: Context = requireContext()) {
         if (Prefs.smartConnect) Prefs.smartConnect = false
-        binding.progressBar.visibility = View.INVISIBLE
-        binding.cardExit.visibility = View.VISIBLE
         binding.tvTitle.text = context.getString(R.string.neblix_connected)
         binding.tvSubtitle.text = context.getString(R.string.neblix_sub_connected)
         setConnectButton(on = true, connecting = false)
@@ -301,8 +319,6 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     private fun doLayoutOff() {
         if (!::binding.isInitialized) return
         exitInfoRequestedForState = null
-        binding.progressBar.visibility = View.INVISIBLE
-        binding.cardExit.visibility = View.GONE
         binding.tvTitle.text = getString(R.string.neblix_disconnected)
         binding.tvSubtitle.text = getString(R.string.neblix_sub_disconnected)
         setConnectButton(on = false, connecting = false)
@@ -310,7 +326,6 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     }
 
     private fun doLayoutConnecting() {
-        binding.cardExit.visibility = View.GONE
         binding.tvTitle.text = getString(R.string.neblix_connecting)
         binding.tvSubtitle.text = getString(R.string.neblix_sub_connecting)
         setConnectButton(on = false, connecting = true)
@@ -318,11 +333,6 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
 
     private fun doLayoutStarting() {
         doLayoutConnecting()
-        with(binding.progressBar) {
-            visibility = View.VISIBLE
-            progress = (viewModel.uiState.value as? ConnectUiState.Starting)
-                ?.bootstrapPercent ?: 0
-        }
     }
 
     /**

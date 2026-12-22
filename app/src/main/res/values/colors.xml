@@ -7,6 +7,7 @@
     <color name="neblix_accent">#2DD4BF</color>
     <color name="neblix_text">#FFFFFF</color>
     <color name="neblix_text_secondary">#94A3B8</color>
+    <color name="neblix_dot_off">#64748B</color>
 
     <!-- Legacy names remapped to the NeblixVPN palette -->
     <color name="panel_background_main">#94A3B8</color>
