@@ -146,6 +146,39 @@ configure<ApplicationExtension> {
 
 }
 
+
+// NeblixVPN ad blocking: apply the versioned patch to the hev submodule
+// before the native build. Idempotent; fails if the patch no longer applies.
+val applyHevBlocklistPatch = tasks.register("applyHevBlocklistPatch") {
+    description = "Apply patches/hev-blocklist.patch to the hev-socks5-tunnel submodule"
+    val patchFile = rootProject.file("patches/hev-blocklist.patch")
+    val submoduleDir = layout.projectDirectory.dir("src/main/jni/hev-socks5-tunnel").asFile
+    inputs.file(patchFile)
+    doLast {
+        fun gitApply(vararg args: String): Int {
+            val cmd = listOf("git", "-C", submoduleDir.absolutePath, "apply") +
+                args.toList() + patchFile.absolutePath
+            return ProcessBuilder(cmd).inheritIO().start().waitFor()
+        }
+        when {
+            gitApply("--reverse", "--check") == 0 ->
+                logger.lifecycle("hev blocklist patch already applied")
+            gitApply("--check") == 0 -> {
+                check(gitApply() == 0) { "Failed to apply hev blocklist patch" }
+                logger.lifecycle("Applied hev blocklist patch")
+            }
+            else -> error(
+                "patches/hev-blocklist.patch does not apply to the " +
+                    "hev-socks5-tunnel submodule; update the patch"
+            )
+        }
+    }
+}
+
+tasks.matching { it.name.startsWith("externalNativeBuild") }.configureEach {
+    dependsOn(applyHevBlocklistPatch)
+}
+
 val updateBuiltinBridges = tasks.register<UpdateBridgeConfig>("updateBuiltinBridges") {
     description =
         "Update built in bridge JSON from torproject and guardian project DNSTT endpoints, run before making release builds"

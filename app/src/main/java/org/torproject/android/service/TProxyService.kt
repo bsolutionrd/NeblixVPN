@@ -12,6 +12,8 @@ object TProxyService {
     external fun TProxyIsRunning(): Boolean
     @JvmStatic
     external fun TProxyGetStats(): LongArray?
+    @JvmStatic
+    external fun TProxyGetBlockedCount(): Long
 
     init {
         System.loadLibrary("hev-socks5-tunnel")

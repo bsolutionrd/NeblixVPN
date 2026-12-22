@@ -15,6 +15,12 @@ import kotlin.time.Duration.Companion.milliseconds
 
 object Prefs {
     private const val PREF_BRIDGES_LIST = "pref_bridges_list"
+    private const val PREF_BLOCK_ADS = "pref_block_ads"
+    private const val PREF_ADBLOCK_ALLOWLIST = "pref_adblock_allowlist"
+    private const val PREF_ADBLOCK_UPDATED_AT = "pref_adblock_updated_at"
+    private const val PREF_ADBLOCK_COUNT_DAY = "pref_adblock_count_day"
+    private const val PREF_ADBLOCK_COUNT_TODAY = "pref_adblock_count_today"
+    private const val PREF_ADBLOCK_COUNT_LAST_NATIVE = "pref_adblock_count_last_native"
     const val PREF_BRIDGE_COUNTRY = "pref_bridge_country"
     const val PREF_DEFAULT_LOCALE = "pref_default_locale"
     private const val PREF_DETECT_ROOT = "pref_detect_root"
@@ -125,6 +131,38 @@ object Prefs {
                 PREF_BRIDGES_LIST,
                 value.filter { it.isNotBlank() }.joinToString("\n") { it.trim() })
         }
+
+    /** NeblixVPN ad blocking, on by default. */
+    @JvmStatic
+    var blockAds: Boolean
+        get() = cr?.getPrefBoolean(PREF_BLOCK_ADS, true) ?: true
+        set(value) = cr?.putPref(PREF_BLOCK_ADS, value) ?: Unit
+
+    /** Domains the user allowed even though they are on the block list. */
+    var adBlockAllowlist: List<String>
+        get() = cr?.getPrefString(PREF_ADBLOCK_ALLOWLIST)
+            ?.split("\n")?.filter { it.isNotBlank() } ?: emptyList()
+        set(value) = cr?.putPref(
+            PREF_ADBLOCK_ALLOWLIST,
+            value.filter { it.isNotBlank() }.joinToString("\n")
+        ) ?: Unit
+
+    /** When the downloaded block list was last replaced (epoch millis). */
+    var adBlockListUpdatedAt: Long
+        get() = cr?.getPrefLong(PREF_ADBLOCK_UPDATED_AT) ?: 0L
+        set(value) = cr?.putPref(PREF_ADBLOCK_UPDATED_AT, value) ?: Unit
+
+    var adBlockCountDay: String
+        get() = cr?.getPrefString(PREF_ADBLOCK_COUNT_DAY) ?: ""
+        set(value) = cr?.putPref(PREF_ADBLOCK_COUNT_DAY, value) ?: Unit
+
+    var adBlockCountToday: Long
+        get() = cr?.getPrefLong(PREF_ADBLOCK_COUNT_TODAY) ?: 0L
+        set(value) = cr?.putPref(PREF_ADBLOCK_COUNT_TODAY, value) ?: Unit
+
+    var adBlockCountLastNative: Long
+        get() = cr?.getPrefLong(PREF_ADBLOCK_COUNT_LAST_NATIVE) ?: 0L
+        set(value) = cr?.putPref(PREF_ADBLOCK_COUNT_LAST_NATIVE, value) ?: Unit
 
     var bridgeCountry: String?
         get() = cr?.getPrefString(PREF_BRIDGE_COUNTRY)

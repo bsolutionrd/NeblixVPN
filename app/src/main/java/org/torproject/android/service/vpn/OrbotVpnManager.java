@@ -34,6 +34,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.torproject.android.service.AdBlockListManager;
 import org.torproject.android.service.Notifications;
 import org.torproject.android.service.OrbotService;
 import org.torproject.android.service.TProxyService;
@@ -188,6 +189,13 @@ public class OrbotVpnManager {
                 "  network: 240.0.0.0\n" +
                 "  netmask: 240.0.0.0\n" +
                 "  cache-size: 10000\n";
+
+        // NeblixVPN ad blocking: local domain lists for the fake DNS.
+        File[] adBlockLists = AdBlockListManager.prepareForVpn(mService);
+        if (adBlockLists != null) {
+            tproxy_conf += "  blocklist-file: " + adBlockLists[0].getAbsolutePath() + "\n" +
+                    "  allowlist-file: " + adBlockLists[1].getAbsolutePath() + "\n";
+        }
 
         // TODO handle socks username and password here
 

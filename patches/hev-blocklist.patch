@@ -1,0 +1,408 @@
+diff --git a/src/hev-config.c b/src/hev-config.c
+index 692dbdb..1743773 100644
+--- a/src/hev-config.c
++++ b/src/hev-config.c
+@@ -40,6 +40,8 @@ static int mapdns_port;
+ static int mapdns_network;
+ static int mapdns_netmask;
+ static int mapdns_cache_size;
++static char mapdns_blocklist_file[1024];
++static char mapdns_allowlist_file[1024];
+ 
+ static char log_file[1024];
+ static char pid_file[1024];
+@@ -360,6 +362,10 @@ hev_config_parse_mapdns (yaml_document_t *doc, yaml_node_t *base)
+             inet_pton (AF_INET, value, &mapdns_netmask);
+         else if (0 == strcmp (key, "cache-size"))
+             mapdns_cache_size = strtoul (value, NULL, 10);
++        else if (0 == strcmp (key, "blocklist-file"))
++            strncpy (mapdns_blocklist_file, value, 1024 - 1);
++        else if (0 == strcmp (key, "allowlist-file"))
++            strncpy (mapdns_allowlist_file, value, 1024 - 1);
+     }
+ 
+     mapdns_network = ntohl (mapdns_network);
+@@ -553,6 +559,8 @@ hev_config_reset (void)
+     mapdns_network = 0;
+     mapdns_netmask = 0;
+     mapdns_cache_size = 0;
++    memset (mapdns_blocklist_file, 0, sizeof (mapdns_blocklist_file));
++    memset (mapdns_allowlist_file, 0, sizeof (mapdns_allowlist_file));
+ 
+     max_session_count = 0;
+     task_stack_size = 86016;
+@@ -746,6 +754,24 @@ hev_config_get_mapdns_cache_size (void)
+     return mapdns_cache_size;
+ }
+ 
++const char *
++hev_config_get_mapdns_blocklist_file (void)
++{
++    if (!mapdns_blocklist_file[0])
++        return NULL;
++
++    return mapdns_blocklist_file;
++}
++
++const char *
++hev_config_get_mapdns_allowlist_file (void)
++{
++    if (!mapdns_allowlist_file[0])
++        return NULL;
++
++    return mapdns_allowlist_file;
++}
++
+ int
+ hev_config_get_misc_task_stack_size (void)
+ {
+diff --git a/src/hev-config.h b/src/hev-config.h
+index 68a0f62..f6428d8 100644
+--- a/src/hev-config.h
++++ b/src/hev-config.h
+@@ -49,6 +49,8 @@ int hev_config_get_mapdns_port (void);
+ int hev_config_get_mapdns_network (void);
+ int hev_config_get_mapdns_netmask (void);
+ int hev_config_get_mapdns_cache_size (void);
++const char *hev_config_get_mapdns_blocklist_file (void);
++const char *hev_config_get_mapdns_allowlist_file (void);
+ 
+ int hev_config_get_misc_task_stack_size (void);
+ int hev_config_get_misc_wintun_ring_capacity (void);
+diff --git a/src/hev-jni.c b/src/hev-jni.c
+index 6639837..fdb1fed 100644
+--- a/src/hev-jni.c
++++ b/src/hev-jni.c
+@@ -19,6 +19,7 @@
+ #include <string.h>
+ 
+ #include "hev-main.h"
++#include "hev-mapped-dns.h"
+ 
+ #include "hev-jni.h"
+ 
+@@ -55,6 +56,7 @@ static jboolean native_start_service (JNIEnv *env, jobject thiz,
+ static jboolean native_stop_service (JNIEnv *env, jobject thiz);
+ static jboolean native_is_running (JNIEnv *env, jobject thiz);
+ static jlongArray native_get_stats (JNIEnv *env, jobject thiz);
++static jlong native_get_blocked_count (JNIEnv *env, jobject thiz);
+ 
+ static JNINativeMethod native_methods[] = {
+     { "TProxyStartService", "(Ljava/lang/String;I)Z",
+@@ -62,6 +64,7 @@ static JNINativeMethod native_methods[] = {
+     { "TProxyStopService", "()Z", (void *)native_stop_service },
+     { "TProxyIsRunning", "()Z", (void *)native_is_running },
+     { "TProxyGetStats", "()[J", (void *)native_get_stats },
++    { "TProxyGetBlockedCount", "()J", (void *)native_get_blocked_count },
+ };
+ 
+ static void
+@@ -210,4 +213,11 @@ native_get_stats (JNIEnv *env, jobject thiz)
+     return res;
+ }
+ 
++
++static jlong
++native_get_blocked_count (JNIEnv *env, jobject thiz)
++{
++    return (jlong)hev_mapped_dns_blocked_count ();
++}
++
+ #endif /* ANDROID */
+diff --git a/src/hev-mapped-dns.c b/src/hev-mapped-dns.c
+index dd71b15..e56c989 100644
+--- a/src/hev-mapped-dns.c
++++ b/src/hev-mapped-dns.c
+@@ -7,14 +7,18 @@
+  ============================================================================
+  */
+ 
++#include <ctype.h>
+ #include <stdint.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <stdatomic.h>
+ #include <hev-sys.h>
+ 
+ #include <hev-compiler.h>
+ #include <hev-memory-allocator.h>
+ 
++#include "hev-config.h"
+ #include "hev-logger.h"
+ 
+ #include "hev-mapped-dns.h"
+@@ -23,6 +27,208 @@
+ 
+ static HevMappedDNS *singleton;
+ 
++/* NeblixVPN ad blocking: local domain lists checked before a fake IP is
++ * assigned. A blocked name gets NXDOMAIN and never reaches Tor. */
++typedef struct _DomainSet DomainSet;
++
++struct _DomainSet
++{
++    char **slots;
++    size_t size; /* power of two, 0 when empty */
++    size_t count;
++};
++
++static DomainSet blocklist;
++static DomainSet allowlist;
++static atomic_llong blocked_count;
++
++static unsigned long
++domain_hash (const char *str)
++{
++    unsigned long hash = 5381;
++    int c;
++
++    while ((c = (unsigned char)*str++))
++        hash = hash * 33 + c;
++
++    return hash;
++}
++
++static void
++domain_set_free (DomainSet *set)
++{
++    size_t i;
++
++    if (!set->slots)
++        return;
++    for (i = 0; i < set->size; i++)
++        free (set->slots[i]);
++    free (set->slots);
++    set->slots = NULL;
++    set->size = 0;
++    set->count = 0;
++}
++
++static int
++domain_set_contains (DomainSet *set, const char *name)
++{
++    size_t idx;
++
++    if (!set->size)
++        return 0;
++
++    idx = domain_hash (name) & (set->size - 1);
++    while (set->slots[idx]) {
++        if (0 == strcmp (set->slots[idx], name))
++            return 1;
++        idx = (idx + 1) & (set->size - 1);
++    }
++
++    return 0;
++}
++
++/* Suffix match: ads.example.com matches example.com in the set. */
++static int
++domain_set_matches (DomainSet *set, const char *name)
++{
++    const char *p = name;
++
++    if (!set->size)
++        return 0;
++
++    for (;;) {
++        if (domain_set_contains (set, p))
++            return 1;
++        p = strchr (p, '.');
++        if (!p)
++            return 0;
++        p++;
++        if (!strchr (p, '.'))
++            return 0; /* never match a bare TLD */
++    }
++}
++
++static int
++domain_set_insert (DomainSet *set, const char *name)
++{
++    size_t idx;
++
++    if (domain_set_contains (set, name))
++        return 0;
++
++    idx = domain_hash (name) & (set->size - 1);
++    while (set->slots[idx])
++        idx = (idx + 1) & (set->size - 1);
++
++    set->slots[idx] = strdup (name);
++    if (!set->slots[idx])
++        return -1;
++    set->count++;
++
++    return 0;
++}
++
++/* Load one domain per line; hosts format ("0.0.0.0 domain") is accepted. */
++static void
++domain_set_load (DomainSet *set, const char *path)
++{
++    FILE *fp;
++    char line[512];
++    size_t lines = 0;
++    size_t size = 1024;
++
++    domain_set_free (set);
++    if (!path)
++        return;
++
++    fp = fopen (path, "r");
++    if (!fp) {
++        LOG_E ("mapped dns list open %s failed", path);
++        return;
++    }
++
++    while (fgets (line, sizeof (line), fp))
++        lines++;
++    while (size < (lines * 2 + 16))
++        size *= 2;
++
++    set->slots = calloc (size, sizeof (char *));
++    if (!set->slots) {
++        fclose (fp);
++        return;
++    }
++    set->size = size;
++    set->count = 0;
++
++    rewind (fp);
++    while (fgets (line, sizeof (line), fp)) {
++        char *p = line;
++        char *end;
++        char *tok;
++        size_t i;
++
++        while (*p && isspace ((unsigned char)*p))
++            p++;
++        if (!*p || *p == '#')
++            continue;
++
++        /* first token; if it looks like an IP, take the next token */
++        tok = p;
++        while (*p && !isspace ((unsigned char)*p))
++            p++;
++        if (*p) {
++            char *rest = p + 1;
++
++            *p = '\0';
++            while (*rest && isspace ((unsigned char)*rest))
++                rest++;
++            /* hosts format only when a second token follows the address */
++            if (*rest && *rest != '#' &&
++                (strchr (tok, ':') ||
++                 (isdigit ((unsigned char)tok[0]) && strchr (tok, '.') &&
++                  !strchr (tok, '-') &&
++                  strspn (tok, "0123456789.") == strlen (tok)))) {
++                tok = rest;
++                p = tok;
++                while (*p && !isspace ((unsigned char)*p))
++                    p++;
++                *p = '\0';
++            }
++        }
++
++        end = tok + strlen (tok);
++        while (end > tok && (end[-1] == '.' || end[-1] == '\r'))
++            *--end = '\0';
++        if (!strchr (tok, '.'))
++            continue;
++        for (i = 0; tok[i]; i++)
++            tok[i] = tolower ((unsigned char)tok[i]);
++
++        domain_set_insert (set, tok);
++    }
++    fclose (fp);
++
++    LOG_D ("mapped dns list %s loaded %zu domains", path, set->count);
++}
++
++static int
++hev_mapped_dns_is_blocked (const char *name)
++{
++    if (!blocklist.size)
++        return 0;
++    if (domain_set_matches (&allowlist, name))
++        return 0;
++
++    return domain_set_matches (&blocklist, name);
++}
++
++long long
++hev_mapped_dns_blocked_count (void)
++{
++    return atomic_load_explicit (&blocked_count, memory_order_relaxed);
++}
++
++
+ typedef struct _DNSHdr DNSHdr;
+ 
+ struct _DNSHdr
+@@ -236,6 +442,7 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+     int ips[32];
+     int ipo[32];
+     int ipn = 0;
++    int blocked = 0;
+     int off;
+     int i;
+ 
+@@ -274,7 +481,13 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+         if (noff > 0x3fff)
+             return -1;
+ 
+-        if ((read_u16 (&rb[off + 0]) == 1) && (read_u16 (&rb[off + 2]) == 1)) {
++        if (hev_mapped_dns_is_blocked (name)) {
++            blocked = 1;
++            if (read_u16 (&rb[off + 0]) == 1)
++                atomic_fetch_add_explicit (&blocked_count, 1,
++                                           memory_order_relaxed);
++        } else if ((read_u16 (&rb[off + 0]) == 1) &&
++                   (read_u16 (&rb[off + 2]) == 1)) {
+             int idx;
+ 
+             idx = hev_mapped_dns_find (self, name);
+@@ -302,7 +515,8 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+         off += 16;
+     }
+ 
+-    shdr->fl = htons (fl | 0x8000 | ((fl & 0x100) >> 1));
++    shdr->fl = htons (fl | 0x8000 | ((fl & 0x100) >> 1) |
++                      ((blocked && !ipn) ? 3 : 0));
+     shdr->an = htons (ipn);
+ 
+     return off;
+@@ -351,6 +565,9 @@ hev_mapped_dns_construct (HevMappedDNS *self, int net, int mask, int max)
+     self->net = net;
+     self->mask = mask;
+ 
++    domain_set_load (&blocklist, hev_config_get_mapdns_blocklist_file ());
++    domain_set_load (&allowlist, hev_config_get_mapdns_allowlist_file ());
++
+     return 0;
+ }
+ 
+@@ -362,6 +579,9 @@ hev_mapped_dns_destruct (HevObject *base)
+ 
+     LOG_D ("%p mapped dns destruct", self);
+ 
++    domain_set_free (&blocklist);
++    domain_set_free (&allowlist);
++
+     n = hev_list_first (&self->list);
+     while (n) {
+         HevMappedDNSNode *t;
+diff --git a/src/hev-mapped-dns.h b/src/hev-mapped-dns.h
+index 727709e..1308e7f 100644
+--- a/src/hev-mapped-dns.h
++++ b/src/hev-mapped-dns.h
+@@ -57,6 +57,7 @@ void hev_mapped_dns_put (HevMappedDNS *self);
+ int hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+                            int slen);
+ const char *hev_mapped_dns_lookup (HevMappedDNS *self, int ip);
++long long hev_mapped_dns_blocked_count (void);
+ 
+ #ifdef __cplusplus
+ }

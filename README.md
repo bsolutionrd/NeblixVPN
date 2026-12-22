@@ -40,6 +40,7 @@ NeblixVPN protege tu conexión en Android con un solo toque: cifra tu tráfico y
 - **Cambiar ubicación**: elige el país de salida o deja «Automático (mejor ruta)», conectado o desconectado.
 - **Apps protegidas**: protege todo el teléfono o solo las apps que elijas, con buscador y contador.
 - **Puentes**: si tu red bloquea la conexión, usa puentes (Automático, Snowflake, obfs4 o personalizado) para entrar igual.
+- **Bloqueo de anuncios**: quita anuncios y rastreadores en apps, juegos y navegador con una lista local en tu teléfono (nadie ve tus consultas), contador de bloqueados hoy y opción de permitir un dominio si una app se rompe. Se puede apagar en Ajustes.
 - **Registro en vivo**: mira lo que hace la app, con filtros, copiar y limpiar.
 - **Ajustes simples**: VPN de todo el teléfono, modo proxy local (SOCKS) y conectar al iniciar el teléfono.
 - **En español y sin tecnicismos**: pensado para quien no sabe qué es Tor y no necesita saberlo.
@@ -55,6 +56,7 @@ No hay servidores de NeblixVPN: la red es de voluntarios, por eso no hace falta 
 
 - **Es más lento que un VPN comercial**: tu tráfico da varias vueltas por el mundo. Sirve para privacidad, no para velocidad.
 - **El país de salida depende de los nodos disponibles**: puedes pedir un país, pero no es como elegir servidor en un VPN de pago; si no hay salida en ese país, la conexión puede tardar o fallar.
+- **No quita los anuncios de video de YouTube**: salen del mismo dominio que los videos, así que ningún bloqueador por dominio puede quitarlos sin romper YouTube. Tampoco quita publicaciones patrocinadas dentro de redes sociales.
 - **No desbloquea streaming**: Netflix y similares bloquean las salidas de Tor; NeblixVPN no sirve para ver catálogos de otros países.
 - **Un solo VPN activo en Android**: si usas otro VPN o bloqueador con VPN local, tienes que apagarlo para usar NeblixVPN, y viceversa.
 
@@ -72,7 +74,7 @@ El APK queda en `app/build/outputs/apk/fullpermFoss/debug/`. La variante `foss` 
 
 ## Licencia y crédito
 
-NeblixVPN es un fork de código abierto de [Orbot](https://github.com/guardianproject/orbot-android), la app de The Guardian Project que lleva Tor a Android, distribuido bajo la licencia BSD de 3 cláusulas (ver [LICENSE](LICENSE)). El motor de Tor y el trabajo original son de Nathan Freitas, The Guardian Project y The Tor Project; el rediseño, la marca NeblixVPN y los textos en español son de Black Solution.
+NeblixVPN es un fork de código abierto de [Orbot](https://github.com/guardianproject/orbot-android), la app de The Guardian Project que lleva Tor a Android, distribuido bajo la licencia BSD de 3 cláusulas (ver [LICENSE](LICENSE)). El motor de Tor y el trabajo original son de Nathan Freitas, The Guardian Project y The Tor Project; el rediseño, la marca NeblixVPN y los textos en español son de Black Solution. La lista de bloqueo de anuncios está basada en [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (licencia MIT, Copyright © Steven Black) y se actualiza cada semana.
 
 NeblixVPN **no** es un producto oficial de The Guardian Project ni de The Tor Project, y no está respaldado por ellos.
 
