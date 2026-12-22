@@ -116,6 +116,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- NeblixVPN: periodic update check alarm -->
+        <receiver
+            android:name=".util.UpdateCheckReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
         <service
             android:name=".ui.kindness.SnowflakeProxyService"
             android:enabled="true"

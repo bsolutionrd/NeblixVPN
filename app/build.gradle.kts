@@ -21,15 +21,12 @@ kotlin {
     }
 }
 
-//17.9.9-RC-2-tor-0.4.9.18.1
-val orbotBaseVersionCode = 1799300200
-
-fun getVersionName(): Provider<String> {
-    // Gets the version name from the latest Git tag
-    return providers.exec {
-        commandLine("git", "describe", "--tags", "--always")
-    }.standardOutput.asText.map { it.trim() }
-}
+// NeblixVPN release version. Bump BOTH values on every release: the APK
+// versionName must match the GitHub release tag (v1.1.1 -> "1.1.1") so the
+// in-app update check compares against the real installed version, and
+// versionCode must never go down. Base 1799300200 was v1.1.0.
+val neblixVersionName = "1.1.1"
+val orbotBaseVersionCode = 1799300201
 
 configure<ApplicationExtension> {
     namespace = "org.torproject.android"
@@ -42,7 +39,7 @@ configure<ApplicationExtension> {
     defaultConfig {
         applicationId = "com.neblixvpn.app"
         versionCode = orbotBaseVersionCode
-        versionName = getVersionName().get()
+        versionName = neblixVersionName
         minSdk = 24
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

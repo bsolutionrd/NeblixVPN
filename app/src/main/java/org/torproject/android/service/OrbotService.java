@@ -73,6 +73,7 @@ import org.torproject.android.service.tor.TorConfig;
 import org.torproject.android.service.vpn.OrbotVpnManager;
 import org.torproject.android.util.DiskUtils;
 import org.torproject.android.util.Prefs;
+import org.torproject.android.util.UpdateChecker;
 import org.torproject.jni.GeoipUtils;
 import org.torproject.jni.TorService;
 
@@ -83,7 +84,9 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.StringTokenizer;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
@@ -107,6 +110,10 @@ public class OrbotService extends VpnService implements TorControlCommands {
 
     // introduced in https://github.com/guardianproject/orbot-android/pull/1809
     protected final AtomicBoolean torStartRequested = new AtomicBoolean(false);
+
+    // NeblixVPN: geoip files install in the background so service creation
+    // never blocks the UI thread; startTorService() waits for this latch.
+    private final CountDownLatch geoipReady = new CountDownLatch(1);
 
     protected volatile boolean shouldUnbindTorService;
     private NotificationManager mNotificationManager = null;
@@ -318,21 +325,36 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                     Notifications.createCamoflaugeableNotificationChannel(this, Notifications.ORBOT_SERVICE_NOTIFICATION_CHANNEL, R.string.app_name);
 
-                var hasGeoip = GeoipUtils.getGeoIPFile(this).exists();
-                var hasGeoip6 = GeoipUtils.getGeoIP6File(this).exists();
-
-                // only write out geoip files if there's an app update, or they don't exist
-                if (!hasGeoip || !hasGeoip6 || Prefs.isGeoIpReinstallNeeded()) {
+                // NeblixVPN: copy geoip files off the main thread. This used
+                // to run inside onCreate() on the UI thread during first
+                // launch, before the first frame could draw.
+                mExecutor.execute(() -> {
                     try {
-                        GeoipUtils.overwriteGeoIPFiles(this);
-                        Prefs.setGeoIpReinstallNeeded(false);
-                    } catch (IOException io) { // user has < 10MB free space on disk...
-                        Log.e(TAG, "Error installing geoip files", io);
+                        var hasGeoip = GeoipUtils.getGeoIPFile(this).exists();
+                        var hasGeoip6 = GeoipUtils.getGeoIP6File(this).exists();
+
+                        // only write out geoip files if there's an app update, or they don't exist
+                        if (!hasGeoip || !hasGeoip6 || Prefs.isGeoIpReinstallNeeded()) {
+                            try {
+                                GeoipUtils.overwriteGeoIPFiles(this);
+                                Prefs.setGeoIpReinstallNeeded(false);
+                            } catch (IOException io) { // user has < 10MB free space on disk...
+                                Log.e(TAG, "Error installing geoip files", io);
+                            }
+                        }
+                    } finally {
+                        geoipReady.countDown();
                     }
-                }
+                });
+
+                // NeblixVPN: while the service is alive, check for app
+                // updates periodically (the alarm and app-open checks cover
+                // the times the service is not running).
+                scheduleUpdateChecks();
 
                 mVpnManager = new OrbotVpnManager(this);
             } catch (Exception e) {
+                geoipReady.countDown();
                 Log.e(TAG, "Error setting up Orbot", e);
                 logNotice(getString(R.string.couldn_t_start_tor_process_) + " " + e.getClass().getSimpleName());
             }
@@ -455,7 +477,24 @@ public class OrbotService extends VpnService implements TorControlCommands {
         mCurrentStatus = oldStatus;
     }
 
+    private void scheduleUpdateChecks() {
+        if (mHandler == null) return;
+        mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mExecutor.execute(() -> UpdateChecker.INSTANCE.checkNow(OrbotService.this, false));
+                if (mHandler != null) mHandler.postDelayed(this, 30L * 60 * 1000);
+            }
+        }, 30L * 60 * 1000);
+    }
+
     private synchronized void startTorService() throws Exception {
+        // Wait (on this background thread) for the geoip install above.
+        try {
+            geoipReady.await(30, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         DiskUtils.flushTextToFile(TorService.getDefaultsTorrc(this), """
                 DNSPort 0
                 TransPort 0

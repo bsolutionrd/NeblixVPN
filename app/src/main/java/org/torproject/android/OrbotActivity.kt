@@ -77,7 +77,8 @@ class OrbotActivity : BaseActivity() {
         try {
             createOrbot()
 
-        } catch (_: RuntimeException) {
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "createOrbot failed", e)
             //catch this to avoid malicious launches as document Cure53 Audit: ORB-01-009 WP1/2: Orbot DoS via exported activity (High)
             //clear malicious intent
             intent = null
@@ -163,11 +164,20 @@ class OrbotActivity : BaseActivity() {
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
 
-        requestNotificationPermission()
-
-        if (!rootDetectionShown && Prefs.detectRoot() && RootBeer(this).isRooted) {
-            applicationContext.showToast(getString(R.string.root_warning))
-            rootDetectionShown = true
+        // NeblixVPN: nothing heavy or blocking before the first frame.
+        // The permission prompt and the root check wait until the UI is
+        // drawn, so a slow check can never leave the app on the splash.
+        window.decorView.post {
+            if (isFinishing || isDestroyed) return@post
+            requestNotificationPermission()
+            Thread {
+                if (!rootDetectionShown && Prefs.detectRoot() && RootBeer(this).isRooted) {
+                    rootDetectionShown = true
+                    runOnUiThread {
+                        applicationContext.showToast(getString(R.string.root_warning))
+                    }
+                }
+            }.start()
         }
 
         onBackPressedDispatcher.addCallback(this) {
@@ -235,7 +245,13 @@ class OrbotActivity : BaseActivity() {
          *   1a. If true, sends tor the "ACTIVE" signal over the control port
          * 2. OrbotService replies back to OrbotActivity with its status, regardless of step 1
          */
-        sendIntentToService(OrbotService.SIGNAL_ACTIVE)
+        // NeblixVPN: starting the foreground service (geoip install, VPN
+        // manager setup) must not block the first frame either.
+        window.decorView.post {
+            if (!isFinishing && !isDestroyed) {
+                sendIntentToService(OrbotService.SIGNAL_ACTIVE)
+            }
+        }
 
 
         if (Prefs.beSnowflakeProxy) {

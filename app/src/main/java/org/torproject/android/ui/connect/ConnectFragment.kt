@@ -116,6 +116,37 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         super.onResume()
         updatePrivateDnsLabel()
         updateLocationLabel()
+        refreshUpdateBanner()
+        // Check for a new NeblixVPN version in the background (throttled
+        // inside UpdateChecker); never blocks the UI.
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                org.torproject.android.util.UpdateChecker.checkNow(appContext)
+            }
+            if (::binding.isInitialized) refreshUpdateBanner()
+        }
+    }
+
+    private fun refreshUpdateBanner() {
+        if (!::binding.isInitialized) return
+        val update = org.torproject.android.util.UpdateChecker.storedUpdate()
+        if (update == null) {
+            binding.tvUpdateBanner.visibility = View.GONE
+            return
+        }
+        binding.tvUpdateBanner.apply {
+            visibility = View.VISIBLE
+            text = getString(R.string.neblix_update_banner, update.version)
+            setOnClickListener {
+                try {
+                    startActivity(
+                        Intent(Intent.ACTION_VIEW, android.net.Uri.parse(update.downloadUrl))
+                    )
+                } catch (_: Throwable) {
+                }
+            }
+        }
     }
 
     @SuppressLint("SetTextI18n")

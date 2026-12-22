@@ -20,6 +20,10 @@ class OnBootReceiver : BroadcastReceiver() {
             )
                 return
 
+            // NeblixVPN: alarms do not survive a reboot; reschedule the
+            // periodic update check first.
+            org.torproject.android.util.UpdateChecker.schedulePeriodicCheck(context)
+
             // deploying code in Android Studio falsely triggers boot event
             if (SystemClock.uptimeMillis() > TEN_MINUTES_MS)
                 return

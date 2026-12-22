@@ -150,14 +150,17 @@ public class OrbotVpnManager {
 
             mInterface = builder.establish();
 
+            // NeblixVPN: startListeningToFD writes the tunnel config and, on
+            // first use, copies the ~2 MB ad-block list. That file work must
+            // not run on the main thread.
             final Handler handler = new Handler(Looper.getMainLooper());
-            handler.postDelayed(() -> {
+            handler.postDelayed(() -> new Thread(() -> {
                 try {
                     startListeningToFD();
                 } catch (IOException e) {
                     Log.d(TAG, "VPN tun listening has stopped", e);
                 }
-            }, DELAY_FD_LISTEN_MS);
+            }, "neblix-tun-start").start(), DELAY_FD_LISTEN_MS);
 
         } catch (Exception e) {
             Log.d(TAG, "VPN tun setup has stopped", e);

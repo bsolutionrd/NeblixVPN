@@ -66,6 +66,22 @@ class OrbotApp : Application() {
             // tell OrbotService it needs to reinstall geoip
             Prefs.isGeoIpReinstallNeeded = true
         }
+
+        // NeblixVPN: update notices and ad-block list preparation, all off
+        // the main thread so first launch draws immediately.
+        org.torproject.android.util.UpdateChecker.schedulePeriodicCheck(applicationContext)
+        Thread {
+            try {
+                org.torproject.android.service.AdBlockListManager
+                    .prepareForVpn(applicationContext)
+            } catch (_: Throwable) {
+            }
+            try {
+                org.torproject.android.util.UpdateChecker
+                    .checkNow(applicationContext)
+            } catch (_: Throwable) {
+            }
+        }.start()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

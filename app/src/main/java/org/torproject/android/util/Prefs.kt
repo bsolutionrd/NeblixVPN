@@ -21,6 +21,11 @@ object Prefs {
     private const val PREF_ADBLOCK_COUNT_DAY = "pref_adblock_count_day"
     private const val PREF_ADBLOCK_COUNT_TODAY = "pref_adblock_count_today"
     private const val PREF_ADBLOCK_COUNT_LAST_NATIVE = "pref_adblock_count_last_native"
+    private const val PREF_NOTIFY_UPDATES = "pref_notify_updates"
+    private const val PREF_UPDATE_LAST_CHECK = "pref_update_last_check"
+    private const val PREF_UPDATE_NOTIFIED_VERSION = "pref_update_notified_version"
+    private const val PREF_UPDATE_AVAILABLE_VERSION = "pref_update_available_version"
+    private const val PREF_UPDATE_AVAILABLE_URL = "pref_update_available_url"
     const val PREF_BRIDGE_COUNTRY = "pref_bridge_country"
     const val PREF_DEFAULT_LOCALE = "pref_default_locale"
     private const val PREF_DETECT_ROOT = "pref_detect_root"
@@ -163,6 +168,28 @@ object Prefs {
     var adBlockCountLastNative: Long
         get() = cr?.getPrefLong(PREF_ADBLOCK_COUNT_LAST_NATIVE) ?: 0L
         set(value) = cr?.putPref(PREF_ADBLOCK_COUNT_LAST_NATIVE, value) ?: Unit
+
+    /** NeblixVPN update notices, on by default. */
+    var notifyUpdates: Boolean
+        get() = cr?.getPrefBoolean(PREF_NOTIFY_UPDATES, true) ?: true
+        set(value) = cr?.putPref(PREF_NOTIFY_UPDATES, value) ?: Unit
+
+    var lastUpdateCheckMillis: Long
+        get() = cr?.getPrefLong(PREF_UPDATE_LAST_CHECK) ?: 0L
+        set(value) = cr?.putPref(PREF_UPDATE_LAST_CHECK, value) ?: Unit
+
+    /** Last version the user was already notified about (once per version). */
+    var notifiedUpdateVersion: String
+        get() = cr?.getPrefString(PREF_UPDATE_NOTIFIED_VERSION) ?: ""
+        set(value) = cr?.putPref(PREF_UPDATE_NOTIFIED_VERSION, value) ?: Unit
+
+    var availableUpdateVersion: String
+        get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_VERSION) ?: ""
+        set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_VERSION, value) ?: Unit
+
+    var availableUpdateUrl: String
+        get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_URL) ?: ""
+        set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_URL, value) ?: Unit
 
     var bridgeCountry: String?
         get() = cr?.getPrefString(PREF_BRIDGE_COUNTRY)

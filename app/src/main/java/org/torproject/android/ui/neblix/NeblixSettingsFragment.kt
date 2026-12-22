@@ -67,6 +67,9 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchBoot.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean(KEY_START_BOOT, isChecked).apply()
         }
+        binding.switchUpdates.setOnCheckedChangeListener { _, isChecked ->
+            onUpdatesToggled(isChecked)
+        }
         binding.switchBlockAds.setOnCheckedChangeListener { _, isChecked ->
             Prefs.blockAds = isChecked
             onAdsSettingChanged()
@@ -132,6 +135,9 @@ class NeblixSettingsFragment : Fragment() {
         if (!::binding.isInitialized) return
         binding.switchBlockAds.setOnCheckedChangeListener(null)
         binding.switchBlockAds.isChecked = Prefs.blockAds
+        binding.switchUpdates.setOnCheckedChangeListener { _, isChecked ->
+            onUpdatesToggled(isChecked)
+        }
         binding.switchBlockAds.setOnCheckedChangeListener { _, isChecked ->
             Prefs.blockAds = isChecked
             onAdsSettingChanged()
@@ -198,6 +204,21 @@ class NeblixSettingsFragment : Fragment() {
         builder.show()
     }
 
+    private fun onUpdatesToggled(isChecked: Boolean) {
+        Prefs.notifyUpdates = isChecked
+        if (isChecked) {
+            org.torproject.android.util.UpdateChecker
+                .schedulePeriodicCheck(requireContext())
+            val appContext = requireContext().applicationContext
+            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                org.torproject.android.util.UpdateChecker.checkNow(appContext, force = true)
+            }
+        } else {
+            org.torproject.android.util.UpdateChecker
+                .cancelPeriodicCheck(requireContext())
+        }
+    }
+
     private fun refreshSwitches() {
         if (!::binding.isInitialized) return
         val powerUser = Prefs.isPowerUserMode
@@ -207,6 +228,8 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchVpn.isChecked = !powerUser
         binding.switchSocks.isChecked = powerUser
         binding.switchBoot.isChecked = Prefs.startOnBoot()
+        binding.switchUpdates.setOnCheckedChangeListener(null)
+        binding.switchUpdates.isChecked = Prefs.notifyUpdates
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         binding.switchVpn.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean(KEY_POWER_USER, !isChecked).apply()

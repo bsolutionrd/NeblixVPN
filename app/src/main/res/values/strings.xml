@@ -470,4 +470,10 @@
     <string name="neblix_setting_more">Más funciones</string>
     <string name="neblix_about_title">Acerca de NeblixVPN</string>
     <string name="neblix_about_credit">NeblixVPN es un fork de código abierto de Orbot, creado por Nathan Freitas / The Guardian Project, bajo la licencia BSD de 3 cláusulas.</string>
+    <string name="neblix_setting_updates">Avisarme de actualizaciones</string>
+    <string name="neblix_setting_updates_sub">Te avisa con una notificación cuando salga una versión nueva.</string>
+    <string name="neblix_update_channel">Actualizaciones de NeblixVPN</string>
+    <string name="neblix_update_title">Nueva versión de NeblixVPN</string>
+    <string name="neblix_update_text">NeblixVPN %1$s ya está disponible. Toca para descargarla.</string>
+    <string name="neblix_update_banner">Nueva versión %1$s disponible. Toca para descargar.</string>
 </resources>

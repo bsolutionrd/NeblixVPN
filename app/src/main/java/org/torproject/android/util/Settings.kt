@@ -20,6 +20,8 @@ import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -45,6 +47,7 @@ object Settings {
     private const val MASTER_KEY_URI = "android-keystore://_androidx_security_master_key_"
     private const val SETTINGS_FILE_NAME = "settings"
     private const val CURRENT_MIGRATION_STEP = 1
+    private const val SETTINGS_TIMEOUT_MS = 3_000L
 
     private lateinit var dataStore: DataStore<SettingsStore>
 
@@ -93,9 +96,23 @@ object Settings {
                 produceFile = { settingsFile })
         }
 
-        runBlocking {
-            if (dataStore.data.first().migrated < CURRENT_MIGRATION_STEP) migrate(context)
-        }
+        // NeblixVPN: never block the main thread here. init() runs from
+        // PreferenceProvider.onCreate, before Application.onCreate and before
+        // the first frame; a slow keystore/DataStore read there leaves the
+        // app stuck on the splash screen. Migration runs in the background;
+        // get()/set() below carry their own timeouts.
+        val appContext = context.applicationContext
+        Thread {
+            try {
+                runBlocking {
+                    if (dataStore.data.first().migrated < CURRENT_MIGRATION_STEP) {
+                        migrate(appContext)
+                    }
+                }
+            } catch (t: Throwable) {
+                Log.e(Settings::class.simpleName, "Settings migration failed", t)
+            }
+        }.start()
     }
 
     /**
@@ -114,7 +131,10 @@ object Settings {
      * @throws RuntimeException - if the key is unknown.
      */
     fun set(key: String, value: String?) {
+        // Bounded wait: a stuck DataStore must not freeze the UI thread.
+        // PreferenceProvider falls back to shared preferences on failure.
         runBlocking {
+            withTimeout(SETTINGS_TIMEOUT_MS) {
             dataStore.updateData {
                 when (key) {
                     Prefs.PREF_PROXY_TYPE -> it.copy(proxyType = value)
@@ -125,6 +145,7 @@ object Settings {
                     Prefs.PREF_SHADOW_SOCKS_PROXY -> it.copy(proxySs = value)
                     else -> throw RuntimeException("Couldn't set preference unknown key $key")
                 }
+            }
             }
         }
     }
@@ -144,7 +165,9 @@ object Settings {
      * @return The string value of that preference.
      */
     fun get(key: String): String? {
+        // Bounded wait, same reason as set(): never freeze the UI thread.
         return runBlocking {
+            withTimeoutOrNull(SETTINGS_TIMEOUT_MS) {
             when (key) {
                 Prefs.PREF_PROXY_TYPE -> dataStore.data.first().proxyType
                 Prefs.PREF_PROXY_HOST -> dataStore.data.first().proxyHost
@@ -153,6 +176,7 @@ object Settings {
                 Prefs.PREF_PROXY_PASSWORD -> dataStore.data.first().proxyPassword
                 Prefs.PREF_SHADOW_SOCKS_PROXY -> dataStore.data.first().proxySs
                 else -> throw RuntimeException("Couldn't get preference, unknown key $key")
+            }
             }
         }
     }
