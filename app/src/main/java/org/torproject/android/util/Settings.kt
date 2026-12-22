@@ -138,13 +138,15 @@ object Settings {
         }
     }
 
-    /** Bounded wait for the background init; throws if not ready. */
-    private fun awaitDataStore(): DataStore<SettingsStore> {
-        dataStore?.let { return it }
-        initLatch.await(SETTINGS_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
-        return dataStore
-            ?: throw IllegalStateException("Settings not ready yet")
-    }
+    /**
+     * Never waits: get()/set() run on the caller's thread (often the main
+     * thread through PreferenceProvider), so blocking here on the
+     * background init can freeze the first frame. If the store is not
+     * ready yet, throw immediately and let PreferenceProvider fall back
+     * to shared preferences, exactly as upstream did for unknown keys.
+     */
+    private fun awaitDataStore(): DataStore<SettingsStore> =
+        dataStore ?: throw IllegalStateException("Settings not ready yet")
 
     /**
      * Sets the value of a string preference with the given key.

@@ -77,7 +77,10 @@ class OrbotActivity : BaseActivity() {
         try {
             createOrbot()
 
-        } catch (e: RuntimeException) {
+        } catch (e: Throwable) {
+            // Throwable, not just RuntimeException: a class-loading or
+            // native Error during inflation must not close the app
+            // silently on the splash either.
             Log.e(TAG, "createOrbot failed", e)
             // NeblixVPN: never close silently on the splash. Record the
             // error and show it so it can be copied/shared for diagnosis.
@@ -302,12 +305,19 @@ class OrbotActivity : BaseActivity() {
             SnowflakeProxyService.startSnowflakeProxyForegroundService(this)
         }
 
-        lastNavMenuIndex = bottomNavigationView.selectedItemId
+        if (::bottomNavigationView.isInitialized) {
+            lastNavMenuIndex = bottomNavigationView.selectedItemId
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        unregisterReceiver(orbotServiceBroadcastReceiver)
+        // createOrbot() may have failed before registering the receiver;
+        // unregistering anyway would crash on close.
+        try {
+            unregisterReceiver(orbotServiceBroadcastReceiver)
+        } catch (_: IllegalArgumentException) {
+        }
     }
 
     private val orbotServiceBroadcastReceiver = object : BroadcastReceiver() {

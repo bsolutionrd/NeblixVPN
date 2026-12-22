@@ -59,6 +59,7 @@ object AdBlockListManager {
      * config, or null when ad blocking is off.
      */
     @JvmStatic
+    @Synchronized
     fun prepareForVpn(context: Context): Array<File>? {
         if (!Prefs.blockAds) return null
         return try {

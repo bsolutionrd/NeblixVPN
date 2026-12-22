@@ -46,8 +46,12 @@ class OrbotApp : Application() {
 //        )
 
         Prefs.setContext(applicationContext)
-        // NeblixVPN ships with a Spanish UI by default.
-        if (!PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        // NeblixVPN ships with a Spanish UI by default. Main process only:
+        // Application.onCreate also runs in the :tor service process, and
+        // two processes writing preferences / copying the ad-block list /
+        // checking for updates at the same time can race on first launch.
+        if (isMainProcess() &&
+            !PreferenceManager.getDefaultSharedPreferences(applicationContext)
                 .contains(Prefs.PREF_DEFAULT_LOCALE)
         ) {
             Prefs.defaultLocale = "es"
@@ -69,20 +73,38 @@ class OrbotApp : Application() {
         }
 
         // NeblixVPN: update notices and ad-block list preparation, all off
-        // the main thread so first launch draws immediately.
-        org.torproject.android.util.UpdateChecker.schedulePeriodicCheck(applicationContext)
-        Thread {
-            try {
-                org.torproject.android.service.AdBlockListManager
-                    .prepareForVpn(applicationContext)
-            } catch (_: Throwable) {
-            }
-            try {
-                org.torproject.android.util.UpdateChecker
-                    .checkNow(applicationContext)
-            } catch (_: Throwable) {
-            }
-        }.start()
+        // the main thread so first launch draws immediately, and only in
+        // the main process (see above).
+        if (isMainProcess()) {
+            Thread {
+                try {
+                    org.torproject.android.util.UpdateChecker
+                        .schedulePeriodicCheck(applicationContext)
+                } catch (_: Throwable) {
+                }
+                try {
+                    org.torproject.android.service.AdBlockListManager
+                        .prepareForVpn(applicationContext)
+                } catch (_: Throwable) {
+                }
+                try {
+                    org.torproject.android.util.UpdateChecker
+                        .checkNow(applicationContext)
+                } catch (_: Throwable) {
+                }
+            }.start()
+        }
+    }
+
+    private fun isMainProcess(): Boolean {
+        val processName = if (android.os.Build.VERSION.SDK_INT >= 28) {
+            getProcessName()
+        } else {
+            val pid = android.os.Process.myPid()
+            val manager = getSystemService(android.app.ActivityManager::class.java)
+            manager?.runningAppProcesses?.firstOrNull { it.pid == pid }?.processName
+        }
+        return processName == packageName
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

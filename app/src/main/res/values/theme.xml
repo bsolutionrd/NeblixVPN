@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="DefaultTheme" parent="Theme.AppCompat.NoActionBar">
+    <style name="DefaultTheme" parent="Theme.MaterialComponents.NoActionBar.Bridge">
         <item name="colorPrimary">@color/neblix_accent</item>
         <item name="colorPrimaryDark">@color/neblix_bg</item>
         <item name="colorAccent">@color/neblix_accent</item>
