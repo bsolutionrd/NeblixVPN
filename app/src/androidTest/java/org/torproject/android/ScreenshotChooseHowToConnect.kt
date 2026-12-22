@@ -1,14 +1,11 @@
 package org.torproject.android
 
-import androidx.test.espresso.Espresso.onData
+import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.action.ViewActions.scrollTo
-import androidx.test.espresso.matcher.ViewMatchers.withClassName
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import org.hamcrest.Matchers.allOf
-import org.hamcrest.Matchers.anything
-import org.hamcrest.Matchers.`is`
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -34,18 +31,9 @@ class ScreenshotChooseHowToConnect : BaseScreenshotTest() {
 
     @Test
     fun screenshotChooseHowToConnect() {
-        val linearLayout = onData(anything())
-            .inAdapterView(
-                allOf(
-                    withId(R.id.lvConnected),
-                    childAtPosition(
-                        withClassName(`is`("androidx.constraintlayout.widget.ConstraintLayout")),
-                        5
-                    )
-                )
-            )
-            .atPosition(1)
-        linearLayout.perform(scrollTo(), click())
+        // NeblixVPN: la lista vieja de Orbot (lvConnected) ya no existe;
+        // «cómo conectar» es ahora la pestaña Puentes de la barra inferior.
+        onView(allOf(withId(R.id.bridgesFragment), isDisplayed())).perform(click())
 
         isVisible()
         Screengrab.screenshot("B-choose-how")

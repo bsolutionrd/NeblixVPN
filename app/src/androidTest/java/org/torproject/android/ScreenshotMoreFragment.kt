@@ -2,8 +2,8 @@ package org.torproject.android
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import org.hamcrest.Matchers.allOf
@@ -17,22 +17,9 @@ class ScreenshotMoreFragment : BaseScreenshotTest() {
 
     @Test
     fun openMoreFragment() {
-
-        val label = getContext()?.getString(R.string.menu_more)
-        val bottomNavigationItemView = onView(
-            allOf(
-                withId(R.id.moreFragment), withContentDescription(label),
-                childAtPosition(
-                    childAtPosition(
-                        withId(R.id.bottom_navigation),
-                        0
-                    ),
-                    2
-                ),
-                isDisplayed()
-            )
-        )
-        bottomNavigationItemView.perform(click())
+        // NeblixVPN: «Más funciones» vive dentro de la pestaña Ajustes.
+        onView(allOf(withId(R.id.neblixSettingsFragment), isDisplayed())).perform(click())
+        onView(withId(R.id.btnMoreFunctions)).perform(scrollTo(), click())
         Screengrab.screenshot("E-more_screen")
     }
 }

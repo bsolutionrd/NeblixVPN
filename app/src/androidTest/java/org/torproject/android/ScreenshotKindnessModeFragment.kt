@@ -1,12 +1,7 @@
 package org.torproject.android
 
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
-import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.navigation.fragment.NavHostFragment
 import androidx.test.ext.junit.rules.ActivityScenarioRule
-import org.hamcrest.Matchers.allOf
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -34,21 +29,14 @@ class ScreenshotKindnessModeFragment : BaseScreenshotTest() {
 
     @Test
     fun openKindnessModeFragment() {
-        val label = getContext()?.getString(R.string.menu_kindness)
-        val bottomNavigationItemView = onView(
-            allOf(
-                withId(R.id.kindnessFragment), withContentDescription(label),
-                childAtPosition(
-                    childAtPosition(
-                        withId(R.id.bottom_navigation),
-                        0
-                    ),
-                    1
-                ),
-                isDisplayed()
-            )
-        )
-        bottomNavigationItemView.perform(click())
+        // NeblixVPN: Kindness ya no es pestaña de la barra inferior; el destino
+        // sigue en el grafo, así que se navega directo con el NavController.
+        mActivityScenarioRule.scenario.onActivity { activity ->
+            val navHost = activity.supportFragmentManager
+                .findFragmentById(R.id.nav_fragment) as NavHostFragment
+            navHost.navController.navigate(R.id.kindnessFragment)
+        }
+        Thread.sleep(300)
         Screengrab.screenshot("D-kindness_mode_screen")
     }
 

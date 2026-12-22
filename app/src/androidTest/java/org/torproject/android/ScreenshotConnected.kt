@@ -16,9 +16,9 @@ class ScreenshotConnected : BaseScreenshotTest() {
         mActivityScenarioRule.scenario.onActivity { activity ->
             val navHost = activity.supportFragmentManager.primaryNavigationFragment
             val connectFrag = navHost!!.childFragmentManager.fragments[0] as ConnectFragment
+            // NeblixVPN: no hay switch; doLayoutOn() pinta el estado conectado
+            // (botón circular «Desconectar» + tarjeta de IP/país de salida).
             connectFrag.doLayoutOn(connectFrag.requireContext())
-            connectFrag.binding.switchConnect.setOnCheckedChangeListener(null)
-            connectFrag.binding.switchConnect.isChecked = true
         }
     }
 
