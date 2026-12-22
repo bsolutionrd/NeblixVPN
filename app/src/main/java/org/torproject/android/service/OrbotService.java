@@ -131,7 +131,8 @@ public class OrbotService extends VpnService implements TorControlCommands {
             mNotifyBuilder = new NotificationCompat
                     .Builder(this, Notifications.ORBOT_SERVICE_NOTIFICATION_CHANNEL)
                     .setCategory(Notification.CATEGORY_SERVICE)
-                    .setSmallIcon(R.drawable.ic_stat_tor);
+                    .setSmallIcon(R.drawable.ic_stat_neblix)
+                    .setLargeIcon(Notifications.neblixLargeIcon(this));
         }
 
         mNotifyBuilder.setOngoing(true);
@@ -165,7 +166,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 var pendingIntentConnect = getServiceIntent(i);
 
                 mNotifyBuilder
-                        .addAction(R.drawable.ic_stat_tor, getString(R.string.connect_to_tor), pendingIntentConnect)
+                        .addAction(R.drawable.ic_stat_neblix, getString(R.string.connect_to_tor), pendingIntentConnect)
                         .setContentText(notifyMsg)
                         .setSubText(null)
                         .setProgress(0, 0, false)
@@ -185,11 +186,11 @@ public class OrbotService extends VpnService implements TorControlCommands {
             var shouldStartVpnFromSystemIntent = !intent.getBooleanExtra(EXTRA_NOT_SYSTEM, false);
 
             if (mCurrentStatus.equals(STATUS_OFF))
-                showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_tor);
+                showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_neblix);
 
             if (shouldStartVpnFromSystemIntent) {
                 Log.d(TAG, "Starting VPN from system intent: " + intent);
-                showToolbarNotification(getString(R.string.status_starting_up), NOTIFY_ID, R.drawable.ic_stat_tor);
+                showToolbarNotification(getString(R.string.status_starting_up), NOTIFY_ID, R.drawable.ic_stat_neblix);
                 if (VpnService.prepare(this) == null) {
                     // Power-user mode doesn't matter here. If the system is starting the VPN, i.e.
                     // via always-on VPN, we need to start it regardless.
@@ -411,12 +412,12 @@ public class OrbotService extends VpnService implements TorControlCommands {
             Log.d(TAG, "already started, ignoring start request");
             if (conn != null) {
                 if (mNotifyBuilder != null) mNotifyBuilder.setProgress(0, 0, false);
-                showToolbarNotification(getString(R.string.status_activated), NOTIFY_ID, R.drawable.ic_stat_tor);
+                showToolbarNotification(getString(R.string.status_activated), NOTIFY_ID, R.drawable.ic_stat_neblix);
             }
             return;
         }
         if (mNotifyBuilder != null) mNotifyBuilder.setProgress(100, 0, false);
-        showToolbarNotification("", NOTIFY_ID, R.drawable.ic_stat_tor);
+        showToolbarNotification("", NOTIFY_ID, R.drawable.ic_stat_neblix);
 
         SmartConnect.handle(this,
                 /* startTor: () -> Exception? */
@@ -697,7 +698,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 try {
                     if (conn != null && STATUS_ON.equals(mCurrentStatus)) {
                         setNotificationSubtext(null);
-                        showToolbarNotification(getString(R.string.newnym), NOTIFY_ID, R.drawable.ic_stat_tor);
+                        showToolbarNotification(getString(R.string.newnym), NOTIFY_ID, R.drawable.ic_stat_neblix);
                         if (showToast) {
                             var handler = new Handler(getMainLooper());
                             handler.post(() -> Toast.makeText(OrbotService.this, R.string.newnym, Toast.LENGTH_LONG).show());
@@ -735,7 +736,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 }
             }
         }
-        showToolbarNotification(logMessage, NOTIFY_ID, R.drawable.ic_stat_tor);
+        showToolbarNotification(logMessage, NOTIFY_ID, R.drawable.ic_stat_neblix);
         mHandler.post(() -> sendBroadcast(localIntent));
     }
 
@@ -754,7 +755,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
 
     void showBandwidthNotification(String message, boolean isActiveTransfer) {
         if (!mCurrentStatus.equals(STATUS_ON)) return;
-        var icon = !isActiveTransfer ? R.drawable.ic_stat_tor : R.drawable.ic_stat_tor_xfer;
+        var icon = !isActiveTransfer ? R.drawable.ic_stat_neblix : R.drawable.ic_stat_neblix;
         showToolbarNotification(message, NOTIFY_ID, icon);
     }
 
@@ -860,7 +861,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 }
                 case ACTION_STATUS -> {
                     if (mCurrentStatus.equals(STATUS_OFF))
-                        showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_tor);
+                        showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_neblix);
                     replyWithStatus();
                 }
                 case SIGNAL_RELOAD -> requestTorRereadConfig();
@@ -899,7 +900,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                         break;
                     mCurrentStatus = newStatus;
                     if (STATUS_OFF.equals(mCurrentStatus)) {
-                        showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_tor);
+                        showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_neblix);
                     }
 
                     // Make sure, Smart Connect finishes successfully, even when, for some reason,

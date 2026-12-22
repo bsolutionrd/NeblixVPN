@@ -185,7 +185,8 @@ object UpdateChecker {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_neblix_power)
+            .setSmallIcon(R.drawable.ic_stat_neblix)
+            .setLargeIcon(org.torproject.android.service.Notifications.neblixLargeIcon(context))
             .setContentTitle(context.getString(R.string.neblix_update_title))
             .setContentText(
                 context.getString(R.string.neblix_update_text, info.version)

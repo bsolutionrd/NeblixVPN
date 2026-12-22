@@ -51,6 +51,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
 
     private var lastState: String? = null
     private var exitInfoRequestedForState: String? = null
+    private var resolvedExitCountry: String? = null
 
     private val startTorVpnResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -253,7 +254,8 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         if (!::binding.isInitialized) return
         binding.tvLocation.text = exitCountryLabel()
         binding.tvExitCountry.text =
-            if (selectedExitCode().isEmpty()) getString(R.string.neblix_auto_short)
+            if (selectedExitCode().isEmpty())
+                resolvedExitCountry ?: getString(R.string.neblix_auto_short)
             else exitCountryLabel()
     }
 
@@ -263,13 +265,23 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             on -> getString(R.string.neblix_disconnect)
             else -> getString(R.string.neblix_connect)
         }
-        binding.btnConnect.setBackgroundResource(
+        // MaterialButton paints its own backgroundTint/stroke and ignores
+        // android:background, so drive both per state to match the preview:
+        // off/connecting = card fill, on = accent fill.
+        binding.btnConnect.backgroundTintList = ContextCompat.getColorStateList(
+            requireContext(),
+            if (on) R.color.neblix_accent else R.color.neblix_card
+        )
+        binding.btnConnect.strokeColor = ContextCompat.getColorStateList(
+            requireContext(),
             when {
-                on -> R.drawable.neblix_circle_on
-                connecting -> R.drawable.neblix_circle_connecting
-                else -> R.drawable.neblix_circle_off
+                on -> R.color.neblix_accent
+                connecting -> R.color.neblix_text_secondary
+                else -> R.color.neblix_border
             }
         )
+        binding.btnConnect.strokeWidth =
+            (6 * resources.displayMetrics.density).toInt()
         binding.btnConnect.iconTint = ContextCompat.getColorStateList(
             requireContext(),
             if (on) R.color.neblix_bg else R.color.neblix_accent
@@ -319,6 +331,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     private fun doLayoutOff() {
         if (!::binding.isInitialized) return
         exitInfoRequestedForState = null
+        resolvedExitCountry = null
         binding.tvTitle.text = getString(R.string.neblix_disconnected)
         binding.tvSubtitle.text = getString(R.string.neblix_sub_disconnected)
         setConnectButton(on = false, connecting = false)
@@ -351,8 +364,9 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             if (!::binding.isInitialized) return@launch
             binding.tvExitIp.text = ip ?: getString(R.string.neblix_ip_unavailable)
             if (ip != null && selectedExitCode().isEmpty()) {
-                val country = withContext(Dispatchers.IO) { fetchCountryForIp(ip, socksPort) }
+                val country = withContext(Dispatchers.IO) { countryForExitIp(ip) }
                 if (::binding.isInitialized && !country.isNullOrBlank()) {
+                    resolvedExitCountry = country
                     binding.tvExitCountry.text = country
                 }
             }
@@ -382,18 +396,53 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         }
     }
 
-    private fun fetchCountryForIp(ip: String, socksPort: Int): String? {
-        val proxy = socksProxy(socksPort) ?: return null
+    /**
+     * Resolves the exit country from Tor's local geoip file (the same one
+     * Orbot installs for the Tor process): no network request, so nothing
+     * about the connection leaves the phone. Format per line:
+     * "rangeStart,rangeEnd,CC" with numeric IPv4 bounds, sorted ascending.
+     */
+    private fun countryForExitIp(ip: String): String? {
+        val target = ipv4ToLong(ip) ?: return null
         return try {
-            val conn = URL("https://ipapi.co/$ip/country_name/")
-                .openConnection(proxy) as HttpURLConnection
-            conn.connectTimeout = 15000
-            conn.readTimeout = 15000
-            conn.inputStream.bufferedReader().use { it.readText() }.trim()
-                .takeIf { it.isNotEmpty() && it.length < 80 }
+            val geoip = org.torproject.jni.GeoipUtils.getGeoIPFile(requireContext())
+            if (!geoip.exists()) return null
+            var code: String? = null
+            geoip.bufferedReader().useLines { lines ->
+                for (line in lines) {
+                    if (line.isEmpty() || line[0] == '#') continue
+                    val parts = line.split(',')
+                    if (parts.size < 3) continue
+                    val start = parts[0].trim().toLongOrNull() ?: continue
+                    if (start > target) break
+                    val end = parts[1].trim().toLongOrNull() ?: continue
+                    if (target <= end) {
+                        code = parts[2].trim().uppercase(Locale.ROOT)
+                        break
+                    }
+                }
+            }
+            val cc = code ?: return null
+            try {
+                Regionalization.getLocalizedNameForCountryCode(cc)
+            } catch (_: Throwable) {
+                cc
+            }
         } catch (_: Throwable) {
             null
         }
+    }
+
+    private fun ipv4ToLong(ip: String): Long? {
+        val parts = ip.trim().split('.')
+        if (parts.size != 4) return null
+        var value = 0L
+        for (part in parts) {
+            val octet = part.toLongOrNull() ?: return null
+            if (octet !in 0..255) return null
+            value = (value shl 8) or octet
+        }
+        return value
     }
 
     override fun onExitNodeSelected(countryCode: String) {
@@ -404,6 +453,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
                 .setAction(OrbotConstants.CMD_SET_EXIT).putExtra("exit", countryCode)
         )
         exitInfoRequestedForState = null
+        resolvedExitCountry = null
         updateLocationLabel()
         if (viewModel.uiState.value is ConnectUiState.On) requestExitInfo()
     }

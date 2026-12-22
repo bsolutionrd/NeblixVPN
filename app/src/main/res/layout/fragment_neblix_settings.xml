@@ -44,7 +44,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_vpn"
+                    android:text="@string/neblix_setting_vpn"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
                     <TextView
@@ -84,7 +84,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_socks"
+                    android:text="@string/neblix_setting_socks"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
                     <TextView
@@ -124,7 +124,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_boot"
+                    android:text="@string/neblix_setting_boot"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
                 </LinearLayout>
@@ -156,7 +156,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_updates"
+                    android:text="@string/neblix_setting_updates"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
                     <TextView
@@ -196,7 +196,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_language"
+                    android:text="@string/neblix_setting_language"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
                 </LinearLayout>
@@ -223,7 +223,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:text="@string/neblix_ads_title"
+                    android:text="@string/neblix_ads_title"
                 android:textColor="@color/neblix_text"
                 android:textSize="15sp" />
 
@@ -244,7 +244,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="@string/neblix_setting_block_ads"
+                    android:text="@string/neblix_setting_block_ads"
                         android:textColor="@color/neblix_text"
                         android:textSize="15sp" />
 
@@ -310,17 +310,16 @@
                 android:textSize="13sp"
                 android:visibility="gone" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAdsReconnect"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@drawable/neblix_btn_filled"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="14dp"
             android:paddingTop="11dp"
             android:paddingEnd="14dp"
@@ -329,20 +328,18 @@
             android:textAllCaps="false"
             android:textColor="@color/neblix_bg"
             android:textSize="15sp"
-            android:visibility="gone"
-            app:cornerRadius="12dp" />
+            android:visibility="gone" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAdsAllowDomain"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@drawable/neblix_btn"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="14dp"
             android:paddingTop="11dp"
             android:paddingEnd="14dp"
@@ -350,8 +347,7 @@
             android:text="@string/neblix_ads_allow_domain"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text"
-            android:textSize="15sp"
-            app:cornerRadius="12dp" />
+            android:textSize="15sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -362,17 +358,16 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAdvancedSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/neblix_btn"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="14dp"
             android:paddingTop="11dp"
             android:paddingEnd="14dp"
@@ -380,20 +375,18 @@
             android:text="@string/neblix_setting_advanced"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text"
-            android:textSize="15sp"
-            app:cornerRadius="12dp" />
+            android:textSize="15sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnMoreFunctions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@drawable/neblix_btn"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="14dp"
             android:paddingTop="11dp"
             android:paddingEnd="14dp"
@@ -401,8 +394,7 @@
             android:text="@string/neblix_setting_more"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text"
-            android:textSize="15sp"
-            app:cornerRadius="12dp" />
+            android:textSize="15sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -439,7 +431,7 @@
                         android:text="@string/neblix_about_title"
                         android:textColor="@color/neblix_text"
                         android:textSize="16sp"
-                        android:textStyle="bold" />
+                            android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvAboutVersion"
@@ -460,17 +452,16 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAboutFull"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="@drawable/neblix_btn"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="14dp"
             android:paddingTop="11dp"
             android:paddingEnd="14dp"
@@ -478,7 +469,6 @@
             android:text="@string/neblix_about_title"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text"
-            android:textSize="15sp"
-            app:cornerRadius="12dp" />
+            android:textSize="15sp" />
     </LinearLayout>
 </ScrollView>

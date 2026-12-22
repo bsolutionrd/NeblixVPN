@@ -76,8 +76,9 @@
             android:layout_height="196dp"
             android:layout_marginTop="26dp"
             android:layout_marginBottom="22dp"
-            android:background="@drawable/neblix_circle_off"
-            android:backgroundTint="@null"
+            app:backgroundTint="@color/neblix_card"
+            app:strokeColor="@color/neblix_border"
+            app:strokeWidth="6dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
@@ -162,17 +163,16 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnChangeLocationOn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/neblix_btn_accent"
-                android:backgroundTint="@null"
                 android:fontFamily="sans-serif-medium"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
                 android:paddingStart="14dp"
                 android:paddingTop="11dp"
                 android:paddingEnd="14dp"
@@ -180,8 +180,7 @@
                 android:text="@string/neblix_change_location"
                 android:textAllCaps="false"
                 android:textColor="@color/neblix_accent"
-                android:textSize="15sp"
-                app:cornerRadius="12dp" />
+                android:textSize="15sp" />
         </LinearLayout>
 
         <LinearLayout

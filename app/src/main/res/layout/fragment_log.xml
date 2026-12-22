@@ -30,17 +30,15 @@
         android:layout_marginTop="14dp"
         android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/chipAll"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/neblix_filter_all"
             android:background="@drawable/neblix_chip_unselected"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:stateListAnimator="@null"
             android:minWidth="0dp"
             android:paddingStart="14dp"
             android:paddingTop="7dp"
@@ -48,21 +46,18 @@
             android:paddingBottom="7dp"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text_secondary"
-            android:textSize="13sp"
-            app:cornerRadius="999dp" />
+            android:textSize="13sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/chipConnection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/neblix_filter_connection"
             android:background="@drawable/neblix_chip_unselected"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:stateListAnimator="@null"
             android:minWidth="0dp"
             android:paddingStart="14dp"
             android:paddingTop="7dp"
@@ -70,21 +65,18 @@
             android:paddingBottom="7dp"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text_secondary"
-            android:textSize="13sp"
-            app:cornerRadius="999dp" />
+            android:textSize="13sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/chipBridges"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/neblix_filter_bridges"
             android:background="@drawable/neblix_chip_unselected"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:stateListAnimator="@null"
             android:minWidth="0dp"
             android:paddingStart="14dp"
             android:paddingTop="7dp"
@@ -92,8 +84,7 @@
             android:paddingBottom="7dp"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text_secondary"
-            android:textSize="13sp"
-            app:cornerRadius="999dp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -102,17 +93,16 @@
         android:layout_marginTop="12dp"
         android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnCopyLog"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
 android:background="@drawable/neblix_btn"
-                android:backgroundTint="@null"
                 android:fontFamily="sans-serif-medium"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
                 android:paddingStart="14dp"
                 android:paddingTop="11dp"
                 android:paddingEnd="14dp"
@@ -120,21 +110,19 @@ android:background="@drawable/neblix_btn"
                 android:textAllCaps="false"
                 android:textSize="15sp"
             android:text="@string/neblix_copy"
-            android:textColor="@color/neblix_text"
-            app:cornerRadius="12dp" />
+            android:textColor="@color/neblix_text" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnClearLog"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:background="@drawable/neblix_btn"
-                android:backgroundTint="@null"
                 android:fontFamily="sans-serif-medium"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
                 android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
                 android:paddingStart="14dp"
                 android:paddingTop="11dp"
                 android:paddingEnd="14dp"
@@ -142,8 +130,7 @@ android:background="@drawable/neblix_btn"
                 android:textAllCaps="false"
                 android:textSize="15sp"
             android:text="@string/neblix_clear"
-            android:textColor="@color/neblix_text"
-            app:cornerRadius="12dp" />
+            android:textColor="@color/neblix_text" />
     </LinearLayout>
 
     <FrameLayout

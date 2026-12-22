@@ -35,18 +35,17 @@
         android:orientation="horizontal"
         android:padding="4dp">
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAppsAll"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="@drawable/neblix_seg_active"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="6dp"
             android:paddingTop="10dp"
             android:paddingEnd="6dp"
@@ -54,20 +53,18 @@
             android:text="@string/neblix_apps_all_phone"
             android:textAllCaps="false"
             android:textColor="@color/neblix_bg"
-            android:textSize="14sp"
-            app:cornerRadius="9dp" />
+            android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAppsChosen"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/neblix_seg_inactive"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:stateListAnimator="@null"
             android:paddingStart="6dp"
             android:paddingTop="10dp"
             android:paddingEnd="6dp"
@@ -75,8 +72,7 @@
             android:text="@string/neblix_apps_only_chosen"
             android:textAllCaps="false"
             android:textColor="@color/neblix_text_secondary"
-            android:textSize="14sp"
-            app:cornerRadius="9dp" />
+            android:textSize="14sp" />
     </LinearLayout>
 
     <LinearLayout

@@ -30,7 +30,7 @@
                 android:text="@string/neblix_change_location"
                 android:textColor="@color/neblix_text"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+            android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -41,16 +41,14 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnClose"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/neblix_btn_accent"
-            android:backgroundTint="@null"
             android:fontFamily="sans-serif-medium"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
             android:minHeight="0dp"
+                android:stateListAnimator="@null"
             android:minWidth="0dp"
             android:paddingStart="14dp"
             android:paddingTop="8dp"
@@ -59,8 +57,7 @@
             android:text="@string/neblix_close"
             android:textAllCaps="false"
             android:textColor="@color/neblix_accent"
-            android:textSize="15sp"
-            app:cornerRadius="12dp" />
+            android:textSize="15sp" />
     </LinearLayout>
 
     <View

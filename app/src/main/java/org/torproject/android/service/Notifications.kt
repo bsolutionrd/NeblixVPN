@@ -4,6 +4,10 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import androidx.core.content.ContextCompat
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
@@ -68,6 +72,23 @@ Notifications {
         return if (Prefs.isCamoEnabled) {
             Prefs.camoAppDisplayName ?: ""
         } else context.getString(R.string.orbot_vpn)
+    }
+
+    /**
+     * NeblixVPN logo (option C) as notification large icon: the real
+     * launcher foreground arcs over the brand navy background.
+     */
+    @JvmStatic
+    fun neblixLargeIcon(context: Context): Bitmap {
+        val size = 192
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(Color.parseColor("#0B1220"))
+        ContextCompat.getDrawable(context, R.drawable.ic_launcher_foreground)?.let { logo ->
+            logo.setBounds(0, 0, size, size)
+            logo.draw(canvas)
+        }
+        return bitmap
     }
 
     const val ORBOT_SERVICE_NOTIFICATION_CHANNEL = "orbot_channel_1"
