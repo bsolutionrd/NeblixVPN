@@ -49,3 +49,4 @@ jobs:
         name: neblixvpn-fullperm-foss-debug
         path: app/build/outputs/apk/fullpermFoss/debug/*.apk
         if-no-files-found: error
+# NeblixVPN CI
