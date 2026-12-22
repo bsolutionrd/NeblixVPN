@@ -25,8 +25,8 @@ kotlin {
 // versionName must match the GitHub release tag (v1.1.2 -> "1.1.2") so the
 // in-app update check compares against the real installed version, and
 // versionCode must never go down. Base 1799300200 was v1.1.0.
-val neblixVersionName = "1.1.4"
-val orbotBaseVersionCode = 1799300204
+val neblixVersionName = "1.1.5"
+val orbotBaseVersionCode = 1799300205
 
 configure<ApplicationExtension> {
     namespace = "org.torproject.android"
