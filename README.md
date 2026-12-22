@@ -1,44 +1,27 @@
 <div align="center">
 
-# [Orbot](https://orbot.app)
+# NeblixVPN
 
-### *Android Onion Routing Robot*
-
-[![Weblate Status](https://hosted.weblate.org/widget/guardianproject/orbot/svg-badge.svg)](https://hosted.weblate.org/engage/guardianproject/)
-[![Play Downloads](https://img.shields.io/github/downloads/guardianproject/orbot/total)](https://play.google.com/store/apps/details?id=org.torproject.android)
-
-Orbot is a free VPN and proxy app that empowers other apps to use the internet more securely. Orbot uses Tor to encrypt your Internet traffic and then hides it by bouncing through a series of computers around the world. Tor is free software and an open network that helps you defend against a form of network surveillance that threatens personal freedom and privacy, confidential business activities and relationships, and state security known as traffic analysis.
-
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/A-orbot_connected.png width="19%%"> <img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/B-choose-how.png width="20%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/C-Choose_Apps.png width="19%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/D-kindness_mode_screen.png width="19%">
-<img src=./fastlane/metadata/android/en-US/images/phoneScreenshots/E-more_screen.png width="19%">
+### *VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción*
 
 </div>
 
-Orbot is a crucial component of the Guardian Project, an initiative  that leads an effort
-to develop a secure and anonymous smartphone. This platform is designed for use by human rights
-activists, journalists and others around the world. Learn more: <https://guardianproject.info/>
+NeblixVPN es una VPN gratuita para Android basada en Tor: cifra tu tráfico y
+oculta tu IP haciéndolo pasar por la red Tor. Sin cuenta y sin suscripción.
+Interfaz sencilla en español, con conexión de un toque, elección de país de
+salida, selección de apps protegidas y puentes para redes que bloquean la
+conexión.
 
+## Crédito y licencia
 
-Tor protects your privacy on the internet by hiding the connection
-between your Internet address and the services you use. We believe that Tor
-is reasonably secure, but please ensure you read the usage instructions and
-learn to configure it properly. Learn more: <https://torproject.org/>
+NeblixVPN es un fork de código abierto de
+[Orbot](https://github.com/guardianproject/orbot-android), creado por
+Nathan Freitas / The Guardian Project. Todo el crédito del motor Tor y de la
+app original es de sus autores. Este fork cambia la marca y la interfaz; no es
+un producto oficial de Tor ni de The Guardian Project.
 
-<div align="center">
-  <table>
-    <tr>
-      <td><a href="https://github.com/guardianproject/orbot/releases/latest">Download the Latest Orbot Release</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://support.torproject.org/faq/">Tor FAQ (Frequently Asked Questions)</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://hosted.weblate.org/engage/guardianproject/">Please Contribute Your Translations</a></td>
-    </tr>
-  </table>
-</div>
+Licencia BSD de 3 cláusulas, igual que el proyecto original. El archivo
+`LICENSE` y los avisos de copyright originales se mantienen intactos.
 
 ### Build Instructions
 
@@ -48,20 +31,20 @@ Orbot is built with [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tun
 for this dependency. Once cloned, Android Studio + Gradle will take care of building the C code.
 
 ```bash
-git clone --recursive https://github.com/guardianproject/orbot-android
-# you should be good to go building Orbot
-cd orbot-android 
-# build a debug APK of orbot
+git clone --recursive https://github.com/bsolutionrd/NeblixVPN
+# you should be good to go building NeblixVPN
+cd NeblixVPN 
+# build a debug APK of NeblixVPN
 ./gradlew assembleFullpermFossDebug
 ```
 
 Or, if you already cloned the repo:
 
 ```bash
-cd orbot-android
+cd NeblixVPN
 git pull
 git submodule update --init --recursive
-# build a debug APK of orbot 
+# build a debug APK of NeblixVPN 
 ./gradlew assembleFullpermFossDebug
 ```
 
@@ -79,8 +62,8 @@ git status
 
 Orbot has two flavor dimensions. `fullperm` / `nightly` selects the app ID, and `play` / `foss` selects the store:
 
-- `foss`: no proprietary dependencies. Use this for F-Droid and other non-Play builds. The Orbot Tip Jar is hidden.
-- `play`: includes the Google Play Billing library for the Orbot Tip Jar (in-app tips). Use this for Google Play releases, e.g. `./gradlew assembleFullpermPlayRelease`.
+- `foss`: no proprietary dependencies. Use this for F-Droid and other non-Play builds. The tip jar is hidden.
+- `play`: includes the Google Play Billing library for the tip jar (in-app tips). Use this for Google Play releases, e.g. `./gradlew assembleFullpermPlayRelease`.
 
 ### Unit Tests 
 

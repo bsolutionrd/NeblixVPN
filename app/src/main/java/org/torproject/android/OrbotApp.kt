@@ -9,6 +9,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import org.torproject.android.localization.Languages
 import org.torproject.android.localization.LocaleHelper
 import org.torproject.android.service.circumvention.Transport.Companion.stateLocation
+import androidx.preference.PreferenceManager
 import org.torproject.android.util.Prefs
 
 import java.util.Locale
@@ -44,6 +45,12 @@ class OrbotApp : Application() {
 //        )
 
         Prefs.setContext(applicationContext)
+        // NeblixVPN ships with a Spanish UI by default.
+        if (!PreferenceManager.getDefaultSharedPreferences(applicationContext)
+                .contains(Prefs.PREF_DEFAULT_LOCALE)
+        ) {
+            Prefs.defaultLocale = "es"
+        }
         Prefs.orbotServiceLogClear()
         LocaleHelper.onAttach(applicationContext)
 

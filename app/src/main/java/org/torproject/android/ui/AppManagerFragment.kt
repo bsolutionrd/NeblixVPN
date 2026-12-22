@@ -13,7 +13,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.ListAdapter
 import android.widget.TextView
@@ -22,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
+import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -103,15 +103,10 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
 
         alSuggested = OrbotConstants.VPN_SUGGESTED_APPS
 
-        with(binding.toolbar) {
-            (context as AppCompatActivity).setSupportActionBar(this)
-            setNavigationOnClickListener {
-                // do something when click navigation
-                (context as AppCompatActivity).supportFragmentManager.popBackStack()
-            }
-
-            title = requireContext().getString(R.string.btn_choose_apps)
-        }
+        allPhoneMode = Prefs.torifiedApps.isBlank()
+        binding.btnAppsAll.setOnClickListener { setAppsMode(allPhone = true) }
+        binding.btnAppsChosen.setOnClickListener { setAppsMode(allPhone = false) }
+        updateAppsModeUi()
         return binding.root
     }
 
@@ -139,6 +134,39 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
         saveAppSettings()
     }
 
+
+    private fun setAppsMode(allPhone: Boolean) {
+        if (allPhoneMode == allPhone) return
+        allPhoneMode = allPhone
+        appSelectionChanged = true
+        updateAppsModeUi()
+        updateAppsCount()
+    }
+
+    private fun updateAppsModeUi() {
+        if (!::binding.isInitialized) return
+        val accent = ContextCompat.getColor(requireContext(), R.color.neblix_accent)
+        val card = ContextCompat.getColor(requireContext(), R.color.neblix_card)
+        val bg = ContextCompat.getColor(requireContext(), R.color.neblix_bg)
+        val text = ContextCompat.getColor(requireContext(), R.color.neblix_text)
+        binding.btnAppsAll.setBackgroundColor(if (allPhoneMode) accent else card)
+        binding.btnAppsAll.setTextColor(if (allPhoneMode) bg else text)
+        binding.btnAppsChosen.setBackgroundColor(if (allPhoneMode) card else accent)
+        binding.btnAppsChosen.setTextColor(if (allPhoneMode) text else bg)
+        binding.cardAppsAll.visibility = if (allPhoneMode) View.VISIBLE else View.GONE
+        binding.searchBarLayout.visibility = if (allPhoneMode) View.GONE else View.VISIBLE
+        binding.applistview.visibility = if (allPhoneMode) View.GONE else View.VISIBLE
+        if (allPhoneMode) binding.tvAppsNotFound.visibility = View.GONE
+    }
+
+    private fun updateAppsCount() {
+        if (!::binding.isInitialized) return
+        val total = (allApps?.size ?: 0) + (suggestedApps?.size ?: 0)
+        val chosen = (allApps.orEmpty() + suggestedApps.orEmpty()).count { it.isTorified }
+        val shown = if (allPhoneMode) total else chosen
+        binding.tvAppsCount.text = getString(R.string.neblix_apps_count, shown, total)
+    }
+
     private fun reloadApps() {
 
         scope.launch {
@@ -150,6 +178,8 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
             binding.progressBar.visibility = View.GONE
 
             filterApps(searchQuery.value)
+            updateAppsModeUi()
+            updateAppsCount()
         }
     }
 
@@ -168,6 +198,11 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
                 filteredList.clear()
                 filteredList.addAll(results)
                 (adapterAppsAll as? ArrayAdapter<*>)?.notifyDataSetChanged()
+                if (::binding.isInitialized) {
+                    binding.tvAppsNotFound.visibility =
+                        if (!allPhoneMode && results.none { it.app != null }) View.VISIBLE
+                        else View.GONE
+                }
             }
         }
     }
@@ -289,7 +324,7 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
                         View.OnFocusChangeListener { v: View, hasFocus: Boolean ->
                             if (hasFocus) v.setBackgroundColor(
                                 ContextCompat.getColor(
-                                    context, R.color.dark_purple
+                                    context, R.color.neblix_card
                                 )
                             ) else {
                                 v.setBackgroundColor(
@@ -311,7 +346,17 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
 
     private var appSelectionChanged = false
 
+    // NeblixVPN: empty torified list means the VPN covers the whole phone.
+    private var allPhoneMode: Boolean = true
+
     private fun saveAppSettings() {
+        if (allPhoneMode) {
+            if (Prefs.torifiedApps.isNotBlank()) {
+                Prefs.torifiedApps = ""
+                appSelectionChanged = true
+            }
+            return
+        }
         val allApps = allApps ?: return
         val suggestedApps = suggestedApps ?: return
 
@@ -353,21 +398,21 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
     }
 
     override fun onClick(v: View) {
-        // todo make whatever is clicked (box, icon, text) set selected=true on the TextView
-        // to make the text scroll, for now only selecting the text itself makes it scroll
-        var cbox: CheckBox? = null
-        if (v is CheckBox) cbox = v
-        else if (v.tag is CheckBox) cbox = v.tag as CheckBox
+        var cbox: SwitchMaterial? = null
+        if (v is SwitchMaterial) cbox = v
+        else if (v.tag is SwitchMaterial) cbox = v.tag as SwitchMaterial
         else if (v.tag is ListEntry) cbox = (v.tag as ListEntry).box
         if (cbox != null) {
             val app = cbox.tag as TorifiedApp
-            app.isTorified = !app.isTorified
+            // Clicking the switch already toggled it; icon/text clicks flip both.
+            app.isTorified = if (v is SwitchMaterial) cbox.isChecked else !app.isTorified
             cbox.isChecked = app.isTorified
+            updateAppsCount()
         }
     }
 
     private class ListEntry {
-        var box: CheckBox? = null
+        var box: SwitchMaterial? = null
         var text: TextView? = null // app name
         var icon: ImageView? = null
         var container: View? = null

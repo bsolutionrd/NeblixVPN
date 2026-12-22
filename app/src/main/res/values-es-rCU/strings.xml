@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="menu_log">Historial</string>
     <string name="menu_settings">Ajustes</string>
     <string name="menu_about">Acerca de</string>

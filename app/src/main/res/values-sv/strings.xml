@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Orbot är en kostnadsfri proxyapp som gör det möjligt för andra appar att använda internet säkrare. Orbot använder Tor för att kryptera internettrafiken och döljer den genom att skicka den via en serie datorer runt om i världen. Tor är fri programvara och ett öppet nätverk som hjälper dig att skydda dig mot en form av nätverksövervakning som hotar personlig frihet och integritet, konfidentiell affärsverksamhet och relationer samt statlig säkerhet, kallad trafikanalys.</string>
     <string name="menu_settings">Orbots inställningar</string>
     <string name="menu_log">Logg</string>

@@ -109,7 +109,11 @@ class OrbotActivity : BaseActivity() {
         val bottomNavigationContainer = findViewById<View>(R.id.bottomNavContainer)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            if (destination.id == R.id.connectFragment || destination.id == R.id.moreFragment || destination.id == R.id.kindnessFragment) {
+            if (destination.id in setOf(
+                    R.id.connectFragment, R.id.appManager, R.id.bridgesFragment,
+                    R.id.logFragment, R.id.neblixSettingsFragment
+                )
+            ) {
                 bottomNavigationContainer.visibility = View.VISIBLE
             } else {
                 bottomNavigationContainer.visibility = View.GONE
@@ -139,14 +143,9 @@ class OrbotActivity : BaseActivity() {
 
             if (lastNavMenuIndex != item.itemId) {
                 when (item.itemId) {
-                    R.id.connectFragment ->
-                        navController.navigate(R.id.connectFragment, null, navOptions)
-
-                    R.id.kindnessFragment ->
-                        navController.navigate(R.id.kindnessFragment, null, navOptions)
-
-                    R.id.moreFragment ->
-                        navController.navigate(R.id.moreFragment, null, navOptions)
+                    R.id.connectFragment, R.id.appManager, R.id.bridgesFragment,
+                    R.id.logFragment, R.id.neblixSettingsFragment ->
+                        navController.navigate(item.itemId, null, navOptions)
                 }
             }
             lastNavMenuIndex = item.itemId
@@ -175,7 +174,8 @@ class OrbotActivity : BaseActivity() {
             navController.currentBackStackEntry?.let {
                 when (it.destination.id) {
                     R.id.connectFragment -> finish()
-                    R.id.kindnessFragment, R.id.moreFragment -> {
+                    R.id.appManager, R.id.bridgesFragment, R.id.logFragment,
+                    R.id.neblixSettingsFragment -> {
                         bottomNavigationView.selectedItemId = R.id.connectFragment
                     }
 

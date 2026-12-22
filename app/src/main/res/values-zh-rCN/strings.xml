@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Orbot 是让其他应用更安全地使用互联网的免费代理应用。Orbot 使用 Tor 加密互联网流量，然后通过世界各地一系列计算机跳转来隐藏流量。Tor 是自由软件和开放网络，可帮您抵御称为流量分析的网络监控，网络监控威胁到个人自由和隐私、机密商业活动和关系以及政府安全。</string>
     <string name="menu_settings">Orbot 设置</string>
     <string name="menu_log">日志</string>

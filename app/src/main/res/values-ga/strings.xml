@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Is aip seachfhreastalaí saor in aisce é Orbot a chumhachtaíonn aipeanna eile an t-idirlíon a úsáid ar bhealach níos sláine. Úsáideann Orbot Tor chun do thrácht Idirlín a chriptiú agus ansin cuireann sé i bhfolach é trí phreabadh trí shraith ríomhairí ar fud an domhain. Is bogearraí saor in aisce agus líonra oscailte é Tor a chabhraíonn leat cosaint a dhéanamh i gcoinne cineál faireachais líonra a bhagraíonn saoirse phearsanta agus príobháideacht, gníomhaíochtaí agus caidrimh ghnó rúnda, agus slándáil stáit ar a dtugtar anailís tráchta.</string>
     <string name="menu_settings">Socruithe Orbot</string>
     <string name="system_vpn_settings">Socruithe VPN Android</string>

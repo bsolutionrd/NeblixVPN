@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Orbot digər tətbiqlərin internetdən daha təhlükəsiz istifadə etməsini təmin edən pulsuz proksi tətbiqidir. Orbot internet trafikinizi şifrələmək üçün Tor-dan istifadə edir və onu bütün dünyadakı bir sıra kompüterlərdən keçirərək gizlədir. Tor şəxsi azadlığı və məxfiliyi, məxfi biznes fəaliyyətlərini, əlaqələri və trafik analizi kimi tanınan dövlət təhlükəsizliyini təhdid edən şəbəkə nəzarəti formasına qarşı müdafiə etməyə kömək edən pulsuz proqram təminatı və açıq şəbəkədir.</string>
     <string name="menu_settings">Orbot Tənzimləmələri</string>
     <string name="menu_log">Qeyd</string>
