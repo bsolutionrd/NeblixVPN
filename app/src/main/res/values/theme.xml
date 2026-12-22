@@ -13,6 +13,9 @@
         <item name="alertDialogTheme">@style/OrbotDialogTheme</item>
     </style>
 
+    <!-- Named alias for the app theme (same design as DefaultTheme). -->
+    <style name="Theme.NeblixVPN" parent="DefaultTheme" />
+
     <style name="OrbotDialogTheme" parent="Base.Theme.AppCompat.Light.Dialog.Alert">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:background">@drawable/bg_modal_rounded</item>

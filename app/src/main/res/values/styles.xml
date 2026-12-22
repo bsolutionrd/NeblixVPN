@@ -67,7 +67,7 @@
         <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="NeblixTabIndicator" parent="Widget.MaterialComponents.BottomNavigationView.ActiveIndicator">
+    <style name="NeblixTabIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@android:color/transparent</item>
         <item name="shapeAppearance">@null</item>
     </style>
