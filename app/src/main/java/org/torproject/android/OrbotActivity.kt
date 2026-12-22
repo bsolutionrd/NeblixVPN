@@ -79,9 +79,53 @@ class OrbotActivity : BaseActivity() {
 
         } catch (e: RuntimeException) {
             Log.e(TAG, "createOrbot failed", e)
-            //catch this to avoid malicious launches as document Cure53 Audit: ORB-01-009 WP1/2: Orbot DoS via exported activity (High)
-            //clear malicious intent
+            // NeblixVPN: never close silently on the splash. Record the
+            // error and show it so it can be copied/shared for diagnosis.
+            org.torproject.android.util.StartupErrorLog.record(
+                applicationContext, "OrbotActivity.createOrbot", e
+            )
             intent = null
+            showStartupError(e)
+        }
+    }
+
+    private fun showStartupError(error: Throwable) {
+        try {
+            val detail = org.torproject.android.util.StartupErrorLog
+                .read(applicationContext) ?: error.toString()
+            val text = android.widget.TextView(this).apply {
+                setTextColor(0xFFFFFFFF.toInt())
+                textSize = 13f
+                setPadding(48, 48, 48, 48)
+                setTextIsSelectable(true)
+                this.text = "NeblixVPN no pudo abrir.\n\n" +
+                    "Toca Compartir y envía este error para corregirlo.\n\n" + detail
+            }
+            val share = android.widget.Button(this).apply {
+                this.text = "Compartir error"
+                setOnClickListener {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, detail)
+                    }
+                    startActivity(Intent.createChooser(send, "Compartir error"))
+                }
+            }
+            val close = android.widget.Button(this).apply {
+                this.text = "Cerrar"
+                setOnClickListener { finish() }
+            }
+            val layout = android.widget.LinearLayout(this).apply {
+                orientation = android.widget.LinearLayout.VERTICAL
+                setBackgroundColor(0xFF0B1220.toInt())
+                addView(share)
+                addView(close)
+                addView(
+                    android.widget.ScrollView(this@OrbotActivity).apply { addView(text) }
+                )
+            }
+            setContentView(layout)
+        } catch (_: Throwable) {
             finish()
         }
     }

@@ -22,11 +22,11 @@ kotlin {
 }
 
 // NeblixVPN release version. Bump BOTH values on every release: the APK
-// versionName must match the GitHub release tag (v1.1.1 -> "1.1.1") so the
+// versionName must match the GitHub release tag (v1.1.2 -> "1.1.2") so the
 // in-app update check compares against the real installed version, and
 // versionCode must never go down. Base 1799300200 was v1.1.0.
-val neblixVersionName = "1.1.1"
-val orbotBaseVersionCode = 1799300201
+val neblixVersionName = "1.1.2"
+val orbotBaseVersionCode = 1799300202
 
 configure<ApplicationExtension> {
     namespace = "org.torproject.android"

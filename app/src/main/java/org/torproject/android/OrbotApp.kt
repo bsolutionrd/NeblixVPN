@@ -19,6 +19,7 @@ class OrbotApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        org.torproject.android.util.StartupErrorLog.install(this)
 
         // set state dir for IPtProxy
         try {

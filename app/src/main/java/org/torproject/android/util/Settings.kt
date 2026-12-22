@@ -49,7 +49,13 @@ object Settings {
     private const val CURRENT_MIGRATION_STEP = 1
     private const val SETTINGS_TIMEOUT_MS = 3_000L
 
-    private lateinit var dataStore: DataStore<SettingsStore>
+    @Volatile
+    private var dataStore: DataStore<SettingsStore>? = null
+
+    private val initLatch = java.util.concurrent.CountDownLatch(1)
+
+    @Volatile
+    private var initStarted = false
 
     /**
      * Initialize Settings.
@@ -60,9 +66,44 @@ object Settings {
      * @param context - Application context. Reference will not be stored.
      */
     fun init(context: Context) {
+        // NeblixVPN: init() runs from PreferenceProvider.onCreate, on the
+        // main thread, before Application.onCreate and before the first
+        // frame. Building the Tink keyset talks to the Android keystore,
+        // which can be slow or hang on some devices; doing it here left
+        // the app frozen on the splash screen and then closed by the
+        // system. Everything now runs on a background thread and
+        // get()/set() wait with a bound, falling back to shared
+        // preferences through PreferenceProvider if not ready in time.
+        synchronized(this) {
+            if (initStarted) return
+            initStarted = true
+        }
+        val appContext = context.applicationContext
+        Thread {
+            try {
+                initInBackground(appContext)
+            } catch (t: Throwable) {
+                Log.e(Settings::class.simpleName, "Settings init failed", t)
+            } finally {
+                initLatch.countDown()
+            }
+            try {
+                val store = dataStore ?: return@Thread
+                runBlocking {
+                    if (store.data.first().migrated < CURRENT_MIGRATION_STEP) {
+                        migrate(appContext)
+                    }
+                }
+            } catch (t: Throwable) {
+                Log.e(Settings::class.simpleName, "Settings migration failed", t)
+            }
+        }.start()
+    }
+
+    private fun initInBackground(context: Context) {
         val settingsFile = context.preferencesDataStoreFile(SETTINGS_FILE_NAME)
 
-        try {
+        dataStore = try {
             AeadConfig.register()
 
             val aead = AndroidKeysetManager.Builder()
@@ -79,7 +120,7 @@ object Settings {
                 SETTINGS_FILE_NAME.encodeToByteArray()
             )
 
-            dataStore = DataStoreFactory.create(
+            DataStoreFactory.create(
                 serializer,
                 ReplaceFileCorruptionHandler { SettingsStoreSerializer.defaultValue },
                 produceFile = { settingsFile })
@@ -90,29 +131,19 @@ object Settings {
                 "Couldn't use AheadSerializer, failing back to unencrypted Settings: $t"
             )
 
-            dataStore = DataStoreFactory.create(
+            DataStoreFactory.create(
                 SettingsStoreSerializer,
                 ReplaceFileCorruptionHandler { SettingsStoreSerializer.defaultValue },
                 produceFile = { settingsFile })
         }
+    }
 
-        // NeblixVPN: never block the main thread here. init() runs from
-        // PreferenceProvider.onCreate, before Application.onCreate and before
-        // the first frame; a slow keystore/DataStore read there leaves the
-        // app stuck on the splash screen. Migration runs in the background;
-        // get()/set() below carry their own timeouts.
-        val appContext = context.applicationContext
-        Thread {
-            try {
-                runBlocking {
-                    if (dataStore.data.first().migrated < CURRENT_MIGRATION_STEP) {
-                        migrate(appContext)
-                    }
-                }
-            } catch (t: Throwable) {
-                Log.e(Settings::class.simpleName, "Settings migration failed", t)
-            }
-        }.start()
+    /** Bounded wait for the background init; throws if not ready. */
+    private fun awaitDataStore(): DataStore<SettingsStore> {
+        dataStore?.let { return it }
+        initLatch.await(SETTINGS_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
+        return dataStore
+            ?: throw IllegalStateException("Settings not ready yet")
     }
 
     /**
@@ -135,7 +166,7 @@ object Settings {
         // PreferenceProvider falls back to shared preferences on failure.
         runBlocking {
             withTimeout(SETTINGS_TIMEOUT_MS) {
-            dataStore.updateData {
+            awaitDataStore().updateData {
                 when (key) {
                     Prefs.PREF_PROXY_TYPE -> it.copy(proxyType = value)
                     Prefs.PREF_PROXY_HOST -> it.copy(proxyHost = value)
@@ -169,12 +200,12 @@ object Settings {
         return runBlocking {
             withTimeoutOrNull(SETTINGS_TIMEOUT_MS) {
             when (key) {
-                Prefs.PREF_PROXY_TYPE -> dataStore.data.first().proxyType
-                Prefs.PREF_PROXY_HOST -> dataStore.data.first().proxyHost
-                Prefs.PREF_PROXY_PORT -> dataStore.data.first().proxyPort
-                Prefs.PREF_PROXY_USERNAME -> dataStore.data.first().proxyUsername
-                Prefs.PREF_PROXY_PASSWORD -> dataStore.data.first().proxyPassword
-                Prefs.PREF_SHADOW_SOCKS_PROXY -> dataStore.data.first().proxySs
+                Prefs.PREF_PROXY_TYPE -> awaitDataStore().data.first().proxyType
+                Prefs.PREF_PROXY_HOST -> awaitDataStore().data.first().proxyHost
+                Prefs.PREF_PROXY_PORT -> awaitDataStore().data.first().proxyPort
+                Prefs.PREF_PROXY_USERNAME -> awaitDataStore().data.first().proxyUsername
+                Prefs.PREF_PROXY_PASSWORD -> awaitDataStore().data.first().proxyPassword
+                Prefs.PREF_SHADOW_SOCKS_PROXY -> awaitDataStore().data.first().proxySs
                 else -> throw RuntimeException("Couldn't get preference, unknown key $key")
             }
             }
@@ -196,7 +227,7 @@ object Settings {
     private suspend fun migrate(context: Context) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
 
-        dataStore.updateData { store ->
+        awaitDataStore().updateData { store ->
             store.copy(
                 migrated = CURRENT_MIGRATION_STEP,
                 proxyType = prefs.getString(Prefs.PREF_PROXY_TYPE, null) ?: store.proxyType,
