@@ -1,23 +1,27 @@
 package org.torproject.android.ui.connect
 
+import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
-
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-
 import org.torproject.android.R
 import org.torproject.android.Regionalization
 import org.torproject.android.databinding.ExitNodeBottomSheetBinding
 import org.torproject.android.localization.Languages
-import org.torproject.android.util.Prefs
+import org.torproject.android.service.OrbotConstants
+import org.torproject.android.service.OrbotService
 import org.torproject.android.ui.OrbotBottomSheetDialogFragment
-
+import org.torproject.android.util.Prefs
+import org.torproject.android.util.normalize
+import org.torproject.android.util.sendIntentToService
 import java.text.Collator
 import java.util.Locale
 import java.util.TreeMap
@@ -28,51 +32,87 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
         fun onExitNodeSelected(countryCode: String)
     }
 
-    private val sortedCountries = TreeMap<String, Locale>(Collator.getInstance())
-
     private lateinit var binding: ExitNodeBottomSheetBinding
-    private var selectedCode: String? = null
+    private var selectedCode: String = ""
+    private var allItems: List<Pair<String, String>> = emptyList()
+    private lateinit var adapter: ExitNodeAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = ExitNodeBottomSheetBinding.inflate(layoutInflater)
-
-        // exitNodes returns {XY} for country but null for world
+        binding = ExitNodeBottomSheetBinding.inflate(inflater, container, false)
         selectedCode = Prefs.exitNodes
             ?.removePrefix("{")
             ?.removeSuffix("}")
-            ?: ""
-        binding.rvExitNodes.layoutManager = LinearLayoutManager(context)
+            ?.trim()
+            .orEmpty()
 
-        val items = mutableListOf<Pair<String, String>>()
-
-        // Default world option
-        items.add("" to getString(R.string.globe) + " " + getString(R.string.vpn_default_world))
+        val sortedCountries = TreeMap<String, Locale>(Collator.getInstance())
         Regionalization.countriesForExitNodeUi.forEach {
             val locale = Languages.buildLocaleForLanguage("", it)
             sortedCountries[locale.displayCountry] = locale
         }
-
+        val items = mutableListOf<Pair<String, String>>()
+        items.add("" to getString(R.string.neblix_auto_best_route))
         sortedCountries.forEach { (name, locale) ->
             val display = Regionalization.getFlagEmojiForCountryCode(locale.country) + " " + name
             items.add(locale.country to display)
         }
+        allItems = items
 
-        binding.rvExitNodes.adapter = ExitNodeAdapter(items)
-
+        adapter = ExitNodeAdapter(items)
+        binding.rvExitNodes.layoutManager = LinearLayoutManager(context)
+        binding.rvExitNodes.adapter = adapter
+        binding.btnClose.setOnClickListener { dismiss() }
+        binding.etSearchCountry.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {
+                filter(s?.toString().orEmpty())
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
         return binding.root
     }
 
+    private fun filter(query: String) {
+        val q = query.lowercase().trim().normalize()
+        val filtered = if (q.isEmpty()) allItems else allItems.filter {
+            it.second.lowercase().normalize().contains(q)
+        }
+        adapter.submit(filtered)
+        binding.tvNotFound.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        binding.rvExitNodes.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun findConnectFragment(): ConnectFragment? {
+        fun search(fragments: List<Fragment>): ConnectFragment? {
+            for (f in fragments) {
+                if (f is ConnectFragment) return f
+                search(f.childFragmentManager.fragments)?.let { return it }
+            }
+            return null
+        }
+        val navHost = requireActivity().supportFragmentManager.fragments
+            .filterIsInstance<NavHostFragment>().firstOrNull()
+        return navHost?.let { search(it.childFragmentManager.fragments) }
+            ?: search(requireActivity().supportFragmentManager.fragments)
+    }
+
     private inner class ExitNodeAdapter(
-        private val list: List<Pair<String, String>>,
+        private var list: List<Pair<String, String>>,
     ) : RecyclerView.Adapter<ExitNodeAdapter.ViewHolder>() {
+
+        fun submit(newList: List<Pair<String, String>>) {
+            list = newList
+            notifyDataSetChanged()
+        }
 
         inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
             val text: TextView = view.findViewById(R.id.tvCountry)
-            val check: ImageView = view.findViewById(R.id.ivCheckmark)
+            val sub: TextView = view.findViewById(R.id.tvCountrySub)
+            val current: TextView = view.findViewById(R.id.tvCurrent)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -83,20 +123,26 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val (code, displayName) = list[position]
-
+            val isSelected = code == selectedCode
             holder.text.text = displayName
-            holder.check.visibility = if (code == selectedCode) View.VISIBLE else View.GONE
-
+            holder.sub.visibility = if (code.isEmpty()) View.VISIBLE else View.GONE
+            if (code.isEmpty()) holder.sub.text = getString(R.string.neblix_auto_best_route_sub)
+            holder.current.visibility = if (isSelected) View.VISIBLE else View.GONE
+            holder.itemView.setBackgroundResource(
+                if (isSelected) R.drawable.neblix_card_selected else R.drawable.neblix_card
+            )
             holder.itemView.setOnClickListener {
-                val prev = selectedCode
                 selectedCode = code
-                notifyItemChanged(list.indexOfFirst { it.first == prev })
-                val navHostFragment =
-                    requireActivity().supportFragmentManager.fragments[0] as NavHostFragment
-                val connectFrag =
-                    navHostFragment.childFragmentManager.fragments.last() as ConnectFragment
-                notifyItemChanged(position)
-                connectFrag.onExitNodeSelected(code)
+                val connectFrag = findConnectFragment()
+                if (connectFrag != null) {
+                    connectFrag.onExitNodeSelected(code)
+                } else {
+                    Prefs.exitNodes = if (code.isEmpty()) "" else "{$code}"
+                    requireContext().sendIntentToService(
+                        Intent(requireActivity(), OrbotService::class.java)
+                            .setAction(OrbotConstants.CMD_SET_EXIT).putExtra("exit", code)
+                    )
+                }
                 dismiss()
             }
         }

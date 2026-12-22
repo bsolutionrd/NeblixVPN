@@ -86,4 +86,22 @@
         android:name="org.torproject.android.ui.AppManagerFragment"
         android:label="fragment apps" />
 
+
+    <fragment
+        android:id="@+id/bridgesFragment"
+        android:name="org.torproject.android.ui.neblix.BridgesFragment"
+        android:label="fragment_bridges"
+        tools:layout="@layout/fragment_bridges" />
+
+    <fragment
+        android:id="@+id/logFragment"
+        android:name="org.torproject.android.ui.neblix.LogFragment"
+        android:label="fragment_log"
+        tools:layout="@layout/fragment_log" />
+
+    <fragment
+        android:id="@+id/neblixSettingsFragment"
+        android:name="org.torproject.android.ui.neblix.NeblixSettingsFragment"
+        android:label="fragment_neblix_settings"
+        tools:layout="@layout/fragment_neblix_settings" />
 </navigation>

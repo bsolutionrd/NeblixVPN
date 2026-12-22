@@ -40,7 +40,7 @@ configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = namespace
+        applicationId = "com.neblixvpn.app"
         versionCode = orbotBaseVersionCode
         versionName = getVersionName().get()
         minSdk = 24
@@ -111,7 +111,7 @@ configure<ApplicationExtension> {
         }
         create("nightly") {
             dimension = "free"
-            applicationId = "org.torproject.android.nightly"
+            applicationId = "com.neblixvpn.app.nightly"
             versionCode = (Date().time / 1000).toInt()
         }
         // Google Play builds: includes the proprietary Play Billing library for the Orbot Tip Jar

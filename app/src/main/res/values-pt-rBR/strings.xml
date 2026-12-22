@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Orbot é um aplicativo de proxy livre que permite que outros aplicativos acessem a internet com mais segurança. Orbot usa o Tor para criptografar seu tráfego na internet e então o esconde \"pulando\" entre uma série de computadores ao redor do mundo. Tor é um software livre e de rede aberta que ajuda você a se defender de certas formas de vigilância que ameaçam privacidade e liberdade pessoais, atividades e relações comerciais confidenciais e segurança estatal conhecida como análise de tráfego.</string>
     <string name="menu_settings">Configurações do Orbot</string>
     <string name="menu_log">Registro</string>

@@ -3,7 +3,7 @@
     <string name="pref_start_boot_title">Orbot-y Boot-da başladyň</string>
     <string name="pref_start_boot_summary">Android enjamyňyz açylanda Orbot awtomatiki işe giriziň we Tor-y birikdiriň</string>
     <string name="pref_proxy_password_summary">Proksi Paroly (Islege Görä)</string>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="menu_settings">Sazlamalar</string>
     <string name="menu_log">Hasaba gir</string>
     <string name="menu_about">Hakynda</string>

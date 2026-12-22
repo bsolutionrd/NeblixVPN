@@ -1,14 +1,17 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:id="@+id/connectFragment"
-        android:icon="@drawable/ic_onion"
-        android:title="@string/connect" />
-    <item
-        android:id="@+id/kindnessFragment"
-        android:icon="@drawable/ic_heart"
-        android:title="@string/menu_kindness" />
-    <item
-        android:id="@+id/moreFragment"
-        android:icon="@drawable/ic_more"
-        android:title="@string/menu_more" />
+    <item android:id="@+id/connectFragment"
+        android:icon="@drawable/ic_neblix_power"
+        android:title="@string/neblix_tab_connection" />
+    <item android:id="@+id/appManager"
+        android:icon="@drawable/ic_neblix_apps"
+        android:title="@string/neblix_tab_apps" />
+    <item android:id="@+id/bridgesFragment"
+        android:icon="@drawable/ic_neblix_bridges"
+        android:title="@string/neblix_tab_bridges" />
+    <item android:id="@+id/logFragment"
+        android:icon="@drawable/ic_neblix_log"
+        android:title="@string/neblix_tab_log" />
+    <item android:id="@+id/neblixSettingsFragment"
+        android:icon="@drawable/ic_settings_gear"
+        android:title="@string/neblix_tab_settings" />
 </menu>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Orbot</string>
+    <string name="app_name">NeblixVPN</string>
     <string name="app_description">Orbot adalah aplikasi proksi gratis yang memungkinkan aplikasi-aplikasi lainnya untuk menggunakan internet dengan lebih aman. Orbot menggunakan Tor untuk mengenkripsi lalu lintas internet Anda dan menyembunyikannya dengan mengalihkan lalu lintas tersebut melalui serangkaian komputer di seluruh dunia. Tor adalah perangkat lunak gratis dan jaringan terbuka yang membantu Anda melindungi diri terhadap pengawasan jaringan yang dikenal sebagai analisis lalu lintas, yang mengancam kebebasan pribadi dan privasi, aktivitas bisnis dan relasi rahasia, serta keamanan negara.</string>
     <string name="menu_settings">Pengaturan Orbot</string>
     <string name="menu_log">Log</string>

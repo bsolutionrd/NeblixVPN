@@ -292,10 +292,16 @@ class ConfigConnectionBottomSheet :
 
     fun closeAndConnect() {
         dismiss()
-        val navHostFragment =
-            requireActivity().supportFragmentManager.fragments[0] as NavHostFragment
-        val connectFrag = navHostFragment.childFragmentManager.fragments.last() as ConnectFragment
-        if (connectFrag.viewModel.uiState == ConnectUiState.Off) {
+        val navHostFragment = requireActivity().supportFragmentManager.fragments
+            .filterIsInstance<NavHostFragment>().firstOrNull()
+        val connectFrag = navHostFragment?.childFragmentManager?.fragments
+            ?.filterIsInstance<ConnectFragment>()?.firstOrNull()
+        if (connectFrag == null) {
+            // Opened from another tab (e.g. Puentes): preferences are already
+            // saved; the user connects from the Conexión tab.
+            return
+        }
+        if (connectFrag.viewModel.uiState.value == ConnectUiState.Off) {
             // manually trigger UI update before this unclear to the user 3 second freeze
             connectFrag.refreshMenuList(requireContext())
             connectFrag.stopTorAndVpn()
