@@ -1,3 +1,14 @@
+NeblixVPN - VPN gratuita con Tor para Android
+Copyright (c) 2026, Black Solution (modificaciones, rediseño y marca NeblixVPN)
+
+NeblixVPN es un fork de código abierto de Orbot (The Guardian Project),
+distribuido bajo la licencia BSD de 3 cláusulas. Los avisos de copyright y
+las licencias originales se conservan intactos a continuación, como exige
+la licencia. NeblixVPN no es un producto oficial de The Guardian Project
+ni de The Tor Project.
+
+============================================================
+
 This file contains the license for Orbot, a free software project to
 provide anonymity on the Internet from a Google Android device.
 

@@ -1,117 +1,81 @@
-<div align="center">
+<p align="center">
+  <img src="assets/neblixvpn-logo.svg" width="160" alt="Logo de NeblixVPN">
+</p>
 
-# NeblixVPN
+<h1 align="center">NeblixVPN</h1>
 
-### *VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción*
+<p align="center"><strong>VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción</strong></p>
 
-</div>
+<p align="center">
+  <a href="https://github.com/bsolutionrd/NeblixVPN/releases/latest"><img src="https://img.shields.io/github/v/release/bsolutionrd/NeblixVPN?label=%C3%BAltima%20versi%C3%B3n&color=2DD4BF" alt="Última versión"></a>
+  <a href="https://github.com/bsolutionrd/NeblixVPN/releases"><img src="https://img.shields.io/github/downloads/bsolutionrd/NeblixVPN/total?label=descargas&color=2DD4BF" alt="Descargas totales"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-BSD--3--Clause-2DD4BF" alt="Licencia BSD-3-Clause"></a>
+  <img src="https://img.shields.io/badge/plataforma-Android-2DD4BF" alt="Plataforma Android">
+  <a href="https://github.com/bsolutionrd/NeblixVPN/actions/workflows/android.yml"><img src="https://img.shields.io/github/actions/workflow/status/bsolutionrd/NeblixVPN/android.yml?branch=master&label=compilaci%C3%B3n&color=2DD4BF" alt="Estado de compilación"></a>
+</p>
 
-NeblixVPN es una VPN gratuita para Android basada en Tor: cifra tu tráfico y
-oculta tu IP haciéndolo pasar por la red Tor. Sin cuenta y sin suscripción.
-Interfaz sencilla en español, con conexión de un toque, elección de país de
-salida, selección de apps protegidas y puentes para redes que bloquean la
-conexión.
+NeblixVPN protege tu conexión en Android con un solo toque: cifra tu tráfico y lo pasa por la red Tor para que las páginas y apps que usas no vean tu IP real. Sin cuenta, sin suscripción y sin servidores propios que registrar lo que haces.
 
-## Crédito y licencia
+## Descarga
 
-NeblixVPN es un fork de código abierto de
-[Orbot](https://github.com/guardianproject/orbot-android), creado por
-Nathan Freitas / The Guardian Project. Todo el crédito del motor Tor y de la
-app original es de sus autores. Este fork cambia la marca y la interfaz; no es
-un producto oficial de Tor ni de The Guardian Project.
+**[Descargar la última versión (APK)](https://github.com/bsolutionrd/NeblixVPN/releases/latest)**
 
-Licencia BSD de 3 cláusulas, igual que el proyecto original. El archivo
-`LICENSE` y los avisos de copyright originales se mantienen intactos.
+1. Abre el enlace y descarga el archivo `.apk` de la última versión.
+2. Ábrelo en tu teléfono Android e instálalo (Android puede pedirte permiso para instalar desde tu navegador).
+3. Abre NeblixVPN, toca el botón grande y listo: estás protegido.
 
-### Build Instructions
+## Vista previa
 
-#### Obtaining `hev-socks5-tunnel` Native Code Dependency
+<p align="center">
+  <img src="assets/pantalla-conexion.svg" width="170" alt="Pantalla Conexión de NeblixVPN">
+  <img src="assets/pantalla-apps.svg" width="170" alt="Pantalla Apps de NeblixVPN">
+  <img src="assets/pantalla-puentes.svg" width="170" alt="Pantalla Puentes de NeblixVPN">
+  <img src="assets/pantalla-registro.svg" width="170" alt="Pantalla Registro de NeblixVPN">
+  <img src="assets/pantalla-ajustes.svg" width="170" alt="Pantalla Ajustes de NeblixVPN">
+</p>
 
-Orbot is built with [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel). Before you can build Orbot, you'll need to clone the submodule
-for this dependency. Once cloned, Android Studio + Gradle will take care of building the C code.
+## Funciones
+
+- **Un toque para conectar**: botón grande, estado claro (Desconectado, Conectando..., Conectado) y tu IP y país de salida a la vista.
+- **Cambiar ubicación**: elige el país de salida o deja «Automático (mejor ruta)», conectado o desconectado.
+- **Apps protegidas**: protege todo el teléfono o solo las apps que elijas, con buscador y contador.
+- **Puentes**: si tu red bloquea la conexión, usa puentes (Automático, Snowflake, obfs4 o personalizado) para entrar igual.
+- **Registro en vivo**: mira lo que hace la app, con filtros, copiar y limpiar.
+- **Ajustes simples**: VPN de todo el teléfono, modo proxy local (SOCKS) y conectar al iniciar el teléfono.
+- **En español y sin tecnicismos**: pensado para quien no sabe qué es Tor y no necesita saberlo.
+- **Sin cuenta y sin suscripción**: gratis, de código abierto y sin rastreo.
+
+## ¿Cómo funciona?
+
+Al conectar, NeblixVPN crea un túnel cifrado en tu teléfono y manda tu tráfico por la red Tor, una red mundial de relevos voluntarios. Tu tráfico salta por varios relevos antes de llegar a internet, así que la página que visitas ve la IP del último relevo, no la tuya, y tu proveedor de internet no ve qué páginas visitas.
+
+No hay servidores de NeblixVPN: la red es de voluntarios, por eso no hace falta cuenta ni pago.
+
+## Límites honestos
+
+- **Es más lento que un VPN comercial**: tu tráfico da varias vueltas por el mundo. Sirve para privacidad, no para velocidad.
+- **El país de salida depende de los nodos disponibles**: puedes pedir un país, pero no es como elegir servidor en un VPN de pago; si no hay salida en ese país, la conexión puede tardar o fallar.
+- **No desbloquea streaming**: Netflix y similares bloquean las salidas de Tor; NeblixVPN no sirve para ver catálogos de otros países.
+- **Un solo VPN activo en Android**: si usas otro VPN o bloqueador con VPN local, tienes que apagarlo para usar NeblixVPN, y viceversa.
+
+## Compilar desde el código
+
+Requisitos: Java 24, Android SDK 37.0 y NDK 30.
 
 ```bash
-git clone --recursive https://github.com/bsolutionrd/NeblixVPN
-# you should be good to go building NeblixVPN
-cd NeblixVPN 
-# build a debug APK of NeblixVPN
-./gradlew assembleFullpermFossDebug
-```
-
-Or, if you already cloned the repo:
-
-```bash
+git clone --recursive https://github.com/bsolutionrd/NeblixVPN.git
 cd NeblixVPN
-git pull
-git submodule update --init --recursive
-# build a debug APK of NeblixVPN 
 ./gradlew assembleFullpermFossDebug
 ```
 
-If, sometime later, you pull new commits to Orbot an and see that there are changes to `app/src/main/jni/hev-socks5-tunnel` that means that the `hev-socks5-tunnel` version we use in Orbot has been updated. You will have to update to the new version of `hev-socks5-tunnel` by running:
+El APK queda en `app/build/outputs/apk/fullpermFoss/debug/`. La variante `foss` no incluye dependencias propietarias.
 
-```bash
-# update to the new version of hev-socks5-tunnel Orbot uses
-git submodule update --init --recursive
+## Licencia y crédito
 
-# you should no longer see that there are changes to hev-socks5-tunnel in git...
-git status 
-```
+NeblixVPN es un fork de código abierto de [Orbot](https://github.com/guardianproject/orbot-android), la app de The Guardian Project que lleva Tor a Android, distribuido bajo la licencia BSD de 3 cláusulas (ver [LICENSE](LICENSE)). El motor de Tor y el trabajo original son de Nathan Freitas, The Guardian Project y The Tor Project; el rediseño, la marca NeblixVPN y los textos en español son de Black Solution.
 
-### Build Flavors
+NeblixVPN **no** es un producto oficial de The Guardian Project ni de The Tor Project, y no está respaldado por ellos.
 
-Orbot has two flavor dimensions. `fullperm` / `nightly` selects the app ID, and `play` / `foss` selects the store:
+---
 
-- `foss`: no proprietary dependencies. Use this for F-Droid and other non-Play builds. The tip jar is hidden.
-- `play`: includes the Google Play Billing library for the tip jar (in-app tips). Use this for Google Play releases, e.g. `./gradlew assembleFullpermPlayRelease`.
-
-### Unit Tests 
-
-Orbot has unit tests for bridge parsing, please add new tests when introducing new features and tests to ensure old features work correctly are kindly welcomed.
-
-To run the test suite:
-
-```bash
-./gradlew :app:testFullpermFossDebugUnitTest
-```
-
-### Viewing Logs 
-
-Recently `tor` was added to be its own Linux process on Android instead of having it run within the primary app process. That means that you will no longer see logs from `tor`, `OrbotService`, `OrbotVPNManager`, etc. within Android Studio. In order to see these logs you can use:
-
-
-`adb logcat  --pid=$(adb shell pidof -s "org.torproject.android.debug") -v color` to see the app logs in your terminal
-
-`adb logcat  --pid=$(adb shell pidof -s "org.torproject.android.debug:tor") -v color` and to see the `tor` process logs.
-
-**There is a helper script to get both of these logs printed side-by-side with `tmux`. From the root directory run:
-
-```bash
-./scripts/view_logs_tmux.sh
-```
-
-You may need to initially do some configuration to obtain `tmux` and add `adb` to your `PATH`:
-
-```bash
-# on Mac OS 
-brew install tmux 
-
-
-# on debian + friends:
-sudo apt intstall tmux 
-
-# then make sure adb is in your path in your .bashrc or similar file:
-export ANDROID_HOME=~/Android/Sdk
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-
-
-# on mac you do the above or you can get a copy of adb via homebrew...
-brew install android-platform-tools
-```
-
-### Checking for Android updates 
-```bash
-./gradlew versionCatalogUpdate --check
-```
-
-**Copyright &#169; 2009-2026, Nathan Freitas, The Guardian Project**
+<p align="center">NeblixVPN · Black Solution</p>
