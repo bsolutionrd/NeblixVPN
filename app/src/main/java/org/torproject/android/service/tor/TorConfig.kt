@@ -59,6 +59,10 @@ object TorConfig {
         conf.add("DNSPort ${NetworkUtils.checkPortOrAuto(dnsPort)} $isolate")
         conf.add("VirtualAddrNetwork 10.192.0.0/10")
         conf.add("AutomapHostsOnResolve 1")
+        // Conflux (traffic splitting across two circuits) is on by default
+        // via consensus in Tor 0.4.8+; set it explicitly so a stale cached
+        // consensus cannot leave this client on a single slow circuit.
+        conf.add("ConfluxEnabled 1")
         conf.add("DormantClientTimeout 10 minutes")
         conf.add("DormantCanceledByStartup 1")
         conf.add("DisableNetwork 0")

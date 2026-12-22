@@ -547,7 +547,12 @@ object Prefs {
 
     @JvmStatic
     fun orbotServiceLogAppend(logLine: String) {
-        cr?.putPref(PREF_ORBOT_SERVICE_LOG, getOrbotServiceLog() + "\n" + logLine)
+        // Cap the log: appending used to rewrite the whole (encrypted)
+        // preference on every line, growing without bound and slowing the
+        // service the longer it ran. Keep only the most recent lines.
+        val lines = (getOrbotServiceLog() + "\n" + logLine).lines()
+        val trimmed = if (lines.size > 300) lines.takeLast(300) else lines
+        cr?.putPref(PREF_ORBOT_SERVICE_LOG, trimmed.joinToString("\n"))
     }
 
     fun getOrbotServiceLog(): String {
