@@ -76,6 +76,7 @@ class OrbotActivity : BaseActivity() {
         }
         try {
             createOrbot()
+            maybeOpenUpdateFlow(intent)
 
         } catch (e: Throwable) {
             // Throwable, not just RuntimeException: a class-loading or
@@ -133,6 +134,31 @@ class OrbotActivity : BaseActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        maybeOpenUpdateFlow(intent)
+    }
+
+    /** Update notification tap: open the in-app update flow. */
+    private fun maybeOpenUpdateFlow(intent: Intent?) {
+        if (intent?.getBooleanExtra(
+                org.torproject.android.util.UpdateChecker.EXTRA_OPEN_UPDATE, false
+            ) != true
+        ) return
+        intent.removeExtra(
+            org.torproject.android.util.UpdateChecker.EXTRA_OPEN_UPDATE
+        )
+        window.decorView.post {
+            if (isFinishing || isDestroyed) return@post
+            org.torproject.android.util.Prefs.setContext(applicationContext)
+            val update = org.torproject.android.util.UpdateChecker.storedUpdate()
+            if (update != null) {
+                org.torproject.android.util.UpdateInstaller.show(this, update)
+            }
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.apply {
@@ -157,9 +183,14 @@ class OrbotActivity : BaseActivity() {
         val bottomNavigationContainer = findViewById<View>(R.id.bottomNavContainer)
         // NeblixVPN: keep the 5 tabs above Android's gesture/navigation
         // bar instead of colliding with it.
+        // Fixed extra space under the labels: on phones without
+        // edge-to-edge the navigation inset arrives as 0 and the gesture
+        // pill still overlaps the tab labels (seen on the user's S25+),
+        // so the inset alone is not enough.
+        val menuBottomExtraPx = (24 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(bottomNavigationContainer) { v, insets ->
             val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            v.setPadding(navBars.left, 0, navBars.right, navBars.bottom)
+            v.setPadding(navBars.left, 0, navBars.right, navBars.bottom + menuBottomExtraPx)
             insets
         }
 

@@ -149,12 +149,9 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             visibility = View.VISIBLE
             text = getString(R.string.neblix_update_banner, update.version)
             setOnClickListener {
-                try {
-                    startActivity(
-                        Intent(Intent.ACTION_VIEW, android.net.Uri.parse(update.downloadUrl))
-                    )
-                } catch (_: Throwable) {
-                }
+                // Download and install inside NeblixVPN, no browser.
+                org.torproject.android.util.UpdateInstaller
+                    .show(requireActivity(), update)
             }
         }
     }

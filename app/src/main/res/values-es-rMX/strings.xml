@@ -270,6 +270,24 @@
     <string name="neblix_update_title">Nueva versión de NeblixVPN</string>
     <string name="neblix_update_text">NeblixVPN %1$s ya está disponible. Toca para descargarla.</string>
     <string name="neblix_update_banner">Nueva versión %1$s disponible. Toca para descargar.</string>
+    <string name="neblix_setting_show_notification">Mostrar notificación</string>
+    <string name="neblix_setting_show_notification_sub">La notificación permanente con Conectar y Desconectar. Si la apagas, no sale cuando estás desconectado; conectado, Android obliga a mostrar una mínima y silenciosa.</string>
+    <string name="neblix_notif_silent_channel">NeblixVPN (silenciosa)</string>
+    <string name="neblix_update_dialog_title">Nueva versión %1$s</string>
+    <string name="neblix_update_dialog_text">Se descarga aquí dentro de NeblixVPN, sin abrir el navegador. Al terminar, Android te pedirá confirmar la instalación.</string>
+    <string name="neblix_update_now">Actualizar ahora</string>
+    <string name="neblix_update_later">Ahora no</string>
+    <string name="neblix_update_downloading">Descargando… %1$d%%</string>
+    <string name="neblix_update_cancel">Cancelar</string>
+    <string name="neblix_update_retry">Reintentar</string>
+    <string name="neblix_update_close">Cerrar</string>
+    <string name="neblix_update_failed">No se pudo descargar la actualización. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="neblix_update_verify_failed">La descarga no pasó la verificación y se borró. Inténtalo de nuevo.</string>
+    <string name="neblix_update_install_now">Instalar ahora</string>
+    <string name="neblix_update_ready">Descarga lista. Toca Instalar ahora; Android te pedirá confirmar.</string>
+    <string name="neblix_update_permission_title">Permite instalar</string>
+    <string name="neblix_update_permission_text">Para actualizar dentro de la app, Android pide permitir que NeblixVPN instale apps. Actívalo y vuelve aquí: la descarga ya quedó guardada.</string>
+    <string name="neblix_update_permission_button">Permitir</string>
 
     <string name="neblix_new_identity">Nueva identidad</string>
     <string name="neblix_new_identity_done">Nueva identidad pedida. Tu IP de salida va a cambiar.</string>

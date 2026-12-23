@@ -60,7 +60,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_weight="0"
-        android:background="@color/neblix_surface">
+        android:background="@color/neblix_surface"
+        android:paddingBottom="24dp">
 
         <include
             android:id="@+id/floating_bottom_nav"

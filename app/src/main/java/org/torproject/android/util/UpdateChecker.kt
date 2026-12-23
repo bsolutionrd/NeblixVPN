@@ -38,7 +38,15 @@ object UpdateChecker {
     private const val CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000
     private const val MIN_CHECK_GAP_MS = 30L * 60 * 1000
 
-    data class UpdateInfo(val version: String, val downloadUrl: String)
+    data class UpdateInfo(
+        val version: String,
+        val downloadUrl: String,
+        val sizeBytes: Long = 0L,
+        val sha256: String = ""
+    )
+
+    /** Intent extra: open the in-app update flow on launch. */
+    const val EXTRA_OPEN_UPDATE = "neblix_open_update"
 
     /** Schedules the periodic check. Safe to call repeatedly. */
     fun schedulePeriodicCheck(context: Context) {
@@ -99,10 +107,14 @@ object UpdateChecker {
         if (!isNewer(info.version, BuildConfig.VERSION_NAME)) {
             Prefs.availableUpdateVersion = ""
             Prefs.availableUpdateUrl = ""
+            Prefs.availableUpdateSize = 0L
+            Prefs.availableUpdateSha256 = ""
             return null
         }
         Prefs.availableUpdateVersion = info.version
         Prefs.availableUpdateUrl = info.downloadUrl
+        Prefs.availableUpdateSize = info.sizeBytes
+        Prefs.availableUpdateSha256 = info.sha256
         if (Prefs.notifiedUpdateVersion != info.version) {
             if (showNotification(context, info)) {
                 Prefs.notifiedUpdateVersion = info.version
@@ -117,7 +129,7 @@ object UpdateChecker {
         val url = Prefs.availableUpdateUrl
         if (version.isBlank() || url.isBlank()) return null
         if (!isNewer(version, BuildConfig.VERSION_NAME)) return null
-        return UpdateInfo(version, url)
+        return UpdateInfo(version, url, Prefs.availableUpdateSize, Prefs.availableUpdateSha256)
     }
 
     private fun fetchLatestRelease(): UpdateInfo? {
@@ -132,7 +144,9 @@ object UpdateChecker {
         if (json.optBoolean("draft") || json.optBoolean("prerelease")) return null
         val tag = json.optString("tag_name").trim().removePrefix("v")
         if (tag.isBlank()) return null
-        var downloadUrl = json.optString("html_url")
+        var downloadUrl = ""
+        var sizeBytes = 0L
+        var sha256 = ""
         val assets = json.optJSONArray("assets")
         if (assets != null) {
             for (i in 0 until assets.length()) {
@@ -140,12 +154,16 @@ object UpdateChecker {
                 val name = asset.optString("name")
                 if (name.endsWith(".apk", ignoreCase = true)) {
                     downloadUrl = asset.optString("browser_download_url")
+                    sizeBytes = asset.optLong("size", 0L)
+                    // GitHub asset digest looks like "sha256:<hex>".
+                    sha256 = asset.optString("digest")
+                        .removePrefix("sha256:").trim().lowercase()
                     break
                 }
             }
         }
         if (downloadUrl.isBlank()) return null
-        return UpdateInfo(tag, downloadUrl)
+        return UpdateInfo(tag, downloadUrl, sizeBytes, sha256)
     }
 
     /** Compares dotted numeric versions: "1.2.0" is newer than "1.1.9". */
@@ -176,8 +194,16 @@ object UpdateChecker {
             )
             manager.createNotificationChannel(channel)
         }
-        val openIntent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(info.downloadUrl))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // NeblixVPN 1.1.7: tapping opens the in-app update flow, never
+        // the browser.
+        val openIntent = Intent(
+            context, org.torproject.android.OrbotActivity::class.java
+        ).putExtra(EXTRA_OPEN_UPDATE, true)
+            .addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            )
         val contentIntent = PendingIntent.getActivity(
             context,
             NOTIFICATION_ID,

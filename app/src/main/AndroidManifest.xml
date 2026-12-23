@@ -39,6 +39,9 @@
     <!-- For Android 13 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- NeblixVPN: download and install updates inside the app -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <!-- For Android 14 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
@@ -98,6 +101,16 @@
             android:name=".ui.v3onionservice.clientauth.ClientAuthContentProvider"
             android:authorities="${applicationId}.ui.v3onionservice.clientauth"
             android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/neblix_file_paths" />
+        </provider>
 
         <provider
             android:name=".util.PreferenceProvider"

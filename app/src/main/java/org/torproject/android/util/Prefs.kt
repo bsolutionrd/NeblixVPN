@@ -22,6 +22,9 @@ object Prefs {
     private const val PREF_ADBLOCK_COUNT_TODAY = "pref_adblock_count_today"
     private const val PREF_ADBLOCK_COUNT_LAST_NATIVE = "pref_adblock_count_last_native"
     private const val PREF_NOTIFY_UPDATES = "pref_notify_updates"
+    private const val PREF_SHOW_NOTIFICATION = "pref_neblix_show_notification"
+    private const val PREF_UPDATE_AVAILABLE_SIZE = "pref_update_available_size"
+    private const val PREF_UPDATE_AVAILABLE_SHA256 = "pref_update_available_sha256"
     private const val PREF_PUBLIC_WIFI = "pref_neblix_public_wifi"
     private const val PREF_PUBLIC_WIFI_AUTO = "pref_neblix_public_wifi_auto"
     private const val PREF_FAVORITE_EXIT = "pref_neblix_favorite_exit"
@@ -252,6 +255,20 @@ object Prefs {
     var availableUpdateUrl: String
         get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_URL) ?: ""
         set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_URL, value) ?: Unit
+
+    var availableUpdateSize: Long
+        get() = cr?.getPrefLong(PREF_UPDATE_AVAILABLE_SIZE) ?: 0L
+        set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_SIZE, value) ?: Unit
+
+    var availableUpdateSha256: String
+        get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_SHA256) ?: ""
+        set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_SHA256, value) ?: Unit
+
+    /** Permanent service notification, on by default (NeblixVPN 1.1.7). */
+    @JvmStatic
+    var showNotification: Boolean
+        get() = cr?.getPrefBoolean(PREF_SHOW_NOTIFICATION, true) ?: true
+        set(value) = cr?.putPref(PREF_SHOW_NOTIFICATION, value) ?: Unit
 
     var bridgeCountry: String?
         get() = cr?.getPrefString(PREF_BRIDGE_COUNTRY)

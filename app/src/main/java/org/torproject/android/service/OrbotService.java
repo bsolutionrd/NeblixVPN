@@ -96,6 +96,11 @@ import kotlin.Unit;
 public class OrbotService extends VpnService implements TorControlCommands {
 
     static final int NOTIFY_ID = 1, ERROR_NOTIFY_ID = 3;
+
+    // NeblixVPN: settings toggle for the permanent notification.
+    public static final String ACTION_NEBLIX_REFRESH_NOTIFICATION =
+            "org.torproject.android.NEBLIX_REFRESH_NOTIFICATION";
+    private static final String NEBLIX_SILENT_CHANNEL = "neblix_service_silent";
     public static int mPortSOCKS = -1, mPortHTTP = -1, mPortDns = -1, mPortTrans = -1;
     @Nullable
     public static File appBinHome, appCacheHome;
@@ -173,17 +178,27 @@ public class OrbotService extends VpnService implements TorControlCommands {
 
     @SuppressLint("InlinedApi") // - suppresses FOREGROUND_SERVICE_EXEMPTED constant below
     protected void showToolbarNotification(@Nullable String notifyMsg, int notifyType, int icon) {
+        // NeblixVPN 1.1.7: "Mostrar notificación" off. Disconnected there
+        // is no permanent notification and the service does not stay in
+        // the foreground just for it; connected Android still requires a
+        // foreground notification, so show the minimum silent one.
+        boolean neblixHidden = !Prefs.getShowNotification() && !Prefs.isCamoEnabled();
+        if (neblixHidden && (STATUS_OFF.equals(mCurrentStatus)
+                || STATUS_STOPPING.equals(mCurrentStatus))
+                && notifyType == NOTIFY_ID) {
+            ensureNotifyBuilder();
+            // startForegroundService() callers require startForeground()
+            // promptly; satisfy it, then remove it right away.
+            ServiceCompat.startForeground(this, NOTIFY_ID,
+                    minimalNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            if (mNotificationManager != null) mNotificationManager.cancel(NOTIFY_ID);
+            return;
+        }
         var intent = getPackageManager().getLaunchIntentForPackage(getPackageName());
         var pendIntent = PendingIntent.getActivity(OrbotService.this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
 
-        if (mNotifyBuilder == null) {
-            mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            mNotifyBuilder = new NotificationCompat
-                    .Builder(this, Notifications.ORBOT_SERVICE_NOTIFICATION_CHANNEL)
-                    .setCategory(Notification.CATEGORY_SERVICE)
-                    .setSmallIcon(R.drawable.ic_stat_neblix)
-                    .setLargeIcon(Notifications.neblixLargeIcon(this));
-        }
+        ensureNotifyBuilder();
 
         mNotifyBuilder.setOngoing(true);
         mNotifyBuilder.clearActions(); // clear out any notification actions, if any
@@ -228,7 +243,66 @@ public class OrbotService extends VpnService implements TorControlCommands {
                         .setTicker(notifyType != NOTIFY_ID ? notifyMsg : null);
             }
         }
+        if (neblixHidden) {
+            // Connected (or starting) with the toggle off: minimum silent
+            // notification, no actions, no stats text.
+            mNotifyBuilder.clearActions()
+                    .setContentTitle(getString(R.string.app_name))
+                    .setContentText(Notifications.getNotificationTitleForStatus(this, mCurrentStatus))
+                    .setSubText(null)
+                    .setTicker(null)
+                    .setProgress(0, 0, false)
+                    .setPriority(NotificationCompat.PRIORITY_MIN)
+                    .setSilent(true);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                ensureSilentChannel();
+                mNotifyBuilder.setChannelId(NEBLIX_SILENT_CHANNEL);
+            }
+        } else {
+            mNotifyBuilder.setPriority(NotificationCompat.PRIORITY_LOW)
+                    .setSilent(true);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
+                mNotifyBuilder.setChannelId(Notifications.ORBOT_SERVICE_NOTIFICATION_CHANNEL);
+        }
         ServiceCompat.startForeground(this, NOTIFY_ID, mNotifyBuilder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
+    }
+
+    private void ensureNotifyBuilder() {
+        if (mNotifyBuilder == null) {
+            mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            mNotifyBuilder = new NotificationCompat
+                    .Builder(this, Notifications.ORBOT_SERVICE_NOTIFICATION_CHANNEL)
+                    .setCategory(Notification.CATEGORY_SERVICE)
+                    .setSmallIcon(R.drawable.ic_stat_neblix)
+                    .setLargeIcon(Notifications.neblixLargeIcon(this));
+        }
+    }
+
+    private void ensureSilentChannel() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return;
+        if (mNotificationManager == null)
+            mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        var channel = new android.app.NotificationChannel(
+                NEBLIX_SILENT_CHANNEL,
+                getString(R.string.neblix_notif_silent_channel),
+                NotificationManager.IMPORTANCE_MIN);
+        channel.setShowBadge(false);
+        channel.enableLights(false);
+        channel.enableVibration(false);
+        channel.setSound(null, null);
+        mNotificationManager.createNotificationChannel(channel);
+    }
+
+    private Notification minimalNotification() {
+        ensureSilentChannel();
+        return new NotificationCompat.Builder(this, NEBLIX_SILENT_CHANNEL)
+                .setCategory(Notification.CATEGORY_SERVICE)
+                .setSmallIcon(R.drawable.ic_stat_neblix)
+                .setContentTitle(getString(R.string.app_name))
+                .setPriority(NotificationCompat.PRIORITY_MIN)
+                .setSilent(true)
+                .setOngoing(true)
+                .build();
     }
 
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
@@ -283,7 +357,12 @@ public class OrbotService extends VpnService implements TorControlCommands {
         stopTor();
 
         //stop the foreground priority and make sure to remove the persistent notification
-        stopForeground(!showNotification ? STOP_FOREGROUND_REMOVE : STOP_FOREGROUND_DETACH);
+        // NeblixVPN: with "Mostrar notificación" off nothing stays behind.
+        boolean neblixHidden = !Prefs.getShowNotification() && !Prefs.isCamoEnabled();
+        stopForeground((!showNotification || neblixHidden)
+                ? STOP_FOREGROUND_REMOVE : STOP_FOREGROUND_DETACH);
+        if (neblixHidden && mNotificationManager != null)
+            mNotificationManager.cancel(NOTIFY_ID);
         if (showNotification) sendCallbackLogMessage(getString(R.string.status_disabled));
 
         mPortDns = -1;
@@ -928,6 +1007,24 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 }
                 case CMD_SET_EXIT -> setExitNode(mIntent.getStringExtra("exit"));
                 case ACTION_LOCAL_LOCALE_SET -> configLanguage();
+                case ACTION_NEBLIX_REFRESH_NOTIFICATION -> {
+                    // Settings toggle changed: apply immediately.
+                    if (Prefs.getShowNotification() || Prefs.isCamoEnabled()) {
+                        showToolbarNotification(
+                                STATUS_OFF.equals(mCurrentStatus)
+                                        ? getString(R.string.open_orbot_to_connect_to_tor)
+                                        : "",
+                                NOTIFY_ID, R.drawable.ic_stat_neblix);
+                    } else if (STATUS_OFF.equals(mCurrentStatus)) {
+                        showToolbarNotification(
+                                getString(R.string.open_orbot_to_connect_to_tor),
+                                NOTIFY_ID, R.drawable.ic_stat_neblix);
+                        stopSelf();
+                    } else {
+                        showToolbarNotification("", NOTIFY_ID,
+                                R.drawable.ic_stat_neblix);
+                    }
+                }
                 default -> Log.w(TAG, "unhandled OrbotService Intent: " + action);
             }
         }

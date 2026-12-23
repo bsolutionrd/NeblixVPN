@@ -100,6 +100,9 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchUpdates.setOnCheckedChangeListener { _, isChecked ->
             onUpdatesToggled(isChecked)
         }
+        binding.switchShowNotification.setOnCheckedChangeListener { _, isChecked ->
+            onShowNotificationToggled(isChecked)
+        }
         binding.switchBlockAds.setOnCheckedChangeListener { _, isChecked ->
             Prefs.blockAds = isChecked
             onAdsSettingChanged()
@@ -313,6 +316,7 @@ class NeblixSettingsFragment : Fragment() {
             put("blockAdsStrong", Prefs.blockAdsStrong)
             put("allowlist", JSONArray(Prefs.adBlockAllowlist))
             put("notifyUpdates", Prefs.notifyUpdates)
+            put("showNotification", Prefs.showNotification)
             put("publicWifiOnly", Prefs.publicWifiOnly)
             put("exitNodes", Prefs.exitNodes ?: "")
             put("favoriteExit", Prefs.favoriteExit)
@@ -342,6 +346,8 @@ class NeblixSettingsFragment : Fragment() {
             Prefs.adBlockAllowlist = strings("allowlist")
                 .filter { it.contains('.') && !it.contains(' ') }
             Prefs.notifyUpdates = bool("notifyUpdates", Prefs.notifyUpdates)
+            Prefs.showNotification = bool("showNotification", Prefs.showNotification)
+            onShowNotificationToggled(Prefs.showNotification)
             Prefs.publicWifiOnly = bool("publicWifiOnly", Prefs.publicWifiOnly)
             val exit = json.optString("exitNodes", "")
             require(exit.isEmpty() || exit.matches(Regex("\\{[a-zA-Z]{2}\\}"))) {
@@ -372,6 +378,16 @@ class NeblixSettingsFragment : Fragment() {
         }
     }
 
+    private fun onShowNotificationToggled(isChecked: Boolean) {
+        Prefs.showNotification = isChecked
+        // Apply right away: the service re-shows or removes its
+        // permanent notification according to the new preference.
+        requireActivity().sendIntentToService(
+            org.torproject.android.service.OrbotService
+                .ACTION_NEBLIX_REFRESH_NOTIFICATION
+        )
+    }
+
     private fun onUpdatesToggled(isChecked: Boolean) {
         Prefs.notifyUpdates = isChecked
         if (isChecked) {
@@ -398,6 +414,14 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchBoot.isChecked = Prefs.startOnBoot()
         binding.switchUpdates.setOnCheckedChangeListener(null)
         binding.switchUpdates.isChecked = Prefs.notifyUpdates
+        binding.switchUpdates.setOnCheckedChangeListener { _, isChecked ->
+            onUpdatesToggled(isChecked)
+        }
+        binding.switchShowNotification.setOnCheckedChangeListener(null)
+        binding.switchShowNotification.isChecked = Prefs.showNotification
+        binding.switchShowNotification.setOnCheckedChangeListener { _, isChecked ->
+            onShowNotificationToggled(isChecked)
+        }
         binding.switchPublicWifi.setOnCheckedChangeListener(null)
         binding.switchPublicWifi.isChecked = Prefs.publicWifiOnly
         binding.switchPublicWifi.setOnCheckedChangeListener { _, isChecked ->
