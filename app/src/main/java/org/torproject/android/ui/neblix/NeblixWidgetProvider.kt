@@ -78,9 +78,31 @@ class NeblixWidgetProvider : AppWidgetProvider() {
                     if (on) R.string.neblix_widget_on else R.string.neblix_widget_off
                 )
             )
+            // Widget colors follow the chosen theme.
+            val theme = org.torproject.android.util.NeblixTheme.current()
+            val light = theme == org.torproject.android.util.NeblixTheme.LIGHT
+            val glass = theme == org.torproject.android.util.NeblixTheme.GLASS
+            views.setInt(
+                R.id.widgetRoot, "setBackgroundResource",
+                when {
+                    light -> R.drawable.neblix_widget_bg_light
+                    glass -> R.drawable.neblix_widget_bg_glass
+                    else -> R.drawable.neblix_widget_bg
+                }
+            )
+            views.setTextColor(
+                R.id.widgetTitle,
+                if (light) 0xFF10201D.toInt() else 0xFFFFFFFF.toInt()
+            )
             views.setTextColor(
                 R.id.widgetState,
-                context.getColor(if (on) R.color.neblix_accent else R.color.neblix_text_secondary)
+                when {
+                    on && light -> 0xFF0B8A6E.toInt()
+                    on -> context.getColor(R.color.neblix_accent)
+                    light -> 0xFF4E625C.toInt()
+                    glass -> 0xFFC9D6E4.toInt()
+                    else -> context.getColor(R.color.neblix_text_secondary)
+                }
             )
             val toggle = Intent(context, NeblixWidgetProvider::class.java)
                 .setAction(ACTION_TOGGLE)

@@ -67,8 +67,22 @@ object UpdateInstaller {
         val primary = view.findViewById<Button>(R.id.btnUpdatePrimary)
         val secondary = view.findViewById<Button>(R.id.btnUpdateSecondary)
         title.text = activity.getString(R.string.neblix_update_dialog_title, info.version)
+        val newsScroll = view.findViewById<View>(R.id.scrollUpdateNews)
+        val news = view.findViewById<TextView>(R.id.tvUpdateNews)
+        news.text = info.notes.ifBlank {
+            activity.getString(R.string.neblix_update_news_empty)
+        }
+        // Cap the notes area so long release notes scroll inside.
+        newsScroll.post {
+            val maxHeight = (220 * activity.resources.displayMetrics.density).toInt()
+            if (newsScroll.height > maxHeight) {
+                newsScroll.layoutParams = newsScroll.layoutParams.apply {
+                    height = maxHeight
+                }
+            }
+        }
 
-        val dialog = AlertDialog.Builder(activity, R.style.OrbotDialogTheme)
+        val dialog = AlertDialog.Builder(activity)
             .setView(view)
             .setCancelable(false)
             .create()
@@ -99,16 +113,31 @@ object UpdateInstaller {
             secondary.setOnClickListener { dialog.dismiss() }
         }
 
-        if (isReady(file, info)) {
-            showReady()
-        } else {
-            primary.text = activity.getString(R.string.neblix_update_now)
-            secondary.text = activity.getString(R.string.neblix_update_later)
-            primary.setOnClickListener {
-                startDownload(activity, info, file, dialog, progress, percent, text, primary, secondary, ::showReady, ::showError)
+        primary.isEnabled = false
+        secondary.text = activity.getString(R.string.neblix_update_later)
+        secondary.setOnClickListener { dialog.dismiss() }
+        Thread {
+            val ready = try {
+                isReady(file, info)
+            } catch (_: Throwable) {
+                false
             }
-            secondary.setOnClickListener { dialog.dismiss() }
-        }
+            activity.runOnUiThread {
+                if (!dialog.isShowing || activity.isFinishing) {
+                    return@runOnUiThread
+                }
+                if (ready) {
+                    showReady()
+                } else {
+                    primary.isEnabled = true
+                    primary.text = activity.getString(R.string.neblix_update_now)
+                    primary.setOnClickListener {
+                        startDownload(activity, info, file, dialog, progress, percent, text, primary, secondary, ::showReady, ::showError)
+                    }
+                }
+            }
+        }.start()
+        primary.text = activity.getString(R.string.neblix_update_now)
         dialog.show()
     }
 
@@ -242,7 +271,7 @@ object UpdateInstaller {
         ) {
             // Guide to the system setting; the downloaded APK stays
             // saved, so coming back and tapping again installs it.
-            AlertDialog.Builder(activity, R.style.OrbotDialogTheme)
+            AlertDialog.Builder(activity)
                 .setTitle(R.string.neblix_update_permission_title)
                 .setMessage(R.string.neblix_update_permission_text)
                 .setPositiveButton(R.string.neblix_update_permission_button) { _, _ ->
@@ -276,6 +305,10 @@ object UpdateInstaller {
             activity.startActivity(intent)
             dialog.dismiss()
         } catch (_: Throwable) {
+            android.widget.Toast.makeText(
+                activity, R.string.neblix_update_failed,
+                android.widget.Toast.LENGTH_LONG
+            ).show()
         }
     }
 }

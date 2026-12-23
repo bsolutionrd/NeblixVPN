@@ -49,7 +49,7 @@
                 android:gravity="center"
                 android:text="@string/camo_samsung_instructions"
                 android:textAlignment="center"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/neblixText"
                 android:visibility="gone"
                 tools:visibility="visible" />
 

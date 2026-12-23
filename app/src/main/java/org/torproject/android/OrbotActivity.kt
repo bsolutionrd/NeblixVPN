@@ -56,16 +56,31 @@ class OrbotActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Dark icons on the status bar only in the Claro theme.
+        val lightBars =
+            org.torproject.android.util.NeblixTheme.isLight()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             window.insetsController?.setSystemBarsAppearance(
-                0,
-                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                if (lightBars) {
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                        WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                } else {
+                    0
+                },
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
             )
 
         } else {
             @Suppress("DEPRECATION")
             window.decorView.systemUiVisibility =
-                window.decorView.systemUiVisibility and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+                if (lightBars) {
+                    window.decorView.systemUiVisibility or
+                        View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                } else {
+                    window.decorView.systemUiVisibility and
+                        View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+                }
         }
 
         // programmatically set title to "Orbot" since camo mode will overwrite it here from manifest
@@ -155,6 +170,25 @@ class OrbotActivity : BaseActivity() {
             val update = org.torproject.android.util.UpdateChecker.storedUpdate()
             if (update != null) {
                 org.torproject.android.util.UpdateInstaller.show(this, update)
+            } else {
+                // Notification tapped but nothing stored (data cleared
+                // or first check): fetch now, then open the flow.
+                Thread {
+                    val fresh = try {
+                        org.torproject.android.util.UpdateChecker
+                            .checkNow(applicationContext, force = true)
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    if (fresh != null) {
+                        runOnUiThread {
+                            if (!isFinishing && !isDestroyed) {
+                                org.torproject.android.util.UpdateInstaller
+                                    .show(this, fresh)
+                            }
+                        }
+                    }
+                }.start()
             }
         }
     }
@@ -170,6 +204,8 @@ class OrbotActivity : BaseActivity() {
     private fun createOrbot() {
         setContentView(R.layout.activity_orbot)
         rootLayout = findViewById(R.id.rootLayout)
+        org.torproject.android.util.NeblixTheme
+            .applyGlassBlur(findViewById(R.id.glassBackground))
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nav_fragment)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -179,6 +215,21 @@ class OrbotActivity : BaseActivity() {
         navController = findNavController(R.id.nav_fragment)
         bottomNavigationView = findViewById(R.id.bottom_navigation)
         bottomNavigationView.setupWithNavController(navController)
+        // Tab colors follow the theme (accent when active, muted else).
+        val tabColors = android.content.res.ColorStateList(
+            arrayOf(
+                intArrayOf(android.R.attr.state_checked),
+                intArrayOf()
+            ),
+            intArrayOf(
+                org.torproject.android.util.NeblixTheme
+                    .color(this, R.attr.neblixAccent),
+                org.torproject.android.util.NeblixTheme
+                    .color(this, R.attr.neblixTextSecondary)
+            )
+        )
+        bottomNavigationView.itemIconTintList = tabColors
+        bottomNavigationView.itemTextColor = tabColors
 
         val bottomNavigationContainer = findViewById<View>(R.id.bottomNavContainer)
         // NeblixVPN: keep the 5 tabs above Android's gesture/navigation

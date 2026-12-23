@@ -2,138 +2,162 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/scrollView"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:orientation="vertical">
-
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
     <LinearLayout
-        android:layout_width="fill_parent"
-        android:layout_marginTop="4dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="?dialogPreferredPadding"
-        android:paddingEnd="?dialogPreferredPadding">
-
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
         <ImageView
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center_horizontal"
+            android:background="@drawable/neblix_logo_box_about"
+            android:clipToOutline="true"
             android:contentDescription="@string/app_name"
+            android:padding="10dp"
             android:src="@drawable/ic_launcher_foreground" />
-
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/app_description"
-            android:textColor="@color/neblix_text" />
-
-        <TextView
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/neblix_about_credit"
-            android:textColor="@color/neblix_text_secondary" />
-
-        <TextView
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="15dp"
-            android:text="@string/version"
-            android:textColor="@color/neblix_accent"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textColor="?attr/neblixText"
+            android:textSize="20sp"
             android:textStyle="bold" />
-
         <TextView
             android:id="@+id/versionName"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:textColor="@android:color/white" />
-
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:textColor="?attr/neblixTextSecondary"
+            android:textSize="13sp" />
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="15dp"
-            android:text="@string/project_home"
-            android:textColor="@color/neblix_accent"
+            android:layout_marginTop="14dp"
+            android:lineSpacingMultiplier="1.5"
+            android:text="@string/app_description"
+            android:textColor="?attr/neblixText"
+            android:textSize="14sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.5"
+            android:text="@string/neblix_about_features"
+            android:textColor="?attr/neblixTextSecondary"
+            android:textSize="14sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:text="@string/neblix_about_website"
+            android:textColor="?attr/neblixAccent"
+            android:textSize="14sp"
             android:textStyle="bold" />
-
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:autoLink="web"
-            android:text="@string/orbot_url"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
-
+            android:text="@string/neblix_website_url"
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="14sp" />
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:autoLink="web"
-            android:text="@string/orbot_github"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
+            android:text="@string/neblix_github_url"
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="14sp" />
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="15dp"
-            android:text="@string/third_party_software"
-            android:textColor="@color/neblix_accent"
+            android:layout_marginTop="16dp"
+            android:text="@string/neblix_about_made_by"
+            android:textColor="?attr/neblixTextSecondary"
+            android:textSize="13sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="20dp"
+            android:text="@string/neblix_licenses_title"
+            android:textColor="?attr/neblixAccent"
+            android:textSize="15sp"
             android:textStyle="bold" />
-
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.5"
+            android:text="@string/neblix_about_credit"
+            android:textColor="?attr/neblixTextSecondary"
+            android:textSize="13sp" />
         <TextView
             android:id="@+id/tvTor"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:autoLink="web"
             android:text="@string/tor_url"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="13sp" />
         <TextView
             android:id="@+id/tvObfs4"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:autoLink="web"
-            tools:text="@string/obfs4_url"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
-
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="13sp"
+            tools:text="@string/obfs4_url" />
         <TextView
             android:id="@+id/tvSnowflake"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:autoLink="web"
-            tools:text="@string/snowflake_url"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="13sp"
+            tools:text="@string/snowflake_url" />
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:autoLink="web"
             android:text="@string/openssl_url"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
-
+            android:textColor="?attr/neblixText"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="13sp" />
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="15dp"
-            android:text="@string/license"
-            android:textColor="@color/neblix_accent"
-            android:textStyle="bold" />
-
+            android:layout_marginTop="4dp"
+            android:text="@string/neblix_ads_list_credit"
+            android:textColor="?attr/neblixText"
+            android:textSize="13sp" />
         <TextView
             android:id="@+id/aboutother"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:autoLink="web"
-            android:textColor="@android:color/white"
-            android:textColorLink="@android:color/white" />
+            android:lineSpacingMultiplier="1.4"
+            android:textColor="?attr/neblixTextSecondary"
+            android:textColorLink="?attr/neblixAccent"
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
-

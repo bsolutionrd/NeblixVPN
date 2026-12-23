@@ -33,15 +33,15 @@
         android:id="@+id/btnCopyLog"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/orbot_btn_enabled_purple"
+        android:backgroundTint="?attr/neblixAccent"
         android:contentDescription="@string/btn_copy_log"
         android:src="@drawable/ic_copy_log"
-        android:textColor="@android:color/white"
-        android:tint="@color/panel_background_main"
+        android:textColor="?attr/neblixText"
+        android:tint="?attr/neblixTextSecondary"
         app:borderWidth="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:rippleColor="@color/dark_purple" />
+        app:rippleColor="?attr/neblixSurface" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/logScrollView"

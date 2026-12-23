@@ -23,6 +23,8 @@ object Prefs {
     private const val PREF_ADBLOCK_COUNT_LAST_NATIVE = "pref_adblock_count_last_native"
     private const val PREF_NOTIFY_UPDATES = "pref_notify_updates"
     private const val PREF_SHOW_NOTIFICATION = "pref_neblix_show_notification"
+    private const val PREF_NEBLIX_THEME = "pref_neblix_theme"
+    private const val PREF_UPDATE_AVAILABLE_NOTES = "pref_update_available_notes"
     private const val PREF_UPDATE_AVAILABLE_SIZE = "pref_update_available_size"
     private const val PREF_UPDATE_AVAILABLE_SHA256 = "pref_update_available_sha256"
     private const val PREF_PUBLIC_WIFI = "pref_neblix_public_wifi"
@@ -263,6 +265,16 @@ object Prefs {
     var availableUpdateSha256: String
         get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_SHA256) ?: ""
         set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_SHA256, value) ?: Unit
+
+    /** NeblixVPN theme: "oscuro" (default), "claro" or "cristal". */
+    var neblixTheme: String
+        get() = cr?.getPrefString(PREF_NEBLIX_THEME) ?: "oscuro"
+        set(value) = cr?.putPref(PREF_NEBLIX_THEME, value) ?: Unit
+
+    /** Release notes ("Novedades") of the available update. */
+    var availableUpdateNotes: String
+        get() = cr?.getPrefString(PREF_UPDATE_AVAILABLE_NOTES) ?: ""
+        set(value) = cr?.putPref(PREF_UPDATE_AVAILABLE_NOTES, value) ?: Unit
 
     /** Permanent service notification, on by default (NeblixVPN 1.1.7). */
     @JvmStatic

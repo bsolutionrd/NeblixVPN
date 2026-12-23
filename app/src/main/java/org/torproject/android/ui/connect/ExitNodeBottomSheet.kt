@@ -154,11 +154,7 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
             holder.star.visibility = if (code.isEmpty()) View.GONE else View.VISIBLE
             holder.star.text = if (isFavorite) "★" else "☆"
             holder.star.setTextColor(
-                androidx.core.content.ContextCompat.getColor(
-                    holder.itemView.context,
-                    if (isFavorite) R.color.neblix_accent
-                    else R.color.neblix_text_secondary
-                )
+                org.torproject.android.util.NeblixTheme.color(holder.itemView.context, if (isFavorite) R.attr.neblixAccent else R.attr.neblixTextSecondary)
             )
             holder.star.setOnClickListener {
                 Prefs.favoriteExit = if (isFavorite) "" else code
@@ -169,10 +165,7 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
                 if (isSelected) R.drawable.neblix_country_selected else R.drawable.neblix_country
             )
             holder.text.setTextColor(
-                androidx.core.content.ContextCompat.getColor(
-                    holder.itemView.context,
-                    if (isSelected) R.color.neblix_accent else R.color.neblix_text
-                )
+                org.torproject.android.util.NeblixTheme.color(holder.itemView.context, if (isSelected) R.attr.neblixAccent else R.attr.neblixText)
             )
             holder.text.setTypeface(
                 null,

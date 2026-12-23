@@ -1,29 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Oscuro: the approved NeblixVPN palette, unchanged. -->
     <style name="DefaultTheme" parent="Theme.MaterialComponents.NoActionBar.Bridge">
-        <item name="colorPrimary">@color/neblix_accent</item>
-        <item name="colorPrimaryDark">@color/neblix_bg</item>
-        <item name="colorAccent">@color/neblix_accent</item>
-        <item name="android:windowBackground">@color/neblix_bg</item>
-        <item name="android:colorBackground">@color/neblix_bg</item>
-        <item name="android:textColorPrimary">@color/neblix_text</item>
-        <item name="android:textColorSecondary">@color/neblix_text_secondary</item>
+        <item name="neblixBg">@color/neblix_bg</item>
+        <item name="neblixWindowBg">@color/neblix_bg</item>
+        <item name="neblixSurface">@color/neblix_surface</item>
+        <item name="neblixCard">@color/neblix_card</item>
+        <item name="neblixBorder">@color/neblix_border</item>
+        <item name="neblixAccent">@color/neblix_accent</item>
+        <item name="neblixOnAccent">@color/neblix_bg</item>
+        <item name="neblixText">@color/neblix_text</item>
+        <item name="neblixTextSecondary">@color/neblix_text_secondary</item>
+        <item name="neblixDotOff">@color/neblix_dot_off</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorPrimaryDark">?attr/neblixBg</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="android:windowBackground">?attr/neblixWindowBg</item>
+        <item name="android:colorBackground">?attr/neblixBg</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
         <item name="android:windowIsFloating">false</item>
         <item name="preferenceTheme">@style/PrefsTheme</item>
-        <item name="alertDialogTheme">@style/OrbotDialogTheme</item>
+        <item name="alertDialogTheme">@style/NeblixDialogDark</item>
+        <item name="bottomSheetDialogTheme">@style/NeblixBottomSheetDark</item>
     </style>
 
     <!-- Named alias for the app theme (same design as DefaultTheme). -->
     <style name="Theme.NeblixVPN" parent="DefaultTheme" />
 
-    <style name="OrbotDialogTheme" parent="Base.Theme.AppCompat.Light.Dialog.Alert">
+    <!-- Claro: light background, white cards, dark text, mint accent
+         darkened enough to stay readable on white. -->
+    <style name="NeblixThemeLight" parent="DefaultTheme">
+        <item name="neblixBg">#EEF4F3</item>
+        <item name="neblixWindowBg">#EEF4F3</item>
+        <item name="neblixSurface">#FFFFFF</item>
+        <item name="neblixCard">#FFFFFF</item>
+        <item name="neblixBorder">#D3E0DC</item>
+        <item name="neblixAccent">#0B8A6E</item>
+        <item name="neblixOnAccent">#FFFFFF</item>
+        <item name="neblixText">#10201D</item>
+        <item name="neblixTextSecondary">#4E625C</item>
+        <item name="neblixDotOff">#8AA39B</item>
+        <item name="alertDialogTheme">@style/NeblixDialogLight</item>
+        <item name="bottomSheetDialogTheme">@style/NeblixBottomSheetLight</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Liquid Glass: translucent surfaces with a light edge over a
+         deep background with soft glows. Blur is added at runtime on
+         API 31+ (RenderEffect); older versions keep the translucency. -->
+    <style name="NeblixThemeGlass" parent="DefaultTheme">
+        <item name="neblixBg">#0A1424</item>
+        <item name="neblixWindowBg">@drawable/neblix_glass_bg</item>
+        <item name="neblixSurface">#2EFFFFFF</item>
+        <item name="neblixCard">#24FFFFFF</item>
+        <item name="neblixBorder">#66FFFFFF</item>
+        <item name="neblixAccent">#2DD4BF</item>
+        <item name="neblixOnAccent">#06231E</item>
+        <item name="neblixText">#FFFFFF</item>
+        <item name="neblixTextSecondary">#C9D6E4</item>
+        <item name="neblixDotOff">#8FA3B8</item>
+        <item name="alertDialogTheme">@style/NeblixDialogGlass</item>
+        <item name="bottomSheetDialogTheme">@style/NeblixBottomSheetGlass</item>
+    </style>
+
+    <!-- Dialog and bottom-sheet variants per theme, so the Neblix
+         color attributes resolve inside dialogs too. -->
+
+    <style name="NeblixDialogDark" parent="Base.Theme.AppCompat.Light.Dialog.Alert">
+        <item name="neblixBg">@color/neblix_bg</item>
+        <item name="neblixWindowBg">@color/neblix_bg</item>
+        <item name="neblixSurface">@color/neblix_surface</item>
+        <item name="neblixCard">@color/neblix_card</item>
+        <item name="neblixBorder">@color/neblix_border</item>
+        <item name="neblixAccent">@color/neblix_accent</item>
+        <item name="neblixOnAccent">@color/neblix_bg</item>
+        <item name="neblixText">@color/neblix_text</item>
+        <item name="neblixTextSecondary">@color/neblix_text_secondary</item>
+        <item name="neblixDotOff">@color/neblix_dot_off</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:background">@drawable/bg_modal_rounded</item>
-        <item name="android:textColor">@color/neblix_text</item>
-        <item name="android:textColorPrimary">@color/neblix_text</item>
-        <item name="android:textColorSecondary">@color/neblix_text_secondary</item>
-        <item name="colorPrimary">@color/neblix_accent</item>
-        <item name="colorAccent">@color/neblix_accent</item>
-        <item name="textColorAlertDialogListItem">@color/neblix_text</item>
+        <item name="android:textColor">?attr/neblixText</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="textColorAlertDialogListItem">?attr/neblixText</item>
+    </style>
+    <style name="NeblixBottomSheetDark" parent="Theme.MaterialComponents.BottomSheetDialog">
+        <item name="neblixBg">@color/neblix_bg</item>
+        <item name="neblixWindowBg">@color/neblix_bg</item>
+        <item name="neblixSurface">@color/neblix_surface</item>
+        <item name="neblixCard">@color/neblix_card</item>
+        <item name="neblixBorder">@color/neblix_border</item>
+        <item name="neblixAccent">@color/neblix_accent</item>
+        <item name="neblixOnAccent">@color/neblix_bg</item>
+        <item name="neblixText">@color/neblix_text</item>
+        <item name="neblixTextSecondary">@color/neblix_text_secondary</item>
+        <item name="neblixDotOff">@color/neblix_dot_off</item>
+        <item name="bottomSheetStyle">@style/NeblixBottomSheetStyle</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+    </style>
+
+    <style name="NeblixDialogLight" parent="Base.Theme.AppCompat.Light.Dialog.Alert">
+        <item name="neblixBg">#EEF4F3</item>
+        <item name="neblixWindowBg">#EEF4F3</item>
+        <item name="neblixSurface">#FFFFFF</item>
+        <item name="neblixCard">#FFFFFF</item>
+        <item name="neblixBorder">#D3E0DC</item>
+        <item name="neblixAccent">#0B8A6E</item>
+        <item name="neblixOnAccent">#FFFFFF</item>
+        <item name="neblixText">#10201D</item>
+        <item name="neblixTextSecondary">#4E625C</item>
+        <item name="neblixDotOff">#8AA39B</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@drawable/bg_modal_rounded</item>
+        <item name="android:textColor">?attr/neblixText</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="textColorAlertDialogListItem">?attr/neblixText</item>
+    </style>
+    <style name="NeblixBottomSheetLight" parent="Theme.MaterialComponents.BottomSheetDialog">
+        <item name="neblixBg">#EEF4F3</item>
+        <item name="neblixWindowBg">#EEF4F3</item>
+        <item name="neblixSurface">#FFFFFF</item>
+        <item name="neblixCard">#FFFFFF</item>
+        <item name="neblixBorder">#D3E0DC</item>
+        <item name="neblixAccent">#0B8A6E</item>
+        <item name="neblixOnAccent">#FFFFFF</item>
+        <item name="neblixText">#10201D</item>
+        <item name="neblixTextSecondary">#4E625C</item>
+        <item name="neblixDotOff">#8AA39B</item>
+        <item name="bottomSheetStyle">@style/NeblixBottomSheetStyle</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+    </style>
+
+    <style name="NeblixDialogGlass" parent="Base.Theme.AppCompat.Light.Dialog.Alert">
+        <item name="neblixBg">#0A1424</item>
+        <item name="neblixWindowBg">@drawable/neblix_glass_bg</item>
+        <item name="neblixSurface">#2EFFFFFF</item>
+        <item name="neblixCard">#24FFFFFF</item>
+        <item name="neblixBorder">#66FFFFFF</item>
+        <item name="neblixAccent">#2DD4BF</item>
+        <item name="neblixOnAccent">#06231E</item>
+        <item name="neblixText">#FFFFFF</item>
+        <item name="neblixTextSecondary">#C9D6E4</item>
+        <item name="neblixDotOff">#8FA3B8</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@drawable/bg_modal_rounded</item>
+        <item name="android:textColor">?attr/neblixText</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="textColorAlertDialogListItem">?attr/neblixText</item>
+    </style>
+    <style name="NeblixBottomSheetGlass" parent="Theme.MaterialComponents.BottomSheetDialog">
+        <item name="neblixBg">#0A1424</item>
+        <item name="neblixWindowBg">@drawable/neblix_glass_bg</item>
+        <item name="neblixSurface">#2EFFFFFF</item>
+        <item name="neblixCard">#24FFFFFF</item>
+        <item name="neblixBorder">#66FFFFFF</item>
+        <item name="neblixAccent">#2DD4BF</item>
+        <item name="neblixOnAccent">#06231E</item>
+        <item name="neblixText">#FFFFFF</item>
+        <item name="neblixTextSecondary">#C9D6E4</item>
+        <item name="neblixDotOff">#8FA3B8</item>
+        <item name="bottomSheetStyle">@style/NeblixBottomSheetStyle</item>
+        <item name="colorPrimary">?attr/neblixAccent</item>
+        <item name="colorAccent">?attr/neblixAccent</item>
+        <item name="android:textColorPrimary">?attr/neblixText</item>
+        <item name="android:textColorSecondary">?attr/neblixTextSecondary</item>
+    </style>
+
+    <style name="OrbotDialogTheme" parent="NeblixDialogDark" />
+
+    <style name="NeblixBottomSheetStyle" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="android:background">?attr/neblixWindowBg</item>
     </style>
 </resources>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/neblix_bg"
+    android:background="@android:color/transparent"
     android:fillViewport="true">
 
     <LinearLayout
@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/neblix_bridges_title"
-            android:textColor="@color/neblix_text"
+            android:textColor="?attr/neblixText"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_marginTop="4dp"
             android:lineSpacingMultiplier="1.45"
             android:text="@string/neblix_bridges_sub"
-            android:textColor="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixTextSecondary"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -49,7 +49,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/neblix_use_bridges"
-                    android:textColor="@color/neblix_text"
+                    android:textColor="?attr/neblixText"
             android:textSize="15sp" />
 
                 <TextView
@@ -58,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/neblix_off"
-                    android:textColor="@color/neblix_text_secondary"
+                    android:textColor="?attr/neblixTextSecondary"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -90,7 +90,7 @@
                 android:gravity="center_vertical"
                 android:padding="14dp"
                 android:text="@string/neblix_bridge_auto"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:fontFamily="sans-serif-medium"
             android:textSize="15sp" />
 
@@ -107,7 +107,7 @@
                 android:gravity="center_vertical"
                 android:padding="14dp"
                 android:text="@string/neblix_bridge_snowflake"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:fontFamily="sans-serif-medium"
             android:textSize="15sp" />
 
@@ -124,7 +124,7 @@
                 android:gravity="center_vertical"
                 android:padding="14dp"
                 android:text="@string/neblix_bridge_obfs4"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:fontFamily="sans-serif-medium"
             android:textSize="15sp" />
 
@@ -141,7 +141,7 @@
                 android:gravity="center_vertical"
                 android:padding="14dp"
                 android:text="@string/neblix_bridge_custom"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:fontFamily="sans-serif-medium"
             android:textSize="15sp" />
 
@@ -155,14 +155,14 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:boxBackgroundColor="@color/neblix_surface"
+                    app:boxBackgroundColor="?attr/neblixSurface"
                     app:boxCornerRadiusBottomEnd="12dp"
                     app:boxCornerRadiusBottomStart="12dp"
                     app:boxCornerRadiusTopEnd="12dp"
                     app:boxCornerRadiusTopStart="12dp"
                     app:boxBackgroundMode="outline"
-                    app:boxStrokeColor="@color/neblix_border"
-                    app:hintTextColor="@color/neblix_text_secondary">
+                    app:boxStrokeColor="?attr/neblixBorder"
+                    app:hintTextColor="?attr/neblixTextSecondary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCustomBridges"
@@ -175,8 +175,8 @@
                         android:textSize="14sp"
                         android:inputType="textMultiLine"
                         android:minLines="3"
-                        android:textColor="@color/neblix_text"
-                        android:textColorHint="@color/neblix_text_secondary" />
+                        android:textColor="?attr/neblixText"
+                        android:textColorHint="?attr/neblixTextSecondary" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -195,7 +195,7 @@
                     android:paddingBottom="11dp"
                     android:text="@string/neblix_bridge_save"
                     android:textAllCaps="false"
-                    android:textColor="@color/neblix_bg"
+                    android:textColor="?attr/neblixOnAccent"
             android:textSize="15sp" />
             </LinearLayout>
         </LinearLayout>
@@ -217,6 +217,6 @@
             android:textAllCaps="false"
             android:textSize="15sp"
             android:text="@string/neblix_bridge_more_options"
-            android:textColor="@color/neblix_text" />
+            android:textColor="?attr/neblixText" />
     </LinearLayout>
 </ScrollView>

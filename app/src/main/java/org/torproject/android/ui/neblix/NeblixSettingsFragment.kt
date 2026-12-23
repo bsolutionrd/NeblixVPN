@@ -119,6 +119,16 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchBlockStrong.setOnCheckedChangeListener { _, isChecked ->
             onStrongToggled(isChecked)
         }
+        binding.btnThemeDark.setOnClickListener {
+            onThemeChosen(org.torproject.android.util.NeblixTheme.DARK)
+        }
+        binding.btnThemeLight.setOnClickListener {
+            onThemeChosen(org.torproject.android.util.NeblixTheme.LIGHT)
+        }
+        binding.btnThemeGlass.setOnClickListener {
+            onThemeChosen(org.torproject.android.util.NeblixTheme.GLASS)
+        }
+        refreshThemeButtons()
         binding.btnExportSettings.setOnClickListener {
             exportLauncher.launch("neblixvpn-ajustes.json")
         }
@@ -317,6 +327,7 @@ class NeblixSettingsFragment : Fragment() {
             put("allowlist", JSONArray(Prefs.adBlockAllowlist))
             put("notifyUpdates", Prefs.notifyUpdates)
             put("showNotification", Prefs.showNotification)
+            put("theme", Prefs.neblixTheme)
             put("publicWifiOnly", Prefs.publicWifiOnly)
             put("exitNodes", Prefs.exitNodes ?: "")
             put("favoriteExit", Prefs.favoriteExit)
@@ -349,6 +360,11 @@ class NeblixSettingsFragment : Fragment() {
             Prefs.showNotification = bool("showNotification", Prefs.showNotification)
             onShowNotificationToggled(Prefs.showNotification)
             Prefs.publicWifiOnly = bool("publicWifiOnly", Prefs.publicWifiOnly)
+            val importedTheme = json.optString("theme", "")
+            val themeChanged = importedTheme in
+                org.torproject.android.util.NeblixTheme.all &&
+                importedTheme != Prefs.neblixTheme
+            if (themeChanged) Prefs.neblixTheme = importedTheme
             val exit = json.optString("exitNodes", "")
             require(exit.isEmpty() || exit.matches(Regex("\\{[a-zA-Z]{2}\\}"))) {
                 "bad exit"
@@ -366,16 +382,52 @@ class NeblixSettingsFragment : Fragment() {
                 .apply()
             refreshSwitches()
             refreshAdsCard()
+            refreshThemeButtons()
             Toast.makeText(
                 requireContext(), R.string.neblix_backup_imported,
                 Toast.LENGTH_LONG
             ).show()
+            if (themeChanged) {
+                org.torproject.android.ui.neblix.NeblixWidgetProvider
+                    .refreshAll(requireContext())
+                requireActivity().recreate()
+            }
         } catch (_: Throwable) {
             Toast.makeText(
                 requireContext(), R.string.neblix_backup_invalid,
                 Toast.LENGTH_LONG
             ).show()
         }
+    }
+
+    private fun refreshThemeButtons() {
+        if (!::binding.isInitialized) return
+        val current = org.torproject.android.util.NeblixTheme.current()
+        val onAccent = org.torproject.android.util.NeblixTheme
+            .color(requireContext(), R.attr.neblixOnAccent)
+        val muted = org.torproject.android.util.NeblixTheme
+            .color(requireContext(), R.attr.neblixTextSecondary)
+        listOf(
+            binding.btnThemeDark to org.torproject.android.util.NeblixTheme.DARK,
+            binding.btnThemeLight to org.torproject.android.util.NeblixTheme.LIGHT,
+            binding.btnThemeGlass to org.torproject.android.util.NeblixTheme.GLASS
+        ).forEach { (button, theme) ->
+            val selected = theme == current
+            button.setBackgroundResource(
+                if (selected) R.drawable.neblix_seg_active
+                else R.drawable.neblix_seg_inactive
+            )
+            button.setTextColor(if (selected) onAccent else muted)
+        }
+    }
+
+    private fun onThemeChosen(theme: String) {
+        if (theme == org.torproject.android.util.NeblixTheme.current()) return
+        Prefs.neblixTheme = theme
+        org.torproject.android.ui.neblix.NeblixWidgetProvider
+            .refreshAll(requireContext())
+        // Recreate only the UI; the Tor/VPN service keeps running.
+        requireActivity().recreate()
     }
 
     private fun onShowNotificationToggled(isChecked: Boolean) {

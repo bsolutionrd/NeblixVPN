@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="@color/neblix_accent" />
-    <stroke android:width="6dp" android:color="@color/neblix_accent" />
+    <solid android:color="?attr/neblixAccent" />
+    <stroke android:width="6dp" android:color="?attr/neblixAccent" />
 </shape>

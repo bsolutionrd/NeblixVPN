@@ -11,7 +11,7 @@
     
 
     <style name="BottomSheetTextView" parent="android:Widget.TextView">
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">?attr/neblixText</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
@@ -19,7 +19,7 @@
     <style name="BottomSheetRadioHeader" parent="android:Widget.TextView">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">?attr/neblixText</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
@@ -34,20 +34,20 @@
     </style>
 
     <style name="BottomSheetRadio" parent="android:Widget.CompoundButton.RadioButton">
-        <item name="buttonTint">@color/neblix_accent</item>
+        <item name="buttonTint">?attr/neblixAccent</item>
     </style>
 
     <style name="NeblixScreenTitle" parent="android:Widget.TextView">
-        <item name="android:textColor">@color/neblix_text</item>
+        <item name="android:textColor">?attr/neblixText</item>
         <item name="android:textSize">28sp</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="NeblixScreenSubtitle" parent="android:Widget.TextView">
-        <item name="android:textColor">@color/neblix_text_secondary</item>
+        <item name="android:textColor">?attr/neblixTextSecondary</item>
         <item name="android:textSize">15sp</item>
     </style>
     <style name="NeblixCardText" parent="android:Widget.TextView">
-        <item name="android:textColor">@color/neblix_text</item>
+        <item name="android:textColor">?attr/neblixText</item>
         <item name="android:textSize">16sp</item>
     </style>
     <style name="NeblixSwitch" parent="Widget.MaterialComponents.CompoundButton.Switch">

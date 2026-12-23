@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/neblix_bg"
+    android:background="?attr/neblixWindowBg"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/neblix_surface"
+        android:background="?attr/neblixSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/neblix_change_location"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="@string/neblix_choose_country"
-                android:textColor="@color/neblix_text_secondary"
+                android:textColor="?attr/neblixTextSecondary"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -56,14 +56,14 @@
             android:paddingBottom="8dp"
             android:text="@string/neblix_close"
             android:textAllCaps="false"
-            android:textColor="@color/neblix_accent"
+            android:textColor="?attr/neblixAccent"
             android:textSize="15sp" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/neblix_border" />
+        android:background="?attr/neblixBorder" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/searchLayout"
@@ -73,14 +73,14 @@
         android:layout_marginTop="14dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
-        app:boxBackgroundColor="@color/neblix_surface"
+        app:boxBackgroundColor="?attr/neblixSurface"
         app:boxBackgroundMode="outline"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="@color/neblix_border"
-        app:hintTextColor="@color/neblix_text_secondary">
+        app:boxStrokeColor="?attr/neblixBorder"
+        app:hintTextColor="?attr/neblixTextSecondary">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearchCountry"
@@ -92,8 +92,8 @@
             android:paddingTop="12dp"
             android:paddingEnd="14dp"
             android:paddingBottom="12dp"
-            android:textColor="@color/neblix_text"
-            android:textColorHint="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixText"
+            android:textColorHint="?attr/neblixTextSecondary"
             android:textSize="15sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -107,7 +107,7 @@
         android:paddingTop="12dp"
         android:paddingBottom="12dp"
         android:text="@string/neblix_country_not_found"
-        android:textColor="@color/neblix_text_secondary"
+        android:textColor="?attr/neblixTextSecondary"
         android:textSize="14sp"
         android:visibility="gone" />
 

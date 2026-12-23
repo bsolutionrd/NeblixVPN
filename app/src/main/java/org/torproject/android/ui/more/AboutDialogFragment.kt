@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.StyleSpan
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import org.torproject.android.R
@@ -29,8 +28,7 @@ class AboutDialogFragment : DialogFragment() {
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         binding = LayoutAboutBinding.inflate(layoutInflater)
-        val versionName = view?.findViewById<TextView>(R.id.versionName)
-        versionName?.text = VERSION
+        binding.versionName.text = "NeblixVPN $VERSION"
 
         binding.tvTor.text = getString(R.string.tor_url, TorService.VERSION_NAME)
         binding.tvObfs4.text =
@@ -65,7 +63,7 @@ class AboutDialogFragment : DialogFragment() {
         }
 
         return AlertDialog.Builder(requireContext())
-            .setTitle(getString(R.string.menu_about))
+            .setTitle(getString(R.string.neblix_about_title))
             .setView(binding.root)
             .create()
     }

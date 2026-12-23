@@ -52,14 +52,14 @@ class LogFragment : Fragment() {
             binding.btnCopyLog.text = getString(R.string.neblix_copied)
             binding.btnCopyLog.setBackgroundResource(R.drawable.neblix_btn_filled)
             binding.btnCopyLog.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.neblix_bg)
+                org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixOnAccent)
             )
             binding.btnCopyLog.postDelayed({
                 if (::binding.isInitialized) {
                     binding.btnCopyLog.text = getString(R.string.neblix_copy)
                     binding.btnCopyLog.setBackgroundResource(R.drawable.neblix_btn)
                     binding.btnCopyLog.setTextColor(
-                        ContextCompat.getColor(requireContext(), R.color.neblix_text)
+                        org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixText)
                     )
                 }
             }, 1600)
@@ -109,8 +109,8 @@ class LogFragment : Fragment() {
 
     private fun renderLog() {
         if (!::binding.isInitialized) return
-        val bg = ContextCompat.getColor(requireContext(), R.color.neblix_bg)
-        val muted = ContextCompat.getColor(requireContext(), R.color.neblix_text_secondary)
+        val bg = org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixOnAccent)
+        val muted = org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixTextSecondary)
         listOf(
             binding.chipAll to Filter.ALL,
             binding.chipConnection to Filter.CONNECTION,

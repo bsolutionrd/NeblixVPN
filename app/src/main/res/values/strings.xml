@@ -470,7 +470,7 @@
     <string name="neblix_setting_advanced">Ajustes avanzados</string>
     <string name="neblix_setting_more">Más funciones</string>
     <string name="neblix_about_title">Acerca de NeblixVPN</string>
-    <string name="neblix_about_full">VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción. Fork de código abierto de Orbot (licencia BSD de 3 cláusulas, The Guardian Project).</string>
+    <string name="neblix_about_full">VPN gratuita con Tor: oculta tu IP y cifra tu tráfico, sin cuenta y sin suscripción. Bloquea anuncios y se actualiza dentro de la app.</string>
     <string name="neblix_about_credit">NeblixVPN es un fork de código abierto de Orbot, creado por Nathan Freitas / The Guardian Project, bajo la licencia BSD de 3 cláusulas.</string>
     <string name="neblix_setting_updates">Avisarme de actualizaciones</string>
     <string name="neblix_setting_updates_sub">Te avisa con una notificación cuando salga una versión nueva.</string>
@@ -527,4 +527,17 @@
     <string name="neblix_backup_exported">Ajustes exportados</string>
     <string name="neblix_backup_imported">Ajustes importados. Reconecta para aplicar el bloqueo.</string>
     <string name="neblix_backup_invalid">Ese archivo no es una copia válida de NeblixVPN.</string>
+    <string name="neblix_setting_theme">Tema</string>
+    <string name="neblix_setting_theme_sub">Oscuro, claro o Liquid Glass con efecto cristal. Se aplica al momento.</string>
+    <string name="neblix_theme_dark">Oscuro</string>
+    <string name="neblix_theme_light">Claro</string>
+    <string name="neblix_theme_glass">Liquid Glass</string>
+    <string name="neblix_about_features">Bloqueo de anuncios, puentes para redes que bloquean la conexión, apps elegidas, nueva identidad, widget y actualización dentro de la app.</string>
+    <string name="neblix_about_website">Página web y código</string>
+    <string name="neblix_website_url" translatable="false">https://neblixvpn.perezsystems.com</string>
+    <string name="neblix_github_url" translatable="false">https://github.com/bsolutionrd/NeblixVPN</string>
+    <string name="neblix_about_made_by">NeblixVPN · Black Solution</string>
+    <string name="neblix_licenses_title">Licencias de código abierto</string>
+    <string name="neblix_update_news_title">Novedades</string>
+    <string name="neblix_update_news_empty">Mejoras y correcciones en esta versión de NeblixVPN.</string>
 </resources>

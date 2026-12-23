@@ -168,7 +168,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
                     visibility = View.VISIBLE
                     text = "${getString(R.string.private_dns_strict)}\n${privateDns.hostname}"
                     setOnClickListener {
-                        AlertDialog.Builder(requireContext(), R.style.OrbotDialogTheme)
+                        AlertDialog.Builder(requireContext())
                             .setTitle(R.string.private_dns)
                             .setIcon(R.drawable.ic_stat_notifyerr)
                             .setMessage(R.string.private_dns_explanation)
@@ -274,29 +274,29 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         // MaterialButton paints its own backgroundTint/stroke and ignores
         // android:background, so drive both per state to match the preview:
         // off/connecting = card fill, on = accent fill.
-        binding.btnConnect.backgroundTintList = ContextCompat.getColorStateList(
-            requireContext(),
-            if (on) R.color.neblix_accent else R.color.neblix_card
-        )
-        binding.btnConnect.strokeColor = ContextCompat.getColorStateList(
-            requireContext(),
-            when {
-                on -> R.color.neblix_accent
-                connecting -> R.color.neblix_text_secondary
-                else -> R.color.neblix_border
-            }
-        )
+        binding.btnConnect.backgroundTintList =
+            org.torproject.android.util.NeblixTheme.colorStateList(
+                requireContext(),
+                if (on) R.attr.neblixAccent else R.attr.neblixCard
+            )
+        binding.btnConnect.strokeColor =
+            org.torproject.android.util.NeblixTheme.colorStateList(
+                requireContext(),
+                when {
+                    on -> R.attr.neblixAccent
+                    connecting -> R.attr.neblixTextSecondary
+                    else -> R.attr.neblixBorder
+                }
+            )
         binding.btnConnect.strokeWidth =
             (6 * resources.displayMetrics.density).toInt()
-        binding.btnConnect.iconTint = ContextCompat.getColorStateList(
-            requireContext(),
-            if (on) R.color.neblix_bg else R.color.neblix_accent
-        )
-        binding.btnConnect.setTextColor(
-            ContextCompat.getColor(
+        binding.btnConnect.iconTint =
+            org.torproject.android.util.NeblixTheme.colorStateList(
                 requireContext(),
-                if (on) R.color.neblix_bg else R.color.neblix_text
+                if (on) R.attr.neblixOnAccent else R.attr.neblixAccent
             )
+        binding.btnConnect.setTextColor(
+            org.torproject.android.util.NeblixTheme.color(requireContext(), if (on) R.attr.neblixOnAccent else R.attr.neblixText)
         )
         binding.statusPill.setBackgroundResource(
             if (on) R.drawable.neblix_pill_on else R.drawable.neblix_pill
@@ -309,10 +309,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             }
         )
         binding.tvTitle.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                if (on) R.color.neblix_accent else R.color.neblix_text
-            )
+            org.torproject.android.util.NeblixTheme.color(requireContext(), if (on) R.attr.neblixAccent else R.attr.neblixText)
         )
         binding.cardExit.visibility = if (on) View.VISIBLE else View.GONE
         binding.offStack.visibility = if (on) View.GONE else View.VISIBLE
@@ -438,7 +435,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
             } else {
                 getString(R.string.neblix_verify_ip_fail)
             }
-            AlertDialog.Builder(requireContext(), R.style.OrbotDialogTheme)
+            AlertDialog.Builder(requireContext())
                 .setTitle(R.string.neblix_verify_ip_title)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)

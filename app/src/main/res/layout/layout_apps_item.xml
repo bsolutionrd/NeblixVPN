@@ -12,7 +12,7 @@
         android:layout_marginStart="4dp"
         android:clickable="false"
         android:focusable="false"
-        android:textColor="@color/neblix_accent"
+        android:textColor="?attr/neblixAccent"
         android:textStyle="bold"
         android:visibility="visible"
         tools:text="@string/apps_suggested_title"
@@ -26,7 +26,7 @@
         android:layout_marginEnd="4dp"
         android:clickable="false"
         android:focusable="false"
-        android:textColor="@color/neblix_text_secondary"
+        android:textColor="?attr/neblixTextSecondary"
         android:visibility="gone"
         tools:text="@string/app_suggested_subtitle"
         tools:visibility="gone" />
@@ -61,7 +61,7 @@
             android:ellipsize="end"
             android:focusable="true"
             android:singleLine="true"
-            android:textColor="@color/neblix_text"
+            android:textColor="?attr/neblixText"
             android:textSize="15sp"
             tools:text="WhatsApp" />
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid Glass depth: deep base with soft mint/teal glows behind the
+     translucent surfaces. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#0D1B2E"
+                android:centerColor="#0A1424"
+                android:endColor="#07101E" />
+        </shape>
+    </item>
+    <item android:left="-120dp" android:top="-140dp" android:right="180dp" android:bottom="220dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="320dp"
+                android:startColor="#402DD4BF"
+                android:endColor="#002DD4BF" />
+        </shape>
+    </item>
+    <item android:left="200dp" android:top="420dp" android:right="-160dp" android:bottom="-120dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="360dp"
+                android:startColor="#332E7FD9"
+                android:endColor="#002E7FD9" />
+        </shape>
+    </item>
+</layer-list>

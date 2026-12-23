@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NeblixVPN theme colors (Oscuro / Claro / Liquid Glass). -->
+    <attr name="neblixBg" format="color" />
+    <attr name="neblixWindowBg" format="reference|color" />
+    <attr name="neblixSurface" format="color" />
+    <attr name="neblixCard" format="color" />
+    <attr name="neblixBorder" format="color" />
+    <attr name="neblixAccent" format="color" />
+    <attr name="neblixOnAccent" format="color" />
+    <attr name="neblixText" format="color" />
+    <attr name="neblixTextSecondary" format="color" />
+    <attr name="neblixDotOff" format="color" />
+</resources>

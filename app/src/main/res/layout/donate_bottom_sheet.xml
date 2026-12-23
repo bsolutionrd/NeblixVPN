@@ -39,7 +39,7 @@
         android:gravity="center_horizontal"
         android:lineSpacingMultiplier="1.2"
         android:text="@string/donate_message"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/neblixText"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -68,7 +68,7 @@
             android:maxLines="2"
             android:text="@string/donate_to_tor"
             android:textAllCaps="false"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/neblixText"
             app:backgroundTint="@color/orbot_btn_enabled_purple" />
 
         <Button
@@ -81,8 +81,8 @@
             android:maxLines="2"
             android:text="@string/tip_jar_title"
             android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            app:backgroundTint="@color/dark_purple" />
+            android:textColor="?attr/neblixText"
+            app:backgroundTint="?attr/neblixSurface" />
     </LinearLayout>
 
     <TextView

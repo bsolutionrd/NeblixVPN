@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/neblix_bg"
+    android:background="@android:color/transparent"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/neblix_log_title"
-        android:textColor="@color/neblix_text"
+        android:textColor="?attr/neblixText"
         android:textSize="22sp"
         android:textStyle="bold" />
 
@@ -21,7 +21,7 @@
         android:layout_marginTop="4dp"
         android:lineSpacingMultiplier="1.45"
         android:text="@string/neblix_log_sub"
-        android:textColor="@color/neblix_text_secondary"
+        android:textColor="?attr/neblixTextSecondary"
         android:textSize="14sp" />
 
     <LinearLayout
@@ -45,7 +45,7 @@
             android:paddingEnd="14dp"
             android:paddingBottom="7dp"
             android:textAllCaps="false"
-            android:textColor="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixTextSecondary"
             android:textSize="13sp" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -64,7 +64,7 @@
             android:paddingEnd="14dp"
             android:paddingBottom="7dp"
             android:textAllCaps="false"
-            android:textColor="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixTextSecondary"
             android:textSize="13sp" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -83,7 +83,7 @@
             android:paddingEnd="14dp"
             android:paddingBottom="7dp"
             android:textAllCaps="false"
-            android:textColor="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixTextSecondary"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -110,7 +110,7 @@ android:background="@drawable/neblix_btn"
                 android:textAllCaps="false"
                 android:textSize="15sp"
             android:text="@string/neblix_copy"
-            android:textColor="@color/neblix_text" />
+            android:textColor="?attr/neblixText" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnClearLog"
@@ -130,7 +130,7 @@ android:background="@drawable/neblix_btn"
                 android:textAllCaps="false"
                 android:textSize="15sp"
             android:text="@string/neblix_clear"
-            android:textColor="@color/neblix_text" />
+            android:textColor="?attr/neblixText" />
     </LinearLayout>
 
     <FrameLayout
@@ -157,7 +157,7 @@ android:background="@drawable/neblix_btn"
                 android:lineSpacingMultiplier="1.4"
                 android:paddingTop="10dp"
                 android:paddingBottom="10dp"
-                android:textColor="@color/neblix_text"
+                android:textColor="?attr/neblixText"
                 android:textIsSelectable="true"
                 android:textSize="14sp" />
         </androidx.core.widget.NestedScrollView>
@@ -170,7 +170,7 @@ android:background="@drawable/neblix_btn"
             android:paddingTop="14dp"
             android:paddingBottom="14dp"
             android:text="@string/neblix_log_empty"
-            android:textColor="@color/neblix_text_secondary"
+            android:textColor="?attr/neblixTextSecondary"
             android:textSize="14sp"
             android:visibility="gone" />
     </FrameLayout>

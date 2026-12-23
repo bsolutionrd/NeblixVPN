@@ -42,7 +42,8 @@ object UpdateChecker {
         val version: String,
         val downloadUrl: String,
         val sizeBytes: Long = 0L,
-        val sha256: String = ""
+        val sha256: String = "",
+        val notes: String = ""
     )
 
     /** Intent extra: open the in-app update flow on launch. */
@@ -109,12 +110,14 @@ object UpdateChecker {
             Prefs.availableUpdateUrl = ""
             Prefs.availableUpdateSize = 0L
             Prefs.availableUpdateSha256 = ""
+            Prefs.availableUpdateNotes = ""
             return null
         }
         Prefs.availableUpdateVersion = info.version
         Prefs.availableUpdateUrl = info.downloadUrl
         Prefs.availableUpdateSize = info.sizeBytes
         Prefs.availableUpdateSha256 = info.sha256
+        Prefs.availableUpdateNotes = info.notes
         if (Prefs.notifiedUpdateVersion != info.version) {
             if (showNotification(context, info)) {
                 Prefs.notifiedUpdateVersion = info.version
@@ -129,7 +132,10 @@ object UpdateChecker {
         val url = Prefs.availableUpdateUrl
         if (version.isBlank() || url.isBlank()) return null
         if (!isNewer(version, BuildConfig.VERSION_NAME)) return null
-        return UpdateInfo(version, url, Prefs.availableUpdateSize, Prefs.availableUpdateSha256)
+        return UpdateInfo(
+            version, url, Prefs.availableUpdateSize,
+            Prefs.availableUpdateSha256, Prefs.availableUpdateNotes
+        )
     }
 
     private fun fetchLatestRelease(): UpdateInfo? {
@@ -163,7 +169,9 @@ object UpdateChecker {
             }
         }
         if (downloadUrl.isBlank()) return null
-        return UpdateInfo(tag, downloadUrl, sizeBytes, sha256)
+        // Release notes shown as "Novedades" in the update dialog.
+        val notes = json.optString("body").trim().take(4000)
+        return UpdateInfo(tag, downloadUrl, sizeBytes, sha256, notes)
     }
 
     /** Compares dotted numeric versions: "1.2.0" is newer than "1.1.9". */
@@ -219,7 +227,8 @@ object UpdateChecker {
             )
             .setStyle(
                 NotificationCompat.BigTextStyle().bigText(
-                    context.getString(R.string.neblix_update_text, info.version)
+                    context.getString(R.string.neblix_update_text, info.version) +
+                        if (info.notes.isNotBlank()) "\n\n" + info.notes else ""
                 )
             )
             .setContentIntent(contentIntent)

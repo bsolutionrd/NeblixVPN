@@ -40,7 +40,7 @@
                 android:text="@string/volunteer_mode_title"
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-                android:textColor="@android:color/white" />
+                android:textColor="?attr/neblixText" />
 
             <TextView
                 android:id="@+id/tvSubtitle"
@@ -74,7 +74,7 @@
                 android:text="@string/kindness_mode_disclaimer_bridge"
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-                android:textColor="@android:color/white" />
+                android:textColor="?attr/neblixText" />
 
             <Button
                 android:id="@+id/btnActionContinue"
@@ -83,7 +83,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="24dp"
                 android:background="@drawable/btn_shape_round"
-                android:backgroundTint="@color/orbot_btn_enabled_purple"
+                android:backgroundTint="?attr/neblixAccent"
                 android:text="@string/testing_continue"
                 android:textColor="@android:color/white" />
 
@@ -95,7 +95,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/btn_shape_round"
-                android:backgroundTint="@color/orbot_btn_disable_grey"
+                android:backgroundTint="?attr/neblixCard"
                 android:text="@string/action_learn_more"
                 android:textColor="@android:color/white" />
 
@@ -126,7 +126,7 @@
                 android:layout_marginBottom="4dp"
                 android:text="@string/volunteer_mode"
                 android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/neblixText"
                 android:textStyle="normal"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -136,7 +136,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/panel_widget_background"
+                app:cardBackgroundColor="?attr/neblixSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -190,7 +190,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/panel_widget_background"
+                app:cardBackgroundColor="?attr/neblixSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -242,7 +242,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/panel_widget_background"
+                app:cardBackgroundColor="?attr/neblixSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -317,7 +317,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/panel_widget_background"
+                app:cardBackgroundColor="?attr/neblixSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toStartOf="@id/gap"
@@ -370,7 +370,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/panel_widget_background"
+                app:cardBackgroundColor="?attr/neblixSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -383,7 +383,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/panel_widget_background"
+                    android:background="?attr/neblixSurface"
                     android:padding="16dp">
 
                     <TextView

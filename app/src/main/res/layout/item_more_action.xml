@@ -10,7 +10,7 @@
     android:focusable="true"
     app:cardCornerRadius="16dp"
     app:cardElevation="4dp"
-    app:cardBackgroundColor="@color/panel_widget_background">
+    app:cardBackgroundColor="?attr/neblixSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,7 +26,7 @@
             android:contentDescription="@null"
             app:strokeColor="@null"
             
-            app:tint="@color/panel_card_image" />
+            app:tint="?attr/neblixTextSecondary" />
 
         <TextView
             android:id="@+id/tvLabel"
@@ -38,7 +38,7 @@
             android:layout_gravity="center"
             android:textAlignment="center"
             android:textStyle="bold"
-            android:textColor="@android:color/white" />
+            android:textColor="?attr/neblixText" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

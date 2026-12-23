@@ -134,10 +134,8 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
 
     private fun updateAppsModeUi() {
         if (!::binding.isInitialized) return
-        val accent = ContextCompat.getColor(requireContext(), R.color.neblix_accent)
-        val card = ContextCompat.getColor(requireContext(), R.color.neblix_card)
-        val bg = ContextCompat.getColor(requireContext(), R.color.neblix_bg)
-        val muted = ContextCompat.getColor(requireContext(), R.color.neblix_text_secondary)
+        val bg = org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixOnAccent)
+        val muted = org.torproject.android.util.NeblixTheme.color(requireContext(), R.attr.neblixTextSecondary)
         binding.btnAppsAll.setBackgroundResource(
             if (allPhoneMode) R.drawable.neblix_seg_active else R.drawable.neblix_seg_inactive
         )
@@ -316,9 +314,7 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
                     cv?.onFocusChangeListener =
                         View.OnFocusChangeListener { v: View, hasFocus: Boolean ->
                             if (hasFocus) v.setBackgroundColor(
-                                ContextCompat.getColor(
-                                    context, R.color.neblix_card
-                                )
+                                org.torproject.android.util.NeblixTheme.color(context, R.attr.neblixCard)
                             ) else {
                                 v.setBackgroundColor(
                                     ContextCompat.getColor(
