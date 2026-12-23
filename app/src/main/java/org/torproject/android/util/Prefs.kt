@@ -22,6 +22,16 @@ object Prefs {
     private const val PREF_ADBLOCK_COUNT_TODAY = "pref_adblock_count_today"
     private const val PREF_ADBLOCK_COUNT_LAST_NATIVE = "pref_adblock_count_last_native"
     private const val PREF_NOTIFY_UPDATES = "pref_notify_updates"
+    private const val PREF_PUBLIC_WIFI = "pref_neblix_public_wifi"
+    private const val PREF_PUBLIC_WIFI_AUTO = "pref_neblix_public_wifi_auto"
+    private const val PREF_FAVORITE_EXIT = "pref_neblix_favorite_exit"
+    private const val PREF_RECENT_EXITS = "pref_neblix_recent_exits"
+    private const val PREF_BLOCK_ADS_STRONG = "pref_neblix_block_ads_strong"
+    private const val PREF_CONNECTED_SINCE = "pref_neblix_connected_since"
+    private const val PREF_TOR_ON = "pref_neblix_tor_on"
+    private const val PREF_BLOCKED_HISTORY = "pref_neblix_blocked_history"
+    private const val PREF_BLOCKED_HISTORY_DAY = "pref_neblix_blocked_history_day"
+    private const val PREF_BLOCKED_HISTORY_SEQ = "pref_neblix_blocked_history_seq"
     private const val PREF_UPDATE_LAST_CHECK = "pref_update_last_check"
     private const val PREF_UPDATE_NOTIFIED_VERSION = "pref_update_notified_version"
     private const val PREF_UPDATE_AVAILABLE_VERSION = "pref_update_available_version"
@@ -168,6 +178,58 @@ object Prefs {
     var adBlockCountLastNative: Long
         get() = cr?.getPrefLong(PREF_ADBLOCK_COUNT_LAST_NATIVE) ?: 0L
         set(value) = cr?.putPref(PREF_ADBLOCK_COUNT_LAST_NATIVE, value) ?: Unit
+
+    /** NeblixVPN: auto-connect only on open wifi networks. */
+    var publicWifiOnly: Boolean
+        get() = cr?.getPrefBoolean(PREF_PUBLIC_WIFI) ?: false
+        set(value) = cr?.putPref(PREF_PUBLIC_WIFI, value) ?: Unit
+
+    /** True when the current connection was started by public-wifi mode. */
+    var publicWifiAutoStarted: Boolean
+        get() = cr?.getPrefBoolean(PREF_PUBLIC_WIFI_AUTO) ?: false
+        set(value) = cr?.putPref(PREF_PUBLIC_WIFI_AUTO, value) ?: Unit
+
+    /** NeblixVPN favorite exit country code, empty when none. */
+    var favoriteExit: String
+        get() = cr?.getPrefString(PREF_FAVORITE_EXIT) ?: ""
+        set(value) = cr?.putPref(PREF_FAVORITE_EXIT, value) ?: Unit
+
+    /** NeblixVPN recent exit country codes, newest first, max 5. */
+    var recentExits: List<String>
+        get() = cr?.getPrefString(PREF_RECENT_EXITS)
+            ?.split(",")?.filter { it.isNotBlank() } ?: emptyList()
+        set(value) = cr?.putPref(
+            PREF_RECENT_EXITS, value.filter { it.isNotBlank() }.distinct().take(5).joinToString(",")
+        ) ?: Unit
+
+    /** NeblixVPN stronger ad blocking, off by default. */
+    var blockAdsStrong: Boolean
+        get() = cr?.getPrefBoolean(PREF_BLOCK_ADS_STRONG) ?: false
+        set(value) = cr?.putPref(PREF_BLOCK_ADS_STRONG, value) ?: Unit
+
+    /** Epoch millis when Tor last reached ON, 0 when off. */
+    @JvmStatic
+    var connectedSinceMillis: Long
+        get() = cr?.getPrefLong(PREF_CONNECTED_SINCE) ?: 0L
+        set(value) = cr?.putPref(PREF_CONNECTED_SINCE, value) ?: Unit
+
+    @JvmStatic
+    var torOn: Boolean
+        get() = cr?.getPrefBoolean(PREF_TOR_ON) ?: false
+        set(value) = cr?.putPref(PREF_TOR_ON, value) ?: Unit
+
+    /** Blocked-domain history for today: "domain\tcount" lines, local only. */
+    var blockedHistory: String
+        get() = cr?.getPrefString(PREF_BLOCKED_HISTORY) ?: ""
+        set(value) = cr?.putPref(PREF_BLOCKED_HISTORY, value) ?: Unit
+
+    var blockedHistoryDay: String
+        get() = cr?.getPrefString(PREF_BLOCKED_HISTORY_DAY) ?: ""
+        set(value) = cr?.putPref(PREF_BLOCKED_HISTORY_DAY, value) ?: Unit
+
+    var blockedHistorySeq: Long
+        get() = cr?.getPrefLong(PREF_BLOCKED_HISTORY_SEQ) ?: 0L
+        set(value) = cr?.putPref(PREF_BLOCKED_HISTORY_SEQ, value) ?: Unit
 
     /** NeblixVPN update notices, on by default. */
     var notifyUpdates: Boolean

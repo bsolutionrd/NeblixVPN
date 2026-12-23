@@ -116,6 +116,20 @@
             </intent-filter>
         </receiver>
 
+        <!-- NeblixVPN: home-screen widget -->
+        <receiver
+            android:name=".ui.neblix.NeblixWidgetProvider"
+            android:exported="false"
+            android:label="@string/neblix_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="org.torproject.android.NEBLIX_WIDGET_TOGGLE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/neblix_widget_info" />
+        </receiver>
+
         <!-- NeblixVPN: periodic update check alarm -->
         <receiver
             android:name=".util.UpdateCheckReceiver"

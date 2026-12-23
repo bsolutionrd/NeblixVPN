@@ -47,6 +47,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.pm.ServiceInfo;
+import android.net.TrafficStats;
 import android.net.VpnService;
 import android.os.Build;
 import android.os.Handler;
@@ -121,6 +122,55 @@ public class OrbotService extends VpnService implements TorControlCommands {
     protected NotificationCompat.Builder mNotifyBuilder;
     private static final String TAG = "OrbotService";
 
+    // NeblixVPN: live speed/time in the service notification.
+    private final android.os.Handler mStatsHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private long mLastRx = -1, mLastTx = -1, mLastStatsAt = 0;
+    private final Runnable mStatsRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (STATUS_ON.equals(mCurrentStatus)) {
+                showToolbarNotification(neblixStatsText(), NOTIFY_ID,
+                        R.drawable.ic_stat_neblix);
+                mStatsHandler.postDelayed(this, 5000);
+            }
+        }
+    };
+
+    private String neblixStatsText() {
+        long now = System.currentTimeMillis();
+        long rx = TrafficStats.getUidRxBytes(Process.myUid());
+        long tx = TrafficStats.getUidTxBytes(Process.myUid());
+        long down = 0, up = 0;
+        if (mLastRx >= 0 && rx >= mLastRx && now > mLastStatsAt) {
+            double secs = (now - mLastStatsAt) / 1000.0;
+            down = (long) ((rx - mLastRx) / secs);
+            up = (long) ((tx - mLastTx) / secs);
+        }
+        mLastRx = rx;
+        mLastTx = tx;
+        mLastStatsAt = now;
+        long since = Prefs.getConnectedSinceMillis();
+        long totalSec = since > 0 ? Math.max(0, (now - since) / 1000) : 0;
+        String elapsed = totalSec >= 3600
+                ? String.format(java.util.Locale.US, "%d:%02d:%02d",
+                        totalSec / 3600, (totalSec % 3600) / 60, totalSec % 60)
+                : String.format(java.util.Locale.US, "%d:%02d",
+                        totalSec / 60, totalSec % 60);
+        return getString(R.string.neblix_notif_stats, elapsed,
+                neblixFormatSpeed(down), neblixFormatSpeed(up));
+    }
+
+    private String neblixFormatSpeed(long bytesPerSec) {
+        if (bytesPerSec >= 1024 * 1024)
+            return String.format(java.util.Locale.US, "%.1f MB/s",
+                    bytesPerSec / 1048576.0);
+        if (bytesPerSec >= 1024)
+            return String.format(java.util.Locale.US, "%.0f KB/s",
+                    bytesPerSec / 1024.0);
+        return bytesPerSec + " B/s";
+    }
+
     @SuppressLint("InlinedApi") // - suppresses FOREGROUND_SERVICE_EXEMPTED constant below
     protected void showToolbarNotification(@Nullable String notifyMsg, int notifyType, int icon) {
         var intent = getPackageManager().getLaunchIntentForPackage(getPackageName());
@@ -156,7 +206,12 @@ public class OrbotService extends VpnService implements TorControlCommands {
 
                 var pendingIntentNewNym = getServiceIntent(i);
 
-                mNotifyBuilder.addAction(R.drawable.ic_refresh_white_24dp, getString(R.string.menu_new_identity), pendingIntentNewNym);
+                mNotifyBuilder.addAction(R.drawable.ic_refresh_white_24dp, getString(R.string.neblix_new_identity), pendingIntentNewNym);
+                var iStop = new Intent(this, OrbotService.class);
+                iStop.setAction(ACTION_STOP);
+                iStop.putExtra(OrbotConstants.EXTRA_NOT_SYSTEM, true);
+                mNotifyBuilder.addAction(R.drawable.ic_stat_neblix,
+                        getString(R.string.neblix_disconnect), getServiceIntent(iStop));
             } // Tor connection is off
             else if (mCurrentStatus.equals(STATUS_OFF)) {
                 var i = new Intent(this, OrbotService.class);
@@ -166,7 +221,7 @@ public class OrbotService extends VpnService implements TorControlCommands {
                 var pendingIntentConnect = getServiceIntent(i);
 
                 mNotifyBuilder
-                        .addAction(R.drawable.ic_stat_neblix, getString(R.string.connect_to_tor), pendingIntentConnect)
+                        .addAction(R.drawable.ic_stat_neblix, getString(R.string.neblix_connect), pendingIntentConnect)
                         .setContentText(notifyMsg)
                         .setSubText(null)
                         .setProgress(0, 0, false)
@@ -900,8 +955,21 @@ public class OrbotService extends VpnService implements TorControlCommands {
                         break;
                     mCurrentStatus = newStatus;
                     if (STATUS_OFF.equals(mCurrentStatus)) {
+                        Prefs.setTorOn(false);
+                        Prefs.setConnectedSinceMillis(0);
+                        mStatsHandler.removeCallbacks(mStatsRunnable);
                         showToolbarNotification(getString(R.string.open_orbot_to_connect_to_tor), NOTIFY_ID, R.drawable.ic_stat_neblix);
                     }
+                    if (STATUS_ON.equals(mCurrentStatus) && !Prefs.getTorOn()) {
+                        Prefs.setTorOn(true);
+                        if (Prefs.getConnectedSinceMillis() == 0)
+                            Prefs.setConnectedSinceMillis(System.currentTimeMillis());
+                        mLastRx = -1;
+                        mStatsHandler.removeCallbacks(mStatsRunnable);
+                        mStatsHandler.postDelayed(mStatsRunnable, 5000);
+                    }
+                    org.torproject.android.ui.neblix.NeblixWidgetProvider
+                            .Companion.refreshAll(OrbotService.this);
 
                     // Make sure, Smart Connect finishes successfully, even when, for some reason,
                     // progress isn't received up to 100.

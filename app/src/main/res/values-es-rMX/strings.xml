@@ -270,4 +270,35 @@
     <string name="neblix_update_title">Nueva versión de NeblixVPN</string>
     <string name="neblix_update_text">NeblixVPN %1$s ya está disponible. Toca para descargarla.</string>
     <string name="neblix_update_banner">Nueva versión %1$s disponible. Toca para descargar.</string>
+
+    <string name="neblix_new_identity">Nueva identidad</string>
+    <string name="neblix_new_identity_done">Nueva identidad pedida. Tu IP de salida va a cambiar.</string>
+    <string name="neblix_verify_ip">Verificar mi IP</string>
+    <string name="neblix_verify_ip_title">Tu IP visible</string>
+    <string name="neblix_verify_ip_ok">Las páginas ven esta IP: %1$s\nSale por Tor, no es la IP real de tu teléfono.</string>
+    <string name="neblix_verify_ip_fail">No se pudo verificar todavía. Conéctate y vuelve a intentarlo.</string>
+    <string name="neblix_speed_down">Bajada %1$s</string>
+    <string name="neblix_speed_up">Subida %1$s</string>
+    <string name="neblix_connected_time">Conectado hace %1$s</string>
+    <string name="neblix_notif_stats">%1$s · ↓ %2$s · ↑ %3$s</string>
+    <string name="neblix_widget_title">NeblixVPN</string>
+    <string name="neblix_widget_on">Conectado · toca para desconectar</string>
+    <string name="neblix_widget_off">Desconectado · toca para conectar</string>
+    <string name="neblix_setting_public_wifi">Conectar solo en wifi público</string>
+    <string name="neblix_setting_public_wifi_sub">Se conecta solo en redes wifi abiertas y se desconecta al salir, si lo encendió solo. En algunas redes Android no deja ver si es abierta sin permiso de ubicación.</string>
+    <string name="neblix_favorite">Favorito</string>
+    <string name="neblix_recent">Reciente</string>
+    <string name="neblix_ads_history_title">Bloqueados hoy por dominio</string>
+    <string name="neblix_ads_history_empty">Todavía no hay dominios bloqueados hoy.</string>
+    <string name="neblix_ads_strong">Bloqueo fuerte</string>
+    <string name="neblix_ads_strong_sub">Lista extra más agresiva (noticias falsas, apuestas, contenido adulto y redes sociales). Puede romper algunas páginas. Se descarga una vez y se aplica al reconectar.</string>
+    <string name="neblix_ads_strong_downloading">Descargando la lista fuerte…</string>
+    <string name="neblix_ads_strong_ready">Lista fuerte lista. Se aplica al reconectar.</string>
+    <string name="neblix_ads_strong_fail">No se pudo descargar la lista fuerte. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="neblix_backup_title">Copia de ajustes</string>
+    <string name="neblix_backup_export">Exportar ajustes</string>
+    <string name="neblix_backup_import">Importar ajustes</string>
+    <string name="neblix_backup_exported">Ajustes exportados</string>
+    <string name="neblix_backup_imported">Ajustes importados. Reconecta para aplicar el bloqueo.</string>
+    <string name="neblix_backup_invalid">Ese archivo no es una copia válida de NeblixVPN.</string>
 </resources>

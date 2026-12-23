@@ -39,6 +39,11 @@ import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.URL
 import java.util.Locale
+import android.net.TrafficStats
+import android.os.Process
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+
 
 /**
  * NeblixVPN home screen. Visual layer only: starting/stopping still goes through
@@ -93,6 +98,8 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
                 "ExitNodeBottomSheet"
             )
         }
+        binding.btnNewIdentity.setOnClickListener { requestNewIdentity() }
+        binding.btnVerifyIp.setOnClickListener { verifyIp() }
         binding.locRow.setOnClickListener(openPicker)
         binding.btnChangeLocationOn.setOnClickListener(openPicker)
         updateLocationLabel()
@@ -177,6 +184,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     }
 
     fun stopTorAndVpn() {
+        Prefs.publicWifiAutoStarted = false
         doLayoutOff()
         setState(TorService.ACTION_STOP)
     }
@@ -201,6 +209,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     private fun startTorConnection() = setState(TorService.ACTION_START)
 
     fun attemptToStartTor() {
+        Prefs.publicWifiAutoStarted = false
         Prefs.putUseVpn(!Prefs.isPowerUserMode)
         if (Prefs.isPowerUserMode) {
             attemptToStartTorPowerUserMode()
@@ -326,6 +335,7 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
         setConnectButton(on = true, connecting = false)
         updateLocationLabel()
         requestExitInfo()
+        startStatsLoop()
     }
 
     private fun doLayoutOff() {
@@ -346,6 +356,114 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
 
     private fun doLayoutStarting() {
         doLayoutConnecting()
+    }
+
+    private var statsJob: kotlinx.coroutines.Job? = null
+
+    /** Live download/upload speed (this app's UID, i.e. the Tor tunnel)
+     *  and connected time, refreshed once a second while connected. */
+    private fun startStatsLoop() {
+        if (statsJob?.isActive == true) return
+        statsJob = viewLifecycleOwner.lifecycleScope.launch {
+            var lastRx = TrafficStats.getUidRxBytes(Process.myUid())
+            var lastTx = TrafficStats.getUidTxBytes(Process.myUid())
+            var lastAt = System.currentTimeMillis()
+            while (isActive) {
+                delay(1000)
+                if (!::binding.isInitialized) break
+                if (viewModel.uiState.value !is ConnectUiState.On) break
+                val now = System.currentTimeMillis()
+                val rx = TrafficStats.getUidRxBytes(Process.myUid())
+                val tx = TrafficStats.getUidTxBytes(Process.myUid())
+                val secs = ((now - lastAt) / 1000.0).coerceAtLeast(0.1)
+                val down = if (rx >= lastRx) ((rx - lastRx) / secs).toLong() else 0L
+                val up = if (tx >= lastTx) ((tx - lastTx) / secs).toLong() else 0L
+                lastRx = rx; lastTx = tx; lastAt = now
+                val since = Prefs.connectedSinceMillis
+                val elapsed = if (since > 0) formatElapsed(now - since) else "0:00"
+                binding.tvStats.text = getString(
+                    R.string.neblix_notif_stats, elapsed,
+                    formatSpeed(down), formatSpeed(up)
+                )
+            }
+        }
+    }
+
+    private fun formatElapsed(millis: Long): String {
+        val totalSec = (millis / 1000).coerceAtLeast(0)
+        val h = totalSec / 3600
+        val m = (totalSec % 3600) / 60
+        val s = totalSec % 60
+        return if (h > 0) "%d:%02d:%02d".format(h, m, s)
+        else "%d:%02d".format(m, s)
+    }
+
+    private fun formatSpeed(bytesPerSec: Long): String = when {
+        bytesPerSec >= 1024 * 1024 ->
+            "%.1f MB/s".format(Locale.US, bytesPerSec / 1048576.0)
+        bytesPerSec >= 1024 ->
+            "%.0f KB/s".format(Locale.US, bytesPerSec / 1024.0)
+        else -> "$bytesPerSec B/s"
+    }
+
+    /** New identity: same real SIGNAL NEWNYM Orbot already uses. */
+    private fun requestNewIdentity() {
+        requireContext().sendIntentToService(
+            Intent(requireActivity(), OrbotService::class.java)
+                .setAction(net.freehaven.tor.control.TorControlCommands.SIGNAL_NEWNYM)
+                .putExtra(OrbotConstants.EXTRA_NOT_SYSTEM, true)
+        )
+        Toast.makeText(
+            requireContext(), R.string.neblix_new_identity_done, Toast.LENGTH_LONG
+        ).show()
+        // Give Tor a moment to build the new circuit, then refresh IP.
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(4000)
+            if (::binding.isInitialized &&
+                viewModel.uiState.value is ConnectUiState.On
+            ) {
+                exitInfoRequestedForState = null
+                resolvedExitCountry = null
+                requestExitInfo()
+            }
+        }
+    }
+
+    /** Shows the IP pages see, fetched through Tor SOCKS (never direct,
+     *  so the real IP is not exposed to the check service). */
+    private fun verifyIp() {
+        val socksPort = (activity as? OrbotActivity)?.portSocks ?: -1
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { fetchExitInfo(socksPort) }
+            if (!::binding.isInitialized) return@launch
+            val message = if (result != null && result.second) {
+                getString(R.string.neblix_verify_ip_ok, result.first)
+            } else {
+                getString(R.string.neblix_verify_ip_fail)
+            }
+            AlertDialog.Builder(requireContext(), R.style.OrbotDialogTheme)
+                .setTitle(R.string.neblix_verify_ip_title)
+                .setMessage(message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
+    }
+
+    private fun fetchExitInfo(socksPort: Int): Pair<String, Boolean>? {
+        val proxy = socksProxy(socksPort) ?: return null
+        return try {
+            val conn = URL("https://check.torproject.org/api/ip")
+                .openConnection(proxy) as HttpURLConnection
+            conn.connectTimeout = 15000
+            conn.readTimeout = 15000
+            val body = conn.inputStream.bufferedReader().use { it.readText() }
+            val ip = Regex("\"IP\"\\s*:\\s*\"([^\"]+)\"")
+                .find(body)?.groupValues?.get(1) ?: return null
+            val isTor = Regex("\"IsTor\"\\s*:\\s*true").containsMatchIn(body)
+            ip to isTor
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     /**
@@ -446,6 +564,10 @@ class ConnectFragment : Fragment(), ExitNodeBottomSheet.ExitNodeSelectedCallback
     }
 
     override fun onExitNodeSelected(countryCode: String) {
+        if (countryCode.isNotEmpty()) {
+            Prefs.recentExits =
+                (listOf(countryCode) + Prefs.recentExits).distinct().take(5)
+        }
         // Empty code means automatic: clear the stored exit preference.
         Prefs.exitNodes = if (countryCode.isEmpty()) "" else "{$countryCode}"
         requireContext().sendIntentToService(

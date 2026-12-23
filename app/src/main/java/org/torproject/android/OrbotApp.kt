@@ -76,6 +76,11 @@ class OrbotApp : Application() {
         // the main thread so first launch draws immediately, and only in
         // the main process (see above).
         if (isMainProcess()) {
+            try {
+                org.torproject.android.service.NeblixPublicWifi
+                    .startWatching(applicationContext)
+            } catch (_: Throwable) {
+            }
             Thread {
                 try {
                     org.torproject.android.util.UpdateChecker
