@@ -14,6 +14,8 @@ object TProxyService {
     external fun TProxyGetStats(): LongArray?
     @JvmStatic
     external fun TProxyGetBlockedCount(): Long
+    /** Recent blocked domains as "seq domain" lines, oldest first. */
+    external fun TProxyGetBlockedDomains(): String?
 
     init {
         System.loadLibrary("hev-socks5-tunnel")

@@ -54,11 +54,26 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
             val locale = Languages.buildLocaleForLanguage("", it)
             sortedCountries[locale.displayCountry] = locale
         }
-        val items = mutableListOf<Pair<String, String>>()
-        items.add("" to getString(R.string.neblix_auto_best_route))
+        val byCode = linkedMapOf<String, String>()
         sortedCountries.forEach { (name, locale) ->
             val display = Regionalization.getFlagEmojiForCountryCode(locale.country) + " " + name
-            items.add(locale.country to display)
+            byCode[locale.country] = display
+        }
+        // Order: Automático, favorito, recientes (máx. 5), resto alfabético.
+        val items = mutableListOf<Pair<String, String>>()
+        items.add("" to getString(R.string.neblix_auto_best_route))
+        val favorite = Prefs.favoriteExit
+        if (favorite.isNotEmpty() && byCode.containsKey(favorite)) {
+            items.add(favorite to byCode.getValue(favorite))
+        }
+        for (code in Prefs.recentExits) {
+            if (code != favorite && byCode.containsKey(code)) {
+                items.add(code to byCode.getValue(code))
+            }
+        }
+        val shown = items.map { it.first }.toSet()
+        for ((code, display) in byCode) {
+            if (code !in shown) items.add(code to display)
         }
         allItems = items
 
@@ -113,6 +128,7 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
             val text: TextView = view.findViewById(R.id.tvCountry)
             val sub: TextView = view.findViewById(R.id.tvCountrySub)
             val current: TextView = view.findViewById(R.id.tvCurrent)
+            val star: TextView = view.findViewById(R.id.tvStar)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -125,8 +141,29 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
             val (code, displayName) = list[position]
             val isSelected = code == selectedCode
             holder.text.text = displayName
-            holder.sub.visibility = if (code.isEmpty()) View.VISIBLE else View.GONE
-            if (code.isEmpty()) holder.sub.text = getString(R.string.neblix_auto_best_route_sub)
+            val isFavorite = code.isNotEmpty() && code == Prefs.favoriteExit
+            val isRecent = code.isNotEmpty() && !isFavorite &&
+                Prefs.recentExits.contains(code)
+            holder.sub.visibility =
+                if (code.isEmpty() || isFavorite || isRecent) View.VISIBLE else View.GONE
+            holder.sub.text = when {
+                code.isEmpty() -> getString(R.string.neblix_auto_best_route_sub)
+                isFavorite -> getString(R.string.neblix_favorite)
+                else -> getString(R.string.neblix_recent)
+            }
+            holder.star.visibility = if (code.isEmpty()) View.GONE else View.VISIBLE
+            holder.star.text = if (isFavorite) "★" else "☆"
+            holder.star.setTextColor(
+                androidx.core.content.ContextCompat.getColor(
+                    holder.itemView.context,
+                    if (isFavorite) R.color.neblix_accent
+                    else R.color.neblix_text_secondary
+                )
+            )
+            holder.star.setOnClickListener {
+                Prefs.favoriteExit = if (isFavorite) "" else code
+                notifyDataSetChanged()
+            }
             holder.current.visibility = if (isSelected) View.VISIBLE else View.GONE
             holder.itemView.setBackgroundResource(
                 if (isSelected) R.drawable.neblix_country_selected else R.drawable.neblix_country
@@ -148,6 +185,10 @@ class ExitNodeBottomSheet : OrbotBottomSheetDialogFragment() {
                 if (connectFrag != null) {
                     connectFrag.onExitNodeSelected(code)
                 } else {
+                    if (code.isNotEmpty()) {
+                        Prefs.recentExits =
+                            (listOf(code) + Prefs.recentExits).distinct().take(5)
+                    }
                     Prefs.exitNodes = if (code.isEmpty()) "" else "{$code}"
                     requireContext().sendIntentToService(
                         Intent(requireActivity(), OrbotService::class.java)

@@ -25,6 +25,8 @@ object AdBlockListManager {
     private const val ASSET_NAME = "blocklist.txt"
     private const val DIR_NAME = "adblock"
     private const val BLOCKLIST_NAME = "blocklist.txt"
+    private const val STRONG_NAME = "blocklist-strong.txt"
+    private const val MERGED_NAME = "blocklist-merged.txt"
     private const val ALLOWLIST_NAME = "allowlist.txt"
 
     /** Date of the list bundled in the APK (18 Dec 2026). */
@@ -32,6 +34,17 @@ object AdBlockListManager {
 
     private const val UPDATE_URL =
         "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+
+    /**
+     * Optional stronger list: StevenBlack "alternates" (fakenews +
+     * gambling + porn + social), same MIT license as the base list. It is
+     * NOT bundled in the APK; it downloads only when the user turns on
+     * "Bloqueo fuerte", so no GPL list ever ships inside the BSD app.
+     */
+    private const val STRONG_URL =
+        "https://raw.githubusercontent.com/StevenBlack/hosts/master/" +
+            "alternates/fakenews-gambling-porn-social/hosts"
+    private const val MIN_STRONG_DOMAINS = 100_000
     private const val UPDATE_INTERVAL_MILLIS = 7L * 24 * 60 * 60 * 1000
     private const val MIN_VALID_DOMAINS = 50_000
 
@@ -65,11 +78,152 @@ object AdBlockListManager {
         return try {
             ensureBundledList(context)
             writeAllowlist(context)
-            arrayOf(blocklistFile(context), allowlistFile(context))
+            arrayOf(effectiveBlocklistFile(context), allowlistFile(context))
         } catch (e: Throwable) {
             Log.w(TAG, "ad block list not ready, continuing without it", e)
             null
         }
+    }
+
+    fun strongListFile(context: Context): File = File(dir(context), STRONG_NAME)
+
+    fun strongListReady(context: Context): Boolean =
+        strongListFile(context).let { it.exists() && it.length() > 0 }
+
+    /**
+     * The list the tunnel reads: base list, or base + strong merged when
+     * "Bloqueo fuerte" is on and its download already arrived.
+     */
+    @Synchronized
+    private fun effectiveBlocklistFile(context: Context): File {
+        val base = blocklistFile(context)
+        if (!Prefs.blockAdsStrong || !strongListReady(context)) return base
+        val merged = File(dir(context), MERGED_NAME)
+        val newest = maxOf(base.lastModified(), strongListFile(context).lastModified())
+        if (merged.exists() && merged.length() > 0 && merged.lastModified() >= newest) {
+            return merged
+        }
+        val domains = sortedSetOf<String>()
+        for (file in listOf(base, strongListFile(context))) {
+            file.bufferedReader().useLines { lines ->
+                for (line in lines) {
+                    val d = line.trim().lowercase(Locale.ROOT)
+                    if (d.contains('.') && !d.startsWith("#")) domains.add(d)
+                }
+            }
+        }
+        domains.addAll(DOH_DOMAINS)
+        merged.writeText(domains.joinToString("\n", postfix = "\n"))
+        return merged
+    }
+
+    /**
+     * Downloads the optional strong list. Through Tor when its port is
+     * known, direct only when Tor is off. Blocking I/O: background thread.
+     * Returns true when the list is ready to apply on reconnect.
+     */
+    fun downloadStrongList(context: Context, socksPort: Int): Boolean {
+        if (strongListReady(context)) return true
+        return try {
+            val proxy = if (socksPort > 0) {
+                Proxy(Proxy.Type.SOCKS, InetSocketAddress("127.0.0.1", socksPort))
+            } else {
+                Proxy.NO_PROXY
+            }
+            val conn = URL(STRONG_URL).openConnection(proxy) as HttpURLConnection
+            conn.connectTimeout = 30_000
+            conn.readTimeout = 60_000
+            val domains = sortedSetOf<String>()
+            conn.inputStream.bufferedReader().useLines { lines ->
+                for (line in lines) {
+                    val trimmed = line.trim()
+                    if (trimmed.startsWith("0.0.0.0 ")) {
+                        val domain = trimmed.split(Regex("\\s+")).getOrNull(1)
+                            ?.lowercase(Locale.ROOT)?.trimEnd('.')
+                        if (!domain.isNullOrEmpty() && domain.contains('.') &&
+                            domain != "0.0.0.0"
+                        ) {
+                            domains.add(domain)
+                        }
+                    }
+                }
+            }
+            if (domains.size < MIN_STRONG_DOMAINS) {
+                Log.w(TAG, "strong list too small (${domains.size}), discarding")
+                return false
+            }
+            val tmp = File(dir(context), "$STRONG_NAME.tmp")
+            tmp.writeText(
+                "# NeblixVPN lista fuerte opcional\n" +
+                    "# StevenBlack/hosts alternates, licencia MIT, " +
+                    "Copyright (c) Steven Black\n" +
+                    domains.joinToString("\n", postfix = "\n")
+            )
+            val target = strongListFile(context)
+            if (!tmp.renameTo(target)) {
+                tmp.copyTo(target, overwrite = true)
+                tmp.delete()
+            }
+            Log.d(TAG, "strong list downloaded: ${domains.size} domains")
+            true
+        } catch (e: Throwable) {
+            Log.w(TAG, "strong list download failed", e)
+            false
+        }
+    }
+
+    /**
+     * Blocked domains today with counts, newest activity merged from the
+     * native ring buffer. Stored only on the phone, capped, cleared daily.
+     */
+    @Synchronized
+    fun blockedHistoryToday(): List<Pair<String, Long>> {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+            .format(Calendar.getInstance().time)
+        if (Prefs.blockedHistoryDay != today) {
+            Prefs.blockedHistoryDay = today
+            Prefs.blockedHistory = ""
+            // Keep the native sequence cursor so old entries are not
+            // re-counted into the new day.
+        }
+        val counts = linkedMapOf<String, Long>()
+        for (line in Prefs.blockedHistory.lines()) {
+            val parts = line.split("\t")
+            if (parts.size == 2) {
+                counts[parts[0]] = parts[1].toLongOrNull() ?: 0L
+            }
+        }
+        try {
+            val raw = TProxyService.TProxyGetBlockedDomains()
+            var lastSeq = Prefs.blockedHistorySeq
+            var changed = false
+            if (!raw.isNullOrEmpty()) {
+                for (line in raw.lines()) {
+                    val sep = line.indexOf(' ')
+                    if (sep <= 0) continue
+                    val seq = line.substring(0, sep).toLongOrNull() ?: continue
+                    val domain = line.substring(sep + 1).trim()
+                    if (seq <= lastSeq || domain.isEmpty()) continue
+                    lastSeq = seq
+                    counts[domain] = (counts[domain] ?: 0L) + 1
+                    changed = true
+                }
+            }
+            if (changed) {
+                Prefs.blockedHistorySeq = lastSeq
+                val capped = counts.entries
+                    .sortedByDescending { it.value }
+                    .take(100)
+                Prefs.blockedHistory = capped.joinToString("\n") {
+                    "${it.key}\t${it.value}"
+                }
+                return capped.map { it.key to it.value }
+            }
+        } catch (_: Throwable) {
+            // Native history unavailable (tunnel never ran): show stored.
+        }
+        return counts.entries.sortedByDescending { it.value }
+            .map { it.key to it.value }
     }
 
     private fun ensureBundledList(context: Context) {

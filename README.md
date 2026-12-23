@@ -42,6 +42,13 @@ NeblixVPN protege tu conexión en Android con un solo toque: cifra tu tráfico y
 - **Puentes**: si tu red bloquea la conexión, usa puentes (Automático, Snowflake, obfs4 o personalizado) para entrar igual.
 - **Bloqueo de anuncios**: quita anuncios y rastreadores en apps, juegos y navegador con una lista local en tu teléfono (nadie ve tus consultas), contador de bloqueados hoy y opción de permitir un dominio si una app se rompe. Se puede apagar en Ajustes.
 - **Aviso de actualización**: cuando salga una versión nueva te llega una notificación fuera de la app y un aviso dentro; al tocarla descargas el APK. Se puede apagar en Ajustes («Avisarme de actualizaciones»).
+- **Nueva identidad y verificar mi IP**: cambia tu ruta e IP sin desconectar, y comprueba la IP que ven las páginas.
+- **Velocidad y tiempo**: bajada, subida y tiempo conectado en Conexión y en la notificación, con acciones para conectar, desconectar y nueva identidad.
+- **Widget**: conecta y desconecta desde la pantalla de inicio.
+- **Wifi público**: opción para conectarse solo en redes wifi abiertas y desconectarse al salir.
+- **País favorito y recientes**: arriba en Cambiar ubicación.
+- **Bloqueo fuerte opcional e historial**: lista extra más agresiva que se descarga solo si la activas (puede romper algunas páginas) y dominios bloqueados hoy, solo en tu teléfono.
+- **Copia de ajustes**: exporta e importa tu configuración en un archivo, sin secretos.
 - **Registro en vivo**: mira lo que hace la app, con filtros, copiar y limpiar.
 - **Ajustes simples**: VPN de todo el teléfono, modo proxy local (SOCKS) y conectar al iniciar el teléfono.
 - **En español y sin tecnicismos**: pensado para quien no sabe qué es Tor y no necesita saberlo.

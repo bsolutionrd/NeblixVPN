@@ -6,6 +6,9 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
+import androidx.activity.result.contract.ActivityResultContracts
+import org.json.JSONArray
+import org.json.JSONObject
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -36,6 +39,33 @@ import java.util.Locale
 class NeblixSettingsFragment : Fragment() {
 
     private lateinit var binding: FragmentNeblixSettingsBinding
+
+    private val exportLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            try {
+                requireContext().contentResolver.openOutputStream(uri)?.use {
+                    it.write(buildSettingsJson().toString(2).toByteArray())
+                }
+                Toast.makeText(
+                    requireContext(), R.string.neblix_backup_exported,
+                    Toast.LENGTH_SHORT
+                ).show()
+            } catch (_: Throwable) {
+                Toast.makeText(
+                    requireContext(), R.string.neblix_backup_invalid,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    private val importLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) importSettings(uri)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -73,6 +103,24 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchBlockAds.setOnCheckedChangeListener { _, isChecked ->
             Prefs.blockAds = isChecked
             onAdsSettingChanged()
+        }
+        binding.switchPublicWifi.setOnCheckedChangeListener { _, isChecked ->
+            Prefs.publicWifiOnly = isChecked
+            if (isChecked) {
+                org.torproject.android.service.NeblixPublicWifi
+                    .evaluate(requireContext())
+            } else {
+                Prefs.publicWifiAutoStarted = false
+            }
+        }
+        binding.switchBlockStrong.setOnCheckedChangeListener { _, isChecked ->
+            onStrongToggled(isChecked)
+        }
+        binding.btnExportSettings.setOnClickListener {
+            exportLauncher.launch("neblixvpn-ajustes.json")
+        }
+        binding.btnImportSettings.setOnClickListener {
+            importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
         }
         binding.btnAdsAllowDomain.setOnClickListener { showAllowDomainDialog() }
         binding.btnAdsReconnect.setOnClickListener {
@@ -142,6 +190,17 @@ class NeblixSettingsFragment : Fragment() {
             Prefs.blockAds = isChecked
             onAdsSettingChanged()
         }
+        binding.switchBlockStrong.setOnCheckedChangeListener(null)
+        binding.switchBlockStrong.isChecked = Prefs.blockAdsStrong
+        binding.switchBlockStrong.setOnCheckedChangeListener { _, isChecked ->
+            onStrongToggled(isChecked)
+        }
+        val history = AdBlockListManager.blockedHistoryToday()
+        binding.tvAdsHistory.text = if (history.isEmpty()) {
+            getString(R.string.neblix_ads_history_empty)
+        } else {
+            history.take(20).joinToString("\n") { "${it.first} · ${it.second}" }
+        }
         binding.tvAdsBlockedToday.text = getString(
             R.string.neblix_ads_blocked_today, AdBlockListManager.blockedToday()
         )
@@ -204,6 +263,115 @@ class NeblixSettingsFragment : Fragment() {
         builder.show()
     }
 
+    private fun onStrongToggled(isChecked: Boolean) {
+        Prefs.blockAdsStrong = isChecked
+        if (!isChecked) {
+            onAdsSettingChanged()
+            return
+        }
+        if (AdBlockListManager.strongListReady(requireContext())) {
+            Toast.makeText(
+                requireContext(), R.string.neblix_ads_strong_ready,
+                Toast.LENGTH_SHORT
+            ).show()
+            onAdsSettingChanged()
+            return
+        }
+        Toast.makeText(
+            requireContext(), R.string.neblix_ads_strong_downloading,
+            Toast.LENGTH_SHORT
+        ).show()
+        val socksPort = (activity as? OrbotActivity)?.portSocks ?: -1
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ok = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                AdBlockListManager.downloadStrongList(appContext, socksPort)
+            }
+            if (!::binding.isInitialized) return@launch
+            Toast.makeText(
+                requireContext(),
+                if (ok) R.string.neblix_ads_strong_ready
+                else R.string.neblix_ads_strong_fail,
+                Toast.LENGTH_LONG
+            ).show()
+            if (!ok) {
+                Prefs.blockAdsStrong = false
+                refreshAdsCard()
+            } else {
+                onAdsSettingChanged()
+            }
+        }
+    }
+
+    /** NeblixVPN settings only: no secrets, no keys, no credentials. */
+    private fun buildSettingsJson(): JSONObject {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        return JSONObject().apply {
+            put("app", "NeblixVPN")
+            put("version", 1)
+            put("blockAds", Prefs.blockAds)
+            put("blockAdsStrong", Prefs.blockAdsStrong)
+            put("allowlist", JSONArray(Prefs.adBlockAllowlist))
+            put("notifyUpdates", Prefs.notifyUpdates)
+            put("publicWifiOnly", Prefs.publicWifiOnly)
+            put("exitNodes", Prefs.exitNodes ?: "")
+            put("favoriteExit", Prefs.favoriteExit)
+            put("recentExits", JSONArray(Prefs.recentExits))
+            put("startOnBoot", prefs.getBoolean(KEY_START_BOOT, true))
+            put("powerUser", prefs.getBoolean(KEY_POWER_USER, false))
+        }
+    }
+
+    private fun importSettings(uri: android.net.Uri) {
+        try {
+            val text = requireContext().contentResolver.openInputStream(uri)
+                ?.bufferedReader()?.use { it.readText() }
+                ?: throw IllegalArgumentException("empty")
+            val json = JSONObject(text)
+            require(json.optString("app") == "NeblixVPN") { "not neblix" }
+            require(json.optInt("version", 0) in 1..1) { "bad version" }
+            fun bool(key: String, fallback: Boolean): Boolean =
+                if (json.has(key)) json.getBoolean(key) else fallback
+            fun strings(key: String): List<String> {
+                val arr = json.optJSONArray(key) ?: return emptyList()
+                return (0 until arr.length()).map { arr.getString(it) }
+                    .filter { it.isNotBlank() }
+            }
+            Prefs.blockAds = bool("blockAds", Prefs.blockAds)
+            Prefs.blockAdsStrong = bool("blockAdsStrong", Prefs.blockAdsStrong)
+            Prefs.adBlockAllowlist = strings("allowlist")
+                .filter { it.contains('.') && !it.contains(' ') }
+            Prefs.notifyUpdates = bool("notifyUpdates", Prefs.notifyUpdates)
+            Prefs.publicWifiOnly = bool("publicWifiOnly", Prefs.publicWifiOnly)
+            val exit = json.optString("exitNodes", "")
+            require(exit.isEmpty() || exit.matches(Regex("\\{[a-zA-Z]{2}\\}"))) {
+                "bad exit"
+            }
+            Prefs.exitNodes = exit
+            Prefs.favoriteExit = json.optString("favoriteExit", "")
+                .takeIf { it.matches(Regex("[a-zA-Z]{2}")) } ?: ""
+            Prefs.recentExits = strings("recentExits")
+                .filter { it.matches(Regex("[a-zA-Z]{2}")) }.take(5)
+            val prefs = PreferenceManager
+                .getDefaultSharedPreferences(requireContext())
+            prefs.edit()
+                .putBoolean(KEY_START_BOOT, bool("startOnBoot", true))
+                .putBoolean(KEY_POWER_USER, bool("powerUser", false))
+                .apply()
+            refreshSwitches()
+            refreshAdsCard()
+            Toast.makeText(
+                requireContext(), R.string.neblix_backup_imported,
+                Toast.LENGTH_LONG
+            ).show()
+        } catch (_: Throwable) {
+            Toast.makeText(
+                requireContext(), R.string.neblix_backup_invalid,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
     private fun onUpdatesToggled(isChecked: Boolean) {
         Prefs.notifyUpdates = isChecked
         if (isChecked) {
@@ -230,6 +398,17 @@ class NeblixSettingsFragment : Fragment() {
         binding.switchBoot.isChecked = Prefs.startOnBoot()
         binding.switchUpdates.setOnCheckedChangeListener(null)
         binding.switchUpdates.isChecked = Prefs.notifyUpdates
+        binding.switchPublicWifi.setOnCheckedChangeListener(null)
+        binding.switchPublicWifi.isChecked = Prefs.publicWifiOnly
+        binding.switchPublicWifi.setOnCheckedChangeListener { _, isChecked ->
+            Prefs.publicWifiOnly = isChecked
+            if (isChecked) {
+                org.torproject.android.service.NeblixPublicWifi
+                    .evaluate(requireContext())
+            } else {
+                Prefs.publicWifiAutoStarted = false
+            }
+        }
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         binding.switchVpn.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean(KEY_POWER_USER, !isChecked).apply()

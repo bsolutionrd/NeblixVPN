@@ -70,7 +70,7 @@ index 68a0f62..f6428d8 100644
  int hev_config_get_misc_task_stack_size (void);
  int hev_config_get_misc_wintun_ring_capacity (void);
 diff --git a/src/hev-jni.c b/src/hev-jni.c
-index 6639837..fdb1fed 100644
+index 6639837..c0d8814 100644
 --- a/src/hev-jni.c
 +++ b/src/hev-jni.c
 @@ -19,6 +19,7 @@
@@ -81,23 +81,26 @@ index 6639837..fdb1fed 100644
  
  #include "hev-jni.h"
  
-@@ -55,6 +56,7 @@ static jboolean native_start_service (JNIEnv *env, jobject thiz,
+@@ -55,6 +56,8 @@ static jboolean native_start_service (JNIEnv *env, jobject thiz,
  static jboolean native_stop_service (JNIEnv *env, jobject thiz);
  static jboolean native_is_running (JNIEnv *env, jobject thiz);
  static jlongArray native_get_stats (JNIEnv *env, jobject thiz);
 +static jlong native_get_blocked_count (JNIEnv *env, jobject thiz);
++static jstring native_get_blocked_domains (JNIEnv *env, jobject thiz);
  
  static JNINativeMethod native_methods[] = {
      { "TProxyStartService", "(Ljava/lang/String;I)Z",
-@@ -62,6 +64,7 @@ static JNINativeMethod native_methods[] = {
+@@ -62,6 +65,9 @@ static JNINativeMethod native_methods[] = {
      { "TProxyStopService", "()Z", (void *)native_stop_service },
      { "TProxyIsRunning", "()Z", (void *)native_is_running },
      { "TProxyGetStats", "()[J", (void *)native_get_stats },
 +    { "TProxyGetBlockedCount", "()J", (void *)native_get_blocked_count },
++    { "TProxyGetBlockedDomains", "()Ljava/lang/String;",
++      (void *)native_get_blocked_domains },
  };
  
  static void
-@@ -210,4 +213,11 @@ native_get_stats (JNIEnv *env, jobject thiz)
+@@ -210,4 +216,20 @@ native_get_stats (JNIEnv *env, jobject thiz)
      return res;
  }
  
@@ -108,9 +111,18 @@ index 6639837..fdb1fed 100644
 +    return (jlong)hev_mapped_dns_blocked_count ();
 +}
 +
++static jstring
++native_get_blocked_domains (JNIEnv *env, jobject thiz)
++{
++    static char buf[200 * 144];
++
++    hev_mapped_dns_blocked_domains (buf, sizeof (buf));
++    return (*env)->NewStringUTF (env, buf);
++}
++
  #endif /* ANDROID */
 diff --git a/src/hev-mapped-dns.c b/src/hev-mapped-dns.c
-index dd71b15..e56c989 100644
+index dd71b15..a95e638 100644
 --- a/src/hev-mapped-dns.c
 +++ b/src/hev-mapped-dns.c
 @@ -7,14 +7,18 @@
@@ -132,7 +144,7 @@ index dd71b15..e56c989 100644
  #include "hev-logger.h"
  
  #include "hev-mapped-dns.h"
-@@ -23,6 +27,208 @@
+@@ -23,6 +27,258 @@
  
  static HevMappedDNS *singleton;
  
@@ -150,6 +162,56 @@ index dd71b15..e56c989 100644
 +static DomainSet blocklist;
 +static DomainSet allowlist;
 +static atomic_llong blocked_count;
++
++/* NeblixVPN blocked-domain history: ring of the last blocked names so the
++ * app can show what was blocked today. Local only, never leaves the phone.
++ * Each entry carries the blocked_count sequence at record time so the app
++ * can merge without double counting. */
++#define BLOCKED_RING_SIZE 200
++#define BLOCKED_NAME_MAX 128
++static char blocked_ring[BLOCKED_RING_SIZE][BLOCKED_NAME_MAX];
++static long long blocked_ring_seq[BLOCKED_RING_SIZE];
++static atomic_llong blocked_ring_head; /* next slot to write */
++
++static void
++blocked_ring_record (const char *name, long long seq)
++{
++    long long slot = atomic_fetch_add_explicit (&blocked_ring_head, 1,
++                                                memory_order_relaxed) %
++                     BLOCKED_RING_SIZE;
++
++    strncpy (blocked_ring[slot], name, BLOCKED_NAME_MAX - 1);
++    blocked_ring[slot][BLOCKED_NAME_MAX - 1] = '\0';
++    blocked_ring_seq[slot] = seq;
++}
++
++/* Writes "seq domain" lines, oldest first, into buf. Returns bytes used. */
++int
++hev_mapped_dns_blocked_domains (char *buf, int buf_len)
++{
++    long long head = atomic_load_explicit (&blocked_ring_head,
++                                           memory_order_relaxed);
++    long long start = head > BLOCKED_RING_SIZE ? head - BLOCKED_RING_SIZE : 0;
++    long long i;
++    int used = 0;
++
++    if (buf_len <= 0)
++        return 0;
++    buf[0] = '\0';
++    for (i = start; i < head; i++) {
++        long long slot = i % BLOCKED_RING_SIZE;
++        int n;
++
++        if (!blocked_ring_seq[slot])
++            continue;
++        n = snprintf (buf + used, buf_len - used, "%lld %s\n",
++                      blocked_ring_seq[slot], blocked_ring[slot]);
++        if (n < 0 || used + n >= buf_len)
++            break;
++        used += n;
++    }
++    return used;
++}
 +
 +static unsigned long
 +domain_hash (const char *str)
@@ -341,7 +403,7 @@ index dd71b15..e56c989 100644
  typedef struct _DNSHdr DNSHdr;
  
  struct _DNSHdr
-@@ -236,6 +442,7 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+@@ -236,6 +492,7 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
      int ips[32];
      int ipo[32];
      int ipn = 0;
@@ -349,22 +411,26 @@ index dd71b15..e56c989 100644
      int off;
      int i;
  
-@@ -274,7 +481,13 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+@@ -274,7 +531,17 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
          if (noff > 0x3fff)
              return -1;
  
 -        if ((read_u16 (&rb[off + 0]) == 1) && (read_u16 (&rb[off + 2]) == 1)) {
 +        if (hev_mapped_dns_is_blocked (name)) {
 +            blocked = 1;
-+            if (read_u16 (&rb[off + 0]) == 1)
-+                atomic_fetch_add_explicit (&blocked_count, 1,
-+                                           memory_order_relaxed);
++            if (read_u16 (&rb[off + 0]) == 1) {
++                long long seq = atomic_fetch_add_explicit (
++                                     &blocked_count, 1,
++                                     memory_order_relaxed) +
++                                 1;
++                blocked_ring_record (name, seq);
++            }
 +        } else if ((read_u16 (&rb[off + 0]) == 1) &&
 +                   (read_u16 (&rb[off + 2]) == 1)) {
              int idx;
  
              idx = hev_mapped_dns_find (self, name);
-@@ -302,7 +515,8 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
+@@ -302,7 +569,8 @@ hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
          off += 16;
      }
  
@@ -374,7 +440,7 @@ index dd71b15..e56c989 100644
      shdr->an = htons (ipn);
  
      return off;
-@@ -351,6 +565,9 @@ hev_mapped_dns_construct (HevMappedDNS *self, int net, int mask, int max)
+@@ -351,6 +619,9 @@ hev_mapped_dns_construct (HevMappedDNS *self, int net, int mask, int max)
      self->net = net;
      self->mask = mask;
  
@@ -384,7 +450,7 @@ index dd71b15..e56c989 100644
      return 0;
  }
  
-@@ -362,6 +579,9 @@ hev_mapped_dns_destruct (HevObject *base)
+@@ -362,6 +633,9 @@ hev_mapped_dns_destruct (HevObject *base)
  
      LOG_D ("%p mapped dns destruct", self);
  
@@ -395,14 +461,15 @@ index dd71b15..e56c989 100644
      while (n) {
          HevMappedDNSNode *t;
 diff --git a/src/hev-mapped-dns.h b/src/hev-mapped-dns.h
-index 727709e..1308e7f 100644
+index 727709e..e62dbaf 100644
 --- a/src/hev-mapped-dns.h
 +++ b/src/hev-mapped-dns.h
-@@ -57,6 +57,7 @@ void hev_mapped_dns_put (HevMappedDNS *self);
+@@ -57,6 +57,8 @@ void hev_mapped_dns_put (HevMappedDNS *self);
  int hev_mapped_dns_handle (HevMappedDNS *self, void *req, int qlen, void *res,
                             int slen);
  const char *hev_mapped_dns_lookup (HevMappedDNS *self, int ip);
 +long long hev_mapped_dns_blocked_count (void);
++int hev_mapped_dns_blocked_domains (char *buf, int buf_len);
  
  #ifdef __cplusplus
  }
