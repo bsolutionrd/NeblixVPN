@@ -139,8 +139,8 @@ public class OrbotService extends VpnService implements TorControlCommands {
 
     private String neblixStatsText() {
         long now = System.currentTimeMillis();
-        long rx = TrafficStats.getUidRxBytes(Process.myUid());
-        long tx = TrafficStats.getUidTxBytes(Process.myUid());
+        long rx = TrafficStats.getUidRxBytes(android.os.Process.myUid());
+        long tx = TrafficStats.getUidTxBytes(android.os.Process.myUid());
         long down = 0, up = 0;
         if (mLastRx >= 0 && rx >= mLastRx && now > mLastStatsAt) {
             double secs = (now - mLastStatsAt) / 1000.0;
