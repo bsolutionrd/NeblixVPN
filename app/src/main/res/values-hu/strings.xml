@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Az Orbot egy ingyenes proxy alkalmazás, ami képessé tesz alkalmazásokat, hogy biztonságosabban használhassák az internetet. Az Orbot Tor-t használ, hogy titkosítsa az internetforgalmadat és elrejtse azáltal, hogy pattogtatja számítógépek sorozatain keresztül a világ körül. A Tor ingyenes szoftver és nyitott hálózat, ami segít megvédeni a hálózati felügyelettől, ami fenyegeti a személyi szabadságot és magánéletet, a bizalmas céges tevékenységeket és kapcsolatokat, és állambiztonság címén a forgalomelemzéstől.</string>
+    <string name="app_description">Az NeblixVPN egy ingyenes proxy alkalmazás, ami képessé tesz alkalmazásokat, hogy biztonságosabban használhassák az internetet. Az NeblixVPN Tor-t használ, hogy titkosítsa az internetforgalmadat és elrejtse azáltal, hogy pattogtatja számítógépek sorozatain keresztül a világ körül. A Tor ingyenes szoftver és nyitott hálózat, ami segít megvédeni a hálózati felügyelettől, ami fenyegeti a személyi szabadságot és magánéletet, a bizalmas céges tevékenységeket és kapcsolatokat, és állambiztonság címén a forgalomelemzéstől.</string>
     <string name="menu_settings">Beállítások</string>
     <string name="menu_log">Log</string>
     <string name="menu_about">Rólunk</string>
@@ -94,9 +94,9 @@
     <string name="btn_refresh">Frissítés</string>
     <string name="license">Licensz:</string>
     <string name="connected_title">Csatlakozva</string>
-    <string name="status_starting_up">Az Orbot indul…</string>
+    <string name="status_starting_up">Az NeblixVPN indul…</string>
     <string name="status_activated">Csatlakozva a Tor hálózathoz</string>
-    <string name="status_disabled">Az Orbot deaktiválva</string>
+    <string name="status_disabled">Az NeblixVPN deaktiválva</string>
     <string name="status_shutting_down">A TorService leáll</string>
     <string name="couldn_t_start_tor_process_">Nem indítható el a Tor folyamat:</string>
     <string name="unable_to_start_tor">A Tor indítása sikertelen:</string>

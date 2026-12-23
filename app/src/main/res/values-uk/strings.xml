@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot - це безкоштовний проксі-сервер, який дає змогу іншим застосункам безпечніше користуватися інтернетом. Orbot використовує Tor для шифрування вашого інтернет-трафіку, а потім приховує його, пересилаючи через низку комп\'ютерів по всьому світу. Tor - це вільне програмне забезпечення і відкрита мережа, яка допомагає вам захиститися від форми мережевого стеження, що загрожує особистій свободі і приватності, конфіденційній діловій діяльності та відносинам, а також державній безпеці, відомої як аналіз трафіку.</string>
+    <string name="app_description">NeblixVPN - це безкоштовний проксі-сервер, який дає змогу іншим застосункам безпечніше користуватися інтернетом. NeblixVPN використовує Tor для шифрування вашого інтернет-трафіку, а потім приховує його, пересилаючи через низку комп\'ютерів по всьому світу. Tor - це вільне програмне забезпечення і відкрита мережа, яка допомагає вам захиститися від форми мережевого стеження, що загрожує особистій свободі і приватності, конфіденційній діловій діяльності та відносинам, а також державній безпеці, відомої як аналіз трафіку.</string>
     <string name="menu_settings">Налаштування Orbot</string>
     <string name="menu_log">Журнал</string>
     <string name="menu_about">Про застосунок</string>
@@ -194,9 +194,9 @@
     <string name="run_smart_connect_">Запустіть Smart Connect, щоб знайти найкращий шлях</string>
     <string name="scan_qr_code">Відскануйте QR-код</string>
     <string name="camo_samsung_instructions">На вашому пристрої Samsung Galaxy сповіщення Orbot змінюватимуть значки лише після відкриття меню «Налаштування» -&gt; «Сповіщення» -&gt; «Додаткові налаштування» та вимкнення опції «Показувати значок програми в сповіщеннях». Натисніть тут, щоб відкрити налаштування сповіщень.</string>
-    <string name="status_starting_up">Запуск Orbot…</string>
+    <string name="status_starting_up">Запуск NeblixVPN…</string>
     <string name="status_activated">Під\'єднаний до мережі Tor</string>
-    <string name="status_disabled">«Orbot» від\'єднаний</string>
+    <string name="status_disabled">«NeblixVPN» від\'єднаний</string>
     <string name="couldn_t_start_tor_process_">Неможливо запустити Tor: </string>
     <string name="unable_to_start_tor">Неможливо запустити Tor:</string>
     <string name="mebibyte_per_second">МіБ/с</string>
@@ -208,14 +208,14 @@
     <string name="kindness_mode_disabled_internet">Підключіться до Інтернету, щоб допомогти людям обійти цензуру</string>
     <string name="kindness_mode_disabled_wifi">Підключіться до Wi-Fi, щоб допомогти людям обійти цензуру</string>
     <string name="kindness_mode_disabled_power">Підключіть свій пристрій до живлення, щоб допомогти людям обійти цензуру</string>
-    <string name="request_notification_permission">Будь ласка, увімкніть сповіщення для Orbot</string>
-    <string name="request_notification_permission_msg">Без увімкнення сповіщень Orbot не може працювати як Tor VPN або використовувати режим доброти.\n\nЯкщо його ввімкнено, ми показуємо лише одне сповіщення, коли Orbot працює.</string>
+    <string name="request_notification_permission">Будь ласка, увімкніть сповіщення для NeblixVPN</string>
+    <string name="request_notification_permission_msg">Без увімкнення сповіщень NeblixVPN не може працювати як Tor VPN або використовувати режим доброти.\n\nЯкщо його ввімкнено, ми показуємо лише одне сповіщення, коли NeblixVPN працює.</string>
     <string name="open_settings">Відкрити налаштування</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Відкрийте Orbot для підключення до Tor</string>
-    <string name="status_shutting_down">Orbot вимикається</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Відкрийте NeblixVPN для підключення до Tor</string>
+    <string name="status_shutting_down">NeblixVPN вимикається</string>
     <string name="connect_to_tor">Підключення до Tor</string>
-    <string name="orbot_config_invalid">Недійсна конфігурація Orbot</string>
+    <string name="orbot_config_invalid">Недійсна конфігурація NeblixVPN</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Режим доброти допоміг комусь обійти цензуру %2$s</string>
     <string name="log_notice_unable_to_update_onions">неможливо завантажити назви цибулі</string>
     <string name="log_notice_updating_torrc">Оновлення користувацької конфігурації torrc…</string>
@@ -293,10 +293,10 @@
     <string name="country_clear">Видалити країну</string>
     <string name="limit_dns_tunnel_use">Обмежити використання тунелю DNS</string>
     <string name="dns_tunnel_usage_description">DNS-тунелі ставлять доступ у пріоритет над швидкістю, тому можуть здаватися повільнішими. Рекомендуємо вмикати їх лише для найнеобхідніших додатків. Не рекомендується використовувати їх для перегляду відео.</string>
-    <string name="unable_to_start_orbot_vpn_title">Не вдається запустити Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Налаштовано спеціальний профіль VPN, який працює в режимі «Постійне підключення». Будь ласка, вимкніть його перед запуском Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Додаток %1$s налаштовано як VPN у режимі «Завжди увімкнено». Будь ласка, вимкніть його перед запуском Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">Дозвіл на використання VPN було відхилено або в іншому додатку VPN увімкнено функцію «Постійне підключення до VPN». Ви можете закрити це повідомлення та підключитися знову, якщо випадково закрили попереднє діалогове вікно запиту на підключення до VPN. Досвідчені користувачі можуть скористатися іншим додатком VPN і використовувати Tor як SOCKS-проксі, увімкнувши в Orbot режим «Power User».</string>
+    <string name="unable_to_start_orbot_vpn_title">Не вдається запустити NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Налаштовано спеціальний профіль VPN, який працює в режимі «Постійне підключення». Будь ласка, вимкніть його перед запуском NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Додаток %1$s налаштовано як VPN у режимі «Завжди увімкнено». Будь ласка, вимкніть його перед запуском NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">Дозвіл на використання VPN було відхилено або в іншому додатку VPN увімкнено функцію «Постійне підключення до VPN». Ви можете закрити це повідомлення та підключитися знову, якщо випадково закрили попереднє діалогове вікно запиту на підключення до VPN. Досвідчені користувачі можуть скористатися іншим додатком VPN і використовувати Tor як SOCKS-проксі, увімкнувши в NeblixVPN режим «Power User».</string>
     <string name="open_vpn_settings">Відкрити системні налаштування VPN</string>
     <string name="kindness_mode_disclaimer_bridge">Не використовуйте «Режим доброти», якщо ви мешкаєте в країні з жорсткою цензурою.</string>
     <string name="kindness_mode_unsupported_country">Ви вибрали %s як свою країну, але, на жаль, «Kindness Mode» не може допомогти користувачам у цьому регіоні підключитися до Tor. Якщо ви вважаєте, що це повідомлення з’явилося помилково, ви можете скасувати вибір країни та перевірити, чи відповідаєте ви вимогам для того, щоб стати проксі-сервером «Snowflake»</string>

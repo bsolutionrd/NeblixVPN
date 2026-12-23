@@ -155,6 +155,13 @@ class OrbotActivity : BaseActivity() {
         bottomNavigationView.setupWithNavController(navController)
 
         val bottomNavigationContainer = findViewById<View>(R.id.bottomNavContainer)
+        // NeblixVPN: keep the 5 tabs above Android's gesture/navigation
+        // bar instead of colliding with it.
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNavigationContainer) { v, insets ->
+            val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            v.setPadding(navBars.left, 0, navBars.right, navBars.bottom)
+            insets
+        }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (destination.id in setOf(

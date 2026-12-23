@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot is een vrije proxy-app die het andere apps mogelijk maakt het internet veiliger te gebruiken. Orbot gebruikt Tor om je internetverkeer te versleutelen en het vervolgens te verhullen het door het door een serie computers over de hele wereld te routeren. Tor is vrije software en een open netwerk dat je helpt te verdedigen tegen een vorm van netwerktoezicht, genaamd \'verkeersanalyse\', die persoonlijke vrijheid en privacy, vertrouwelijke bedrijfsactiviteiten en relaties en staatsveiligheid bedreigt.</string>
+    <string name="app_description">NeblixVPN is een vrije proxy-app die het andere apps mogelijk maakt het internet veiliger te gebruiken. NeblixVPN gebruikt Tor om je internetverkeer te versleutelen en het vervolgens te verhullen het door het door een serie computers over de hele wereld te routeren. Tor is vrije software en een open netwerk dat je helpt te verdedigen tegen een vorm van netwerktoezicht, genaamd \'verkeersanalyse\', die persoonlijke vrijheid en privacy, vertrouwelijke bedrijfsactiviteiten en relaties en staatsveiligheid bedreigt.</string>
     <string name="menu_settings">Orbot-instellingen</string>
     <string name="menu_log">Logboek</string>
     <string name="menu_about">Over</string>
@@ -112,10 +112,10 @@
     <string name="pref_open_proxy_on_all_interfaces_summary">Sta Wi-Fi peers, verbonden apparaten en alle anderen die verbinden kunnen maken met jouw IP-adres toe om verbinding te maken met Tor</string>
     <string name="pref_open_proxy_on_all_interfaces_title">Open proxy op alle interfaces</string>
     <string name="pref_http_dialog">HTTP port configuratie</string>
-    <string name="status_starting_up">Orbot is bezig met starten…</string>
+    <string name="status_starting_up">NeblixVPN is bezig met starten…</string>
     <string name="status_activated">Verbonden met het Tor-netwerk</string>
-    <string name="status_disabled">Orbot is uitgeschakeld</string>
-    <string name="status_shutting_down">Orbot wordt afgesloten</string>
+    <string name="status_disabled">NeblixVPN is uitgeschakeld</string>
+    <string name="status_shutting_down">NeblixVPN wordt afgesloten</string>
     <string name="couldn_t_start_tor_process_">Kon Tor-proces niet starten: </string>
     <string name="unable_to_start_tor">Kan Tor niet starten:</string>
     <string name="set_transport">Transport instellen</string>
@@ -207,8 +207,8 @@
     <string name="camo_samsung_instructions">Op je Samsung Galaxy-apparaat kun je de pictogrammen van Orbot-meldingen alleen wijzigen door Instellingen -&gt; Meldingen -&gt; Geavanceerde instellingen te openen en \"App-pictogram weergeven in meldingen\" uit te schakelen. Klik hier om de meldingsinstellingen te openen.</string>
     <string name="power_user_mode_permission">Alarmen en herinneringen Toestemming vereist voor Power User-modus</string>
     <string name="power_user_mode_permission_msg">Geef Orbot toestemming om alarmen en herinneringen in te stellen om de power user-modus te kunnen gebruiken. Hierdoor worden er geen alarmen op uw apparaat ingesteld. Deze toestemming is nodig om het systeem OrbotService te laten draaien wanneer Orbot niet als systeembrede VPN wordt gebruikt.</string>
-    <string name="request_notification_permission">Schakel meldingen voor Orbot in</string>
-    <string name="request_notification_permission_msg">Zonder meldingen in te schakelen kan Orbot niet als Tor VPN fungeren of de Vriendelijkheids Mode gebruiken.\n\nWanneer deze functie is ingeschakeld, tonen we slechts één melding wanneer Orbot actief is.</string>
+    <string name="request_notification_permission">Schakel meldingen voor NeblixVPN in</string>
+    <string name="request_notification_permission_msg">Zonder meldingen in te schakelen kan NeblixVPN niet als Tor VPN fungeren of de Vriendelijkheids Mode gebruiken.\n\nWanneer deze functie is ingeschakeld, tonen we slechts één melding wanneer NeblixVPN actief is.</string>
     <string name="open_settings">Open Instellingen</string>
     <string name="error_no_password_set">U moet een wachtwoord instellen voor uw Android-apparaat om de functie ‘Vergrendelingsscherm’ te kunnen gebruiken</string>
     <string name="device_lock_unsupported">Orbot-authenticatie wordt niet ondersteund op uw apparaat</string>
@@ -221,10 +221,10 @@
     <string name="unlock_app_msg" formatted="true">Ontgrendel uw apparaat om %s te kunnen gebruiken</string>
     <string name="run_smart_connect_">Start Smart Connect om de beste route te vinden</string>
     <string name="scan_qr_code">Scan QR-code</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Open Orbot om verbinding te maken met Tor</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Open NeblixVPN om verbinding te maken met Tor</string>
     <string name="connect_to_tor">Verbinding maken met Tor</string>
-    <string name="orbot_config_invalid">Orbot-configuratie ongeldig</string>
+    <string name="orbot_config_invalid">NeblixVPN-configuratie ongeldig</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Vriendelijkheids Mode hielp iemand censuur te omzeilen %2$s</string>

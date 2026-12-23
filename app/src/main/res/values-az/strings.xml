@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot digər tətbiqlərin internetdən daha təhlükəsiz istifadə etməsini təmin edən pulsuz proksi tətbiqidir. Orbot internet trafikinizi şifrələmək üçün Tor-dan istifadə edir və onu bütün dünyadakı bir sıra kompüterlərdən keçirərək gizlədir. Tor şəxsi azadlığı və məxfiliyi, məxfi biznes fəaliyyətlərini, əlaqələri və trafik analizi kimi tanınan dövlət təhlükəsizliyini təhdid edən şəbəkə nəzarəti formasına qarşı müdafiə etməyə kömək edən pulsuz proqram təminatı və açıq şəbəkədir.</string>
+    <string name="app_description">NeblixVPN digər tətbiqlərin internetdən daha təhlükəsiz istifadə etməsini təmin edən pulsuz proksi tətbiqidir. NeblixVPN internet trafikinizi şifrələmək üçün Tor-dan istifadə edir və onu bütün dünyadakı bir sıra kompüterlərdən keçirərək gizlədir. Tor şəxsi azadlığı və məxfiliyi, məxfi biznes fəaliyyətlərini, əlaqələri və trafik analizi kimi tanınan dövlət təhlükəsizliyini təhdid edən şəbəkə nəzarəti formasına qarşı müdafiə etməyə kömək edən pulsuz proqram təminatı və açıq şəbəkədir.</string>
     <string name="menu_settings">Orbot Tənzimləmələri</string>
     <string name="menu_log">Qeyd</string>
     <string name="menu_about">Haqqında</string>
@@ -159,10 +159,10 @@
     <string name="root_warning">Orbot cihazınızın root edildiyini aşkar etdi ki, bu da təhlükəsizlik problemlərinə səbəb ola bilər.</string>
     <string name="kindness_config_detail">Cihazınızın digər Tor istifadəçiləri üçün nə vaxt və necə Snowflake proksisi kimi fəaliyyət göstərə biləcəyini konfiqurasiya edin.</string>
     <string name="many_ways">Tor-a çatmağın bir çox yolu var. Bəziləri sizin üçün digərlərindən daha yaxşı işləyə bilər.</string>
-    <string name="status_starting_up">Orbot Başladılır…</string>
+    <string name="status_starting_up">NeblixVPN Başladılır…</string>
     <string name="status_activated">Tor Şəbəkəsinə Qoşuldu</string>
-    <string name="status_disabled">Orbot Qapalıdır</string>
-    <string name="status_shutting_down">Orbot Bağlanır</string>
+    <string name="status_disabled">NeblixVPN Qapalıdır</string>
+    <string name="status_shutting_down">NeblixVPN Bağlanır</string>
     <string name="couldn_t_start_tor_process_">Tor prosesi başladılmadı:</string>
     <string name="unable_to_start_tor">Tor başladıla bilmədi:</string>
     <string name="set_transport">Nəqliyyat Təyin Et</string>
@@ -232,8 +232,8 @@
     <string name="camo_samsung_instructions">Samsung Galaxy cihazınızda Orbot bildiriş ikonları yalnız Tənzimləmələr -&gt; Bildirişlər -&gt; Qabaqcıl Tənzimləmələr bölməsinə daxil olub \"Bildirişlərdə tətbiq ikonunu göstər\" tənzimləməsini qapatmaqla dəyişəcək. Bildiriş Tənzimləmələrini açmaq üçün bura klikləyin.</string>
     <string name="power_user_mode_permission">Güclü İstifadəçi Rejimi üçün Siqnallar və Xatırlatmalar İcazəsi Lazımdır</string>
     <string name="power_user_mode_permission_msg">Güclü istifadəçi rejimindən istifadə etmək üçün zəhmət olmasa Orbot-a siqnalları və xatırlatmaları təyin etməyə icazə verin. Bu, əslində cihazınızda heç bir siqnalı təyin etməyəcək. Bu icazə sistemin Orbot ümumi sistem VPN-i kimi istifadə edilmədikdə belə OrbotService-i işlək vəziyyətdə saxlaması üçün tələb olunur.</string>
-    <string name="request_notification_permission">Zəhmət olmasa Orbot üçün bildirişləri aktivləşdirin</string>
-    <string name="request_notification_permission_msg">Bildirişləri açmadan Orbot Tor VPN kimi fəaliyyət göstərə və ya Xeyirxahlıq Rejimlərini istifadə edə bilməz.\n\nAktivləşdirildikdə, biz yalnız Orbot işləyərkən tək bildiriş göstəririk.</string>
+    <string name="request_notification_permission">Zəhmət olmasa NeblixVPN üçün bildirişləri aktivləşdirin</string>
+    <string name="request_notification_permission_msg">Bildirişləri açmadan NeblixVPN Tor VPN kimi fəaliyyət göstərə və ya Xeyirxahlıq Rejimlərini istifadə edə bilməz.\n\nAktivləşdirildikdə, biz yalnız NeblixVPN işləyərkən tək bildiriş göstəririk.</string>
     <string name="open_settings">Tənzimləmələri Aç</string>
     <string name="error_no_password_set">Kilid Ekranı xüsusiyyətindən istifadə etmək üçün Android cihazınız üçün şifrə təyin etməlisiniz</string>
     <string name="device_lock_unsupported">Orbot Təsdiqlənməsi cihazınızda dəstəklənmir</string>
@@ -249,10 +249,10 @@
     <string name="added_bridges_from_qr">QR Koddakı %1$d körpü əlavə edilir</string>
     <string name="invalid_bridge_qr_code">Yanlış Körpü QR Kodu</string>
     <string name="you_already_have_these_bridges">Bu QR Koddakı körpüləri artıq əlavə etmisiniz</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Tor-a Qoşulmaq üçün Orbot-u Açın</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Tor-a Qoşulmaq üçün NeblixVPN-u Açın</string>
     <string name="connect_to_tor">Tor-a Qoşul</string>
-    <string name="orbot_config_invalid">Orbot Konfiqurasiyası Yanlışdır</string>
+    <string name="orbot_config_invalid">NeblixVPN Konfiqurasiyası Yanlışdır</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Xeyirxahlıq Rejimi kiməsə senzuradən yan keçməyə kömək etdi %2$s</string>
@@ -293,10 +293,10 @@
     <string name="country_clear">Ölkəni Sil</string>
     <string name="limit_dns_tunnel_use">DNS Tunel İstifadəsini Məhdudlaşdır</string>
     <string name="dns_tunnel_usage_description">DNS tunelləri sürətdən çox girişi üstün tutur və daha yavaş görünə bilər. Onları yalnız vacib tətbiqlər üçün aktivləşdirməyi tövsiyə edirik. Video yayımı tövsiyə edilmir.</string>
-    <string name="unable_to_start_orbot_vpn_title">Orbot VPN başladıla bilmədi</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">\"Həmişə qoşulu\" VPN kimi konfiqurasiya edilmiş Xüsusi VPN Profili mövcuddur. Orbot-u işə başlatmazdan əvvəl zəhmət olmasa onu qapatın.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">%1$s tətbiqi \"Həmişə qoşulu\" VPN kimi konfiqurasiya edilib. Orbot-u işə başlatmazdan əvvəl zəhmət olmasa onu qapatın.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN icazəsi rədd edildi və ya başqa VPN tətbiqində \"Həmişə qoşulu VPN\" xüsusiyyəti aktivdir. Əvvəlki VPN Sorğu dialoq pəncərəsindən səhvən çıxmısınızsa, bunu bağlayıb yenidən qoşula bilərsiniz. Texniki istifadəçilər başqa VPN tətbiqindən istifadə edə və Orbot-un Güclü İstifadəçi Rejimlərini aktivləşdirməklə Tor-u SOCKS Proksisi kimi istifadə edə bilərlər.</string>
+    <string name="unable_to_start_orbot_vpn_title">NeblixVPN VPN başladıla bilmədi</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">\"Həmişə qoşulu\" VPN kimi konfiqurasiya edilmiş Xüsusi VPN Profili mövcuddur. NeblixVPN-u işə başlatmazdan əvvəl zəhmət olmasa onu qapatın.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">%1$s tətbiqi \"Həmişə qoşulu\" VPN kimi konfiqurasiya edilib. NeblixVPN-u işə başlatmazdan əvvəl zəhmət olmasa onu qapatın.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN icazəsi rədd edildi və ya başqa VPN tətbiqində \"Həmişə qoşulu VPN\" xüsusiyyəti aktivdir. Əvvəlki VPN Sorğu dialoq pəncərəsindən səhvən çıxmısınızsa, bunu bağlayıb yenidən qoşula bilərsiniz. Texniki istifadəçilər başqa VPN tətbiqindən istifadə edə və NeblixVPN-un Güclü İstifadəçi Rejimlərini aktivləşdirməklə Tor-u SOCKS Proksisi kimi istifadə edə bilərlər.</string>
     <string name="open_vpn_settings">Android VPN Tənzimləmələrini Aç</string>
     <string name="kindness_mode_disclaimer_bridge">Çox senzura olunan ölkədə yaşayırsınızsa, Xeyirxahlıq Rejimlərindən istifadə etməyin.</string>
     <string name="kindness_mode_unsupported_country">Ölkə olaraq %s seçdiniz, lakin təəssüf ki, Xeyirxahlıq Rejimi bu bölgədə insanların Tor-a qoşulmasına kömək edə bilməz. Bu mesajı səhvən gördüyünüzü düşünürsünüzsə, ölkənizi təmizləyə və Snowflake Proksisi olmağa uyğun olub-olmadığınızı yoxlaya bilərsiniz</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot è un\'app proxy libera che permette ad altre app di accedere a internet in modo più sicuro. Orbot usa Tor per cifrare il traffico internet e poi lo nasconde facendolo rimbalzare attraverso una serie di computer nel mondo. Tor è un software libero e una rete aperta che aiuta a difendersi da una forma di sorveglianza che minaccia libertà e privacy personale, le attività e le relazioni commerciali riservate e la sicurezza dello Stato, nota come analisi del traffico.</string>
+    <string name="app_description">NeblixVPN è un\'app proxy libera che permette ad altre app di accedere a internet in modo più sicuro. NeblixVPN usa Tor per cifrare il traffico internet e poi lo nasconde facendolo rimbalzare attraverso una serie di computer nel mondo. Tor è un software libero e una rete aperta che aiuta a difendersi da una forma di sorveglianza che minaccia libertà e privacy personale, le attività e le relazioni commerciali riservate e la sicurezza dello Stato, nota come analisi del traffico.</string>
     <string name="menu_settings">Impostazioni di Orbot</string>
     <string name="menu_log">Registro (log)</string>
     <string name="menu_about">Informazioni</string>
@@ -176,9 +176,9 @@
     <string name="invalid_bridge_format">Formato bridge non valido</string>
     <string name="error_asking_tor_for_bridges">Errore chiedendo a Tor come connettersi</string>
     <string name="unlock_app_msg" formatted="true">Sblocca il dispositivo per usare %s</string>
-    <string name="status_starting_up">Orbot è in esecuzione…</string>
+    <string name="status_starting_up">NeblixVPN è in esecuzione…</string>
     <string name="status_activated">Connesso alla rete Tor</string>
-    <string name="status_disabled">\"Orbot è disattivato</string>
+    <string name="status_disabled">\"NeblixVPN è disattivato</string>
     <string name="status_shutting_down">TorService si sta spegnendo</string>
     <string name="couldn_t_start_tor_process_">Impossibile avviare il processo Tor:</string>
     <string name="unable_to_start_tor">Impossibile avviare Tor:</string>
@@ -202,18 +202,18 @@
     <string name="app_icon_chooser_label_fit_grit">Fitness</string>
     <string name="app_icon_chooser_label_birdie">Uccellino</string>
     <string name="camo_samsung_instructions">Nel tuo dispositivo Samsung Galaxy, le notifiche di Orbot cambieranno le icone solo aprendo Impostazioni -&gt; Notifiche -&gt; Impostazioni avanzate e disattivando \"Mostra icona app in notifiche\". Clicca qui per aprire impostazioni di notifica.</string>
-    <string name="request_notification_permission">Attiva le notifiche per Orbot</string>
-    <string name="request_notification_permission_msg">Se non attivi le notifiche, Orbot non può agire come una VPN Tor o usare la modalità altruismo.\n\nQuando attive, mostriamo solo una singola notifica mentre Orbot è in esecuzione.</string>
+    <string name="request_notification_permission">Attiva le notifiche per NeblixVPN</string>
+    <string name="request_notification_permission_msg">Se non attivi le notifiche, NeblixVPN non può agire come una VPN Tor o usare la modalità altruismo.\n\nQuando attive, mostriamo solo una singola notifica mentre NeblixVPN è in esecuzione.</string>
     <string name="open_settings">Apri le impostazioni</string>
     <string name="enter_bridge_address">Inserisci l\'indirizzo del bridge</string>
     <string name="built_in_bridges_obfs4">Bridge integrati (obfs4)</string>
     <string name="built_in_bridges_obfs4_subtitle">Camuffa il tuo traffico. Aggira qualche blocco di Tor. Buono se sei su Wi-Fi pubblico, ma in una nazione dove Tor non viene bloccato.</string>
     <string name="run_smart_connect_">Esegui \"Connessione intelligente\" per trovare il metodo migliore</string>
     <string name="scan_qr_code">Scansiona codice QR</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Apri Orbot per connetterti a Tor</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Apri NeblixVPN per connetterti a Tor</string>
     <string name="connect_to_tor">Connetti a Tor</string>
-    <string name="orbot_config_invalid">Configurazione di Orbot non valida</string>
+    <string name="orbot_config_invalid">Configurazione di NeblixVPN non valida</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s La modalità altruismo ha aiutato qualcuno ad aggirare la censura %2$s</string>
@@ -259,10 +259,10 @@
     <string name="my_country_optional">La mia nazione (facoltativa)</string>
     <string name="limit_dns_tunnel_use">Limita l\'uso del tunnel DNS</string>
     <string name="dns_tunnel_usage_description">I tunnel DNS privilegiano l\'accesso rispetto alla velocità e possono sembrare più lenti. Si consiglia di attivarli solo per app essenziali. Lo streaming video non è consigliato.</string>
-    <string name="unable_to_start_orbot_vpn_title">Impossibile avviare Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">C\'è un profilo VPN personalizzato configurato come \"VPN sempre attiva\". Si prega di disattivarlo prima di avviare Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">L\'app %1$s è configurata per essere una \"VPN sempre attiva\". Si prega di disattivarla prima di avviare Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">L\'autorizzazione VPN è stata negata o un\'altra app VPN ha attivato la funzione \"VPN sempre attiva\". Puoi tornare indietro e riconnetterti se sei uscito dalla precedente finestra di richiesta VPN per errore. Gli utenti tecnici possono usare un\'altra app VPN e usare Tor come proxy SOCKS attivando la modalità Utente esperto di Orbot.</string>
+    <string name="unable_to_start_orbot_vpn_title">Impossibile avviare NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">C\'è un profilo VPN personalizzato configurato come \"VPN sempre attiva\". Si prega di disattivarlo prima di avviare NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">L\'app %1$s è configurata per essere una \"VPN sempre attiva\". Si prega di disattivarla prima di avviare NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">L\'autorizzazione VPN è stata negata o un\'altra app VPN ha attivato la funzione \"VPN sempre attiva\". Puoi tornare indietro e riconnetterti se sei uscito dalla precedente finestra di richiesta VPN per errore. Gli utenti tecnici possono usare un\'altra app VPN e usare Tor come proxy SOCKS attivando la modalità Utente esperto di NeblixVPN.</string>
     <string name="open_vpn_settings">Apri le impostazioni VPN di Android</string>
     <string name="country_clear">Rimuovi nazione</string>
     <string name="battery_optimization_title">Disattiva ottimizzazioni della batteria</string>

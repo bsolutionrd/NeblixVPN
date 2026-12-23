@@ -208,7 +208,7 @@
     <string name="built_in_bridges_obfs4_subtitle">உங்கள் போக்குவரத்தை மூடுகிறது. சில டோர் தடுப்புகளைச் சுற்றி வருகிறது. நீங்கள் பொது வைஃபை வைத்திருந்தால் நல்லது, ஆனால் டோர் தடுக்கப்படாத ஒரு நாட்டில்.</string>
     <string name="run_smart_connect_">சிறந்த வழியைக் கண்டுபிடிக்க அறிவுள்ள கனெக்டை இயக்கவும்</string>
     <string name="scan_qr_code">QR குறியீட்டை வருடு செய்யுங்கள்</string>
-    <string name="orbot_vpn">Orbot vpn</string>
+    <string name="orbot_vpn">NeblixVPN vpn</string>
     <string name="open_orbot_to_connect_to_tor">டோர் உடன் இணைக்க ஆர்போட் திற</string>
     <string name="status_shutting_down">ஆர்போட் மூடப்படுகிறது</string>
     <string name="connect_to_tor">டோர் உடன் இணை</string>
@@ -261,10 +261,10 @@
     <string name="invalid_bridge_qr_code">தவறான பாலம் QR குறியீடு</string>
     <string name="you_already_have_these_bridges">இந்த QR குறியீட்டில் ஏற்கனவே பிரிட்ச்களைச் சேர்த்துள்ளீர்கள்</string>
     <string name="country_clear">நாட்டை அகற்று</string>
-    <string name="unable_to_start_orbot_vpn_title">Orbot VPN ஐ தொடங்க முடியவில்லை</string>
+    <string name="unable_to_start_orbot_vpn_title">NeblixVPN VPN ஐ தொடங்க முடியவில்லை</string>
     <string name="unable_to_start_legacy_vpn_error_msg">தனிப்பயன் VPN சுயவிவரம் \"எப்போதும் ஆன்\" VPN ஆக உள்ளமைக்கப்பட்டுள்ளது. ஆர்போட்டைத் தொடங்கும் முன் அதை முடக்கவும்.</string>
     <string name="unable_to_start_other_vpn_app_error_msg">%1$s ஆப்ச் \"எப்போதும் ஆன்\" VPN ஆக உள்ளமைக்கப்பட்டுள்ளது. ஆர்போட்டைத் தொடங்கும் முன் அதை முடக்கவும்.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN இசைவு மறுக்கப்பட்டது அல்லது மற்றொரு VPN பயன்பாட்டில் \"Always-on VPN\" நற்பொருத்தம் இயக்கப்பட்டுள்ளது. முந்தைய VPN கோரிக்கை உரையாடலில் இருந்து தவறுதலாக வெளியேறினால், இதை நிராகரித்து மீண்டும் இணைக்கலாம். தொழில்நுட்ப பயனர்கள் மற்றொரு VPN பயன்பாட்டைப் பயன்படுத்தலாம் மற்றும் Orbot இன் ஆற்றல் பயனர் பயன்முறையை இயக்குவதன் மூலம் Tor ஐ SOCKS ப்ராக்சியாகப் பயன்படுத்தலாம்.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN இசைவு மறுக்கப்பட்டது அல்லது மற்றொரு VPN பயன்பாட்டில் \"Always-on VPN\" நற்பொருத்தம் இயக்கப்பட்டுள்ளது. முந்தைய VPN கோரிக்கை உரையாடலில் இருந்து தவறுதலாக வெளியேறினால், இதை நிராகரித்து மீண்டும் இணைக்கலாம். தொழில்நுட்ப பயனர்கள் மற்றொரு VPN பயன்பாட்டைப் பயன்படுத்தலாம் மற்றும் NeblixVPN இன் ஆற்றல் பயனர் பயன்முறையை இயக்குவதன் மூலம் Tor ஐ SOCKS ப்ராக்சியாகப் பயன்படுத்தலாம்.</string>
     <string name="open_vpn_settings">Android VPN அமைப்புகளைத் திறக்கவும்</string>
     <string name="battery_optimization_title">பேட்டரி மேம்படுத்தல்களை முடக்கு</string>
     <string name="battery_optimization_pref_msg">சில பயனர்கள் தங்கள் சாதனம் பின்னணியில் இயங்கும் போது ஆர்போட்டை முன்கூட்டியே கொல்வதாக சந்தேகிக்கும் அமைப்பு.</string>

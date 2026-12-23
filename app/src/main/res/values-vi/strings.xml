@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot là một ứng dụng proxy miễn phí làm cho các ứng dụng khác sử dụng internet một cách bảo mật hơn. Orbot sử dụng Tor để mã hóa lưu lượng Internet rồi ẩn nó bằng cách đưa qua một loạt máy tính trên khắp thế giới. Tor là phần mềm tự do và là một mạng lưới mở giúp bạn chống lại một dạng của sự giám sát trên mạng đe dọa quyền riêng tư và tự do cá nhân, những hoạt động và mối quan hệ bí mật trong kinh doanh, và an ninh tiểu bang được biết đến là phân tích lưu lượng mạng.</string>
+    <string name="app_description">NeblixVPN là một ứng dụng proxy miễn phí làm cho các ứng dụng khác sử dụng internet một cách bảo mật hơn. NeblixVPN sử dụng Tor để mã hóa lưu lượng Internet rồi ẩn nó bằng cách đưa qua một loạt máy tính trên khắp thế giới. Tor là phần mềm tự do và là một mạng lưới mở giúp bạn chống lại một dạng của sự giám sát trên mạng đe dọa quyền riêng tư và tự do cá nhân, những hoạt động và mối quan hệ bí mật trong kinh doanh, và an ninh tiểu bang được biết đến là phân tích lưu lượng mạng.</string>
     <string name="menu_settings">Cài đặt Orbot</string>
     <string name="menu_log">Nhật ký Log</string>
     <string name="menu_about">Giới thiệu</string>
@@ -165,7 +165,7 @@
     <string name="pref_detect_root_title">Phát hiện Root</string>
     <string name="status_starting_up">Ortbot đang khởi động…</string>
     <string name="status_activated">Đã kết nối với mạng Tor</string>
-    <string name="status_disabled">Orbot đã được vô hiệu hóa</string>
+    <string name="status_disabled">NeblixVPN đã được vô hiệu hóa</string>
     <string name="status_shutting_down">Đang tắt dịch vụ Tor</string>
     <string name="couldn_t_start_tor_process_">Không thể khởi động tiến trình Tor:</string>
     <string name="unable_to_start_tor">Không thể khởi động Tor được: </string>
@@ -229,8 +229,8 @@
     <string name="app_icon_chooser_label_tetras">Tetras</string>
     <string name="app_icon_chooser_label_todo">Việc cần làm</string>
     <string name="app_icon_dialog_msg" formatted="true">Việc chuyển sang %1$s sẽ khởi động lại ứng dụng</string>
-    <string name="request_notification_permission">Vui lòng bật thông báo cho Orbot</string>
-    <string name="request_notification_permission_msg">Nếu không bật thông báo, Orbot sẽ không thể hoạt động như một VPN Tor hoặc sử dụng Chế độ Kindness.\n\nKhi tính năng này được bật, chúng tôi chỉ hiển thị một thông báo duy nhất khi Orbot đang chạy.</string>
+    <string name="request_notification_permission">Vui lòng bật thông báo cho NeblixVPN</string>
+    <string name="request_notification_permission_msg">Nếu không bật thông báo, NeblixVPN sẽ không thể hoạt động như một VPN Tor hoặc sử dụng Chế độ Kindness.\n\nKhi tính năng này được bật, chúng tôi chỉ hiển thị một thông báo duy nhất khi NeblixVPN đang chạy.</string>
     <string name="open_settings">Mở Cài đặt</string>
     <string name="error_no_password_set">Bạn cần đặt mật khẩu cho thiết bị Android của mình để có thể sử dụng tính năng Màn hình khóa</string>
     <string name="device_lock_unsupported">Tính năng xác thực Orbot không được hỗ trợ trên thiết bị của bạn</string>
@@ -245,10 +245,10 @@
     <string name="added_bridges_from_qr">Thêm %1$d cầu nối từ mã QR</string>
     <string name="invalid_bridge_qr_code">Mã QR của cầu không hợp lệ</string>
     <string name="you_already_have_these_bridges">Bạn đã thêm các cầu nối vào mã QR này rồi</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Mở ứng dụng Orbot để kết nối với Tor</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Mở ứng dụng NeblixVPN để kết nối với Tor</string>
     <string name="connect_to_tor">Kết nối với Tor</string>
-    <string name="orbot_config_invalid">Cấu hình Orbot không hợp lệ</string>
+    <string name="orbot_config_invalid">Cấu hình NeblixVPN không hợp lệ</string>
     <string name="snowflake_proxy_client_connected_msg">Chế độ Thân thiện %1$s đã giúp ai đó vượt qua sự kiểm duyệt %2$s</string>
     <string name="log_notice_unable_to_update_onions">Không thể tải lên các tên onion</string>
     <string name="log_notice_updating_torrc">Đang cập nhật cấu hình tùy chỉnh của torrc…</string>
@@ -288,10 +288,10 @@
     <string name="country_clear">Xóa Quốc gia</string>
     <string name="limit_dns_tunnel_use">Giới hạn Sử dụng Đường hầm DNS</string>
     <string name="dns_tunnel_usage_description">Đường hầm DNS ưu tiên khả năng truy cập hơn tốc độ và có thể cảm thấy chậm hơn. Chúng tôi khuyên bạn chỉ bật nó cho những ứng dụng cần thiết. Không nên dùng cho phát sóng video.</string>
-    <string name="unable_to_start_orbot_vpn_title">Không thể khởi động Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Có một Hồ sơ VPN tùy chỉnh được cấu hình là một VPN \"Luôn kết nối\". Tắt nó trước khi khởi động Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">"Ứng dụng  %1$s được cấu hình làm một VPN \"Luôn kết nối\". Vui lòng tắt nó trước khi khởi động Orbot."</string>
-    <string name="unable_to_start_unknown_reason_error_msg">Quyền truy cập VPN đã bị từ chối hoặc một ứng dụng VPN khác đã bật tính năng “VPN luôn hoạt động”. Bạn có thể bỏ qua thông báo này và kết nối lại nếu vô tình đóng hộp thoại Yêu cầu VPN trước đó. Người dùng có kiến thức kỹ thuật có thể sử dụng một ứng dụng VPN khác và dùng Tor làm proxy SOCKS bằng cách bật Chế độ người dùng nâng cao của Orbot.</string>
+    <string name="unable_to_start_orbot_vpn_title">Không thể khởi động NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Có một Hồ sơ VPN tùy chỉnh được cấu hình là một VPN \"Luôn kết nối\". Tắt nó trước khi khởi động NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">"Ứng dụng  %1$s được cấu hình làm một VPN \"Luôn kết nối\". Vui lòng tắt nó trước khi khởi động NeblixVPN."</string>
+    <string name="unable_to_start_unknown_reason_error_msg">Quyền truy cập VPN đã bị từ chối hoặc một ứng dụng VPN khác đã bật tính năng “VPN luôn hoạt động”. Bạn có thể bỏ qua thông báo này và kết nối lại nếu vô tình đóng hộp thoại Yêu cầu VPN trước đó. Người dùng có kiến thức kỹ thuật có thể sử dụng một ứng dụng VPN khác và dùng Tor làm proxy SOCKS bằng cách bật Chế độ người dùng nâng cao của NeblixVPN.</string>
     <string name="open_vpn_settings">Mở Cài đặt VPN Android</string>
     <string name="kindness_mode_unsupported_country">Bạn đã chọn %s làm quốc gia của mình, nhưng rất tiếc, Chế độ Thân thiện không thể hỗ trợ người dùng kết nối với Tor tại khu vực này. Nếu bạn cho rằng mình đang thấy thông báo này do nhầm lẫn, bạn có thể xóa lựa chọn quốc gia và thử xem liệu mình có đủ điều kiện để trở thành Snowflake Proxy hay không</string>
     <string name="battery_optimization_title">Tắt tối ưu hóa pin</string>

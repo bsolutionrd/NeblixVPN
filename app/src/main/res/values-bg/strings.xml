@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot е безплатно приложение-посредник, което дава възможност на други приложения да използват интернет по-сигурно. За да шифрова трафика, който се предава интернет Orbot използва Тор, като след това го скрива, препращайки го през няколко компютъра по целия свят. Тор е безплатен софтуер и отворена мрежа, която помага да се предпазите от шпиониране по мрежата, което заплашва свободата и личното пространство, конфиденциални бизнес отношения и връзки, и от вид правителствено следене наречено анализ на трафика.</string>
+    <string name="app_description">NeblixVPN е безплатно приложение-посредник, което дава възможност на други приложения да използват интернет по-сигурно. За да шифрова трафика, който се предава интернет NeblixVPN използва Тор, като след това го скрива, препращайки го през няколко компютъра по целия свят. Тор е безплатен софтуер и отворена мрежа, която помага да се предпазите от шпиониране по мрежата, което заплашва свободата и личното пространство, конфиденциални бизнес отношения и връзки, и от вид правителствено следене наречено анализ на трафика.</string>
     <string name="menu_settings">Настройки на Орбот</string>
     <string name="menu_log">Дневник</string>
     <string name="menu_about">Относно</string>
@@ -197,7 +197,7 @@
     <string name="status_starting_up">Орбот стартира…</string>
     <string name="status_activated">Има връзка с мрежата на Tor</string>
     <string name="status_disabled">Орбот е изключен</string>
-    <string name="status_shutting_down">Orbot се изключва</string>
+    <string name="status_shutting_down">NeblixVPN се изключва</string>
     <string name="couldn_t_start_tor_process_">Грешка при стартиране на Tor:</string>
     <string name="unable_to_start_tor">Невъзможно стартирането на Тор:</string>
     <string name="kindness_mode_is_running">Режимът на доброта работи</string>
@@ -207,13 +207,13 @@
     <string name="kindness_mode_disabled_internet">Свържете се с интернет, за да помогнете на някого да избегне цензура</string>
     <string name="kindness_mode_disabled_wifi">Свържете се към точка за достъп, за да помогнете на някого да избегне цензура</string>
     <string name="kindness_mode_disabled_power">Подайте захранване на устройството, за да помогнете на някого да избегне цензура</string>
-    <string name="request_notification_permission_msg">Без включени известия Orbot не може да работи като ВЧМ на Tor или включва режим на доброта.\n\nКогато е включено се показва само едно известие докато Orbot работи.</string>
-    <string name="request_notification_permission">Включете известията за Orbot</string>
+    <string name="request_notification_permission_msg">Без включени известия NeblixVPN не може да работи като ВЧМ на Tor или включва режим на доброта.\n\nКогато е включено се показва само едно известие докато NeblixVPN работи.</string>
+    <string name="request_notification_permission">Включете известията за NeblixVPN</string>
     <string name="open_settings">Настройки</string>
-    <string name="orbot_vpn">ВМЧ на Orbot</string>
-    <string name="open_orbot_to_connect_to_tor">Отворете Orbot за връзка с Tor</string>
+    <string name="orbot_vpn">ВМЧ на NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Отворете NeblixVPN за връзка с Tor</string>
     <string name="connect_to_tor">Свързване с Tor</string>
-    <string name="orbot_config_invalid">Неправилни настройки на Orbot</string>
+    <string name="orbot_config_invalid">Неправилни настройки на NeblixVPN</string>
     <string name="kibibyte_per_second">КиБ/s</string>
     <string name="mebibyte_per_second">МиБ/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Режимът на доброта помогна на някого да заобиколи цензурата %2$s</string>
@@ -259,9 +259,9 @@
     <string name="added_bridges_from_qr">Добавяне на %1$d моста от QR</string>
     <string name="invalid_bridge_qr_code">Повреден QR за мостове</string>
     <string name="you_already_have_these_bridges">Мостовете от този QR вече са добавени</string>
-    <string name="unable_to_start_orbot_vpn_title">ВЧМ на Orbot не може да бъде стартирана</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Потребителски профил на ВМЧ е настроен на винаги включена ВМЧ. Изключете го преди да стартирате Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Приложението %1$s е настроено да бъде винаги включена ВМЧ. Изключете го преди да стартирате Orbot.</string>
+    <string name="unable_to_start_orbot_vpn_title">ВЧМ на NeblixVPN не може да бъде стартирана</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Потребителски профил на ВМЧ е настроен на винаги включена ВМЧ. Изключете го преди да стартирате NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Приложението %1$s е настроено да бъде винаги включена ВМЧ. Изключете го преди да стартирате NeblixVPN.</string>
     <string name="open_vpn_settings">Настройки за ВЧМ на Андроид</string>
     <string name="unable_to_start_unknown_reason_error_msg">Разрешението за ВЧМ е отказано или друго приложение за ВЧМ е с настройка за винаги включена ВЧМ. Ако сте излезли от предния диалог по грешка можете да затворите това съобщение и да оптате повторно свързване. Потребителите с технически способности могат да използват друго приложение за ВЧМ и да използват Tor като прокси за SOCKS като включат режима за опитни потребители.</string>
     <string name="country_clear">Премахване на държавата</string>

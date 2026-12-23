@@ -116,7 +116,7 @@
     <string name="app_services">Storitve aplikacij</string>
     <string name="bridge_snowflake_amp">Povežite se prek drugih uporabnikov omrežja Tor z uporabo storitve Snowflake (metoda 2)</string>
     <string name="snowflake_proxy_msg_description">Pokaži sporočilo, ko pomagaš nekomu zaobiti cenzuro</string>
-    <string name="app_description">Orbot je brezplačna proksi aplikacija, ki drugim aplikacijam omogoča varnejšo uporabo interneta. Orbot uporablja Tor za šifriranje vašega internetnega prometa, nato pa ga skrije tako, da ga preusmeri skozi več računalnikov po vsem svetu. Tor je brezplačna programska oprema in odprto omrežje, ki vam pomaga pri obrambi pred obliko nadzora omrežja, ki ogroža osebno svobodo in zasebnost, zaupne poslovne dejavnosti in odnose ter državno varnost, znano kot analiza prometa.</string>
+    <string name="app_description">NeblixVPN je brezplačna proksi aplikacija, ki drugim aplikacijam omogoča varnejšo uporabo interneta. NeblixVPN uporablja Tor za šifriranje vašega internetnega prometa, nato pa ga skrije tako, da ga preusmeri skozi več računalnikov po vsem svetu. Tor je brezplačna programska oprema in odprto omrežje, ki vam pomaga pri obrambi pred obliko nadzora omrežja, ki ogroža osebno svobodo in zasebnost, zaupne poslovne dejavnosti in odnose ter državno varnost, znano kot analiza prometa.</string>
     <string name="pref_start_boot_title">Zagon programa Orbot ob zagonu</string>
     <string name="pref_node_configuration_summary">To so napredne nastavitve, ki lahko zmanjšajo vašo anonimnost</string>
     <string name="pref_proxy_host_title">Gostitelj izhodnega posredniškega strežnika</string>
@@ -167,8 +167,8 @@
     <string name="direct_connect_subtitle">Najboljši način povezave s Torom. Uporabite če Tor ni blokiran.</string>
     <string name="snowflake_amp">Snežinka (AMP)</string>
     <string name="snowflake_subtitle">Povezuje se prek Torovih prostovoljcev. Zaobide nekaj Torovih preprek.</string>
-    <string name="status_starting_up">Orbot se zaganja…</string>
+    <string name="status_starting_up">NeblixVPN se zaganja…</string>
     <string name="status_activated">Povezan v omrežje Tor</string>
-    <string name="status_disabled">Orbot ni aktiviran</string>
+    <string name="status_disabled">NeblixVPN ni aktiviran</string>
     <string name="set_transport">Nastavi transport</string>
 </resources>

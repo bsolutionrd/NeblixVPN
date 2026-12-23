@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot to bezpłatna aplikacja proxy, która umożliwia innym aplikacjom bezpieczniejsze korzystanie z Internetu. Orbot używa sieci Tor do szyfrowania ruchu internetowego, a następnie ukrywa go, przechodząc przez szereg komputerów na całym świecie. Tor to darmowe oprogramowanie i otwarta sieć, która pomaga bronić się przed formą nadzoru sieci, która zagraża wolności osobistej i prywatności, poufnym działaniom i relacjom biznesowym oraz bezpieczeństwu państwa, znanym jako analiza ruchu.</string>
+    <string name="app_description">NeblixVPN to bezpłatna aplikacja proxy, która umożliwia innym aplikacjom bezpieczniejsze korzystanie z Internetu. NeblixVPN używa sieci Tor do szyfrowania ruchu internetowego, a następnie ukrywa go, przechodząc przez szereg komputerów na całym świecie. Tor to darmowe oprogramowanie i otwarta sieć, która pomaga bronić się przed formą nadzoru sieci, która zagraża wolności osobistej i prywatności, poufnym działaniom i relacjom biznesowym oraz bezpieczeństwu państwa, znanym jako analiza ruchu.</string>
     <string name="menu_settings">Ustawienia Orbota</string>
     <string name="menu_log">Dziennik</string>
     <string name="menu_about">O aplikacji</string>
@@ -193,9 +193,9 @@
     <string name="app_icon_chooser_label_assistant">Asystent</string>
     <string name="app_icon_chooser_label_paint">Farba</string>
     <string name="scan_qr_code">Zeskanuj kod QR</string>
-    <string name="status_starting_up">Orbot startuje…</string>
+    <string name="status_starting_up">NeblixVPN startuje…</string>
     <string name="status_activated">Podłączony do sieci Tor</string>
-    <string name="status_disabled">Orbot wyłączony</string>
+    <string name="status_disabled">NeblixVPN wyłączony</string>
     <string name="status_shutting_down">TorService wyłącza się</string>
     <string name="couldn_t_start_tor_process_">Nie można było zainicjować procesu Tora:</string>
     <string name="unable_to_start_tor">Nie można wystartować aplikacji Tor:</string>

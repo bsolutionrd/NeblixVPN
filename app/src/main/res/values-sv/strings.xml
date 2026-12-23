@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot är en kostnadsfri proxyapp som gör det möjligt för andra appar att använda internet säkrare. Orbot använder Tor för att kryptera internettrafiken och döljer den genom att skicka den via en serie datorer runt om i världen. Tor är fri programvara och ett öppet nätverk som hjälper dig att skydda dig mot en form av nätverksövervakning som hotar personlig frihet och integritet, konfidentiell affärsverksamhet och relationer samt statlig säkerhet, kallad trafikanalys.</string>
+    <string name="app_description">NeblixVPN är en kostnadsfri proxyapp som gör det möjligt för andra appar att använda internet säkrare. NeblixVPN använder Tor för att kryptera internettrafiken och döljer den genom att skicka den via en serie datorer runt om i världen. Tor är fri programvara och ett öppet nätverk som hjälper dig att skydda dig mot en form av nätverksövervakning som hotar personlig frihet och integritet, konfidentiell affärsverksamhet och relationer samt statlig säkerhet, kallad trafikanalys.</string>
     <string name="menu_settings">Orbots inställningar</string>
     <string name="menu_log">Logg</string>
     <string name="menu_about">Om</string>
@@ -159,10 +159,10 @@
     <string name="option_only_on_wifi">Endast via Wi-Fi</string>
     <string name="menu_kindness">Kindness Mode</string>
     <string name="root_warning">Orbot har upptäckt att din enhet är rotad, vilket kan orsaka säkerhetsproblem.</string>
-    <string name="status_starting_up">Orbot startar …</string>
+    <string name="status_starting_up">NeblixVPN startar …</string>
     <string name="status_activated">Ansluten till Tor-nätverket</string>
-    <string name="status_disabled">Orbot är inaktiverad</string>
-    <string name="status_shutting_down">Orbot avslutas</string>
+    <string name="status_disabled">NeblixVPN är inaktiverad</string>
+    <string name="status_shutting_down">NeblixVPN avslutas</string>
     <string name="couldn_t_start_tor_process_">Det gick inte att starta Tor-processen:</string>
     <string name="unable_to_start_tor">Det gick inte att starta Tor:</string>
     <string name="set_transport">Ange transport</string>
@@ -212,13 +212,13 @@
     <string name="kindness_mode_disabled_internet">Anslut till internet för att hjälpa människor att kringgå censur</string>
     <string name="kindness_mode_disabled_wifi">Anslut till Wi-Fi för att hjälpa människor att kringgå censur</string>
     <string name="kindness_mode_disabled_power">Anslut enheten till ström för att hjälpa människor att kringgå censur</string>
-    <string name="request_notification_permission">Aktivera aviseringar för Orbot</string>
-    <string name="request_notification_permission_msg">Utan aviseringar kan Orbot inte fungera som ett Tor-VPN eller använda Kindness Mode.\n\nNär aviseringar är aktiverade visar vi bara en enda avisering när Orbot körs.</string>
+    <string name="request_notification_permission">Aktivera aviseringar för NeblixVPN</string>
+    <string name="request_notification_permission_msg">Utan aviseringar kan NeblixVPN inte fungera som ett Tor-VPN eller använda Kindness Mode.\n\nNär aviseringar är aktiverade visar vi bara en enda avisering när NeblixVPN körs.</string>
     <string name="open_settings">Öppna inställningar</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Öppna Orbot för att ansluta till Tor</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Öppna NeblixVPN för att ansluta till Tor</string>
     <string name="connect_to_tor">Anslut till Tor</string>
-    <string name="orbot_config_invalid">Ogiltig Orbot-konfiguration</string>
+    <string name="orbot_config_invalid">Ogiltig NeblixVPN-konfiguration</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Kindness Mode hjälpte någon att kringgå censur %2$s</string>
@@ -263,10 +263,10 @@
     <string name="added_bridges_from_qr">Lägger till %1$d bryggor från QR-koden</string>
     <string name="invalid_bridge_qr_code">Ogiltig QR-kod för brygga</string>
     <string name="you_already_have_these_bridges">Du har redan lagt till bryggorna i den här QR-koden</string>
-    <string name="unable_to_start_orbot_vpn_title">Det gick inte att starta Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">En anpassad VPN-profil är konfigurerad som ett ”alltid på”-VPN. Inaktivera den innan du startar Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Appen %1$s är konfigurerad som ett ”alltid på”-VPN. Inaktivera den innan du startar Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN-behörigheten nekades eller så har en annan VPN-app funktionen ”Alltid på-VPN” aktiverad. Du kan avfärda detta och ansluta igen om du råkade stänga den föregående dialogrutan för VPN-begäran. Tekniskt kunniga användare kan använda en annan VPN-app och Tor som SOCKS-proxy genom att aktivera Orbots avancerade användarläge.</string>
+    <string name="unable_to_start_orbot_vpn_title">Det gick inte att starta NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">En anpassad VPN-profil är konfigurerad som ett ”alltid på”-VPN. Inaktivera den innan du startar NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Appen %1$s är konfigurerad som ett ”alltid på”-VPN. Inaktivera den innan du startar NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN-behörigheten nekades eller så har en annan VPN-app funktionen ”Alltid på-VPN” aktiverad. Du kan avfärda detta och ansluta igen om du råkade stänga den föregående dialogrutan för VPN-begäran. Tekniskt kunniga användare kan använda en annan VPN-app och Tor som SOCKS-proxy genom att aktivera NeblixVPNs avancerade användarläge.</string>
     <string name="open_vpn_settings">Öppna Androids VPN-inställningar</string>
     <string name="country_clear">Ta bort land</string>
     <string name="kindness_mode_disclaimer_bridge">Använd inte Kindness Mode om du bor i ett land med hård censur.</string>

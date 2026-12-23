@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot başka uygulamaların interneti daha güvenli olarak kullanmasını sağlayan özgür bir vekil sunucu uygulamasıdır. Orbot, Tor kullanarak internet trafiğinizi şifreler ve dünya üzerindeki pek çok farklı bilgisayardan geçirerek gizler. Tor kişisel özgürlüğünüze ve bilgilerinize, gizli ticari işlemlerinize ve ilişkilerinize, devlet güvenliğine karşı tehdit oluşturan ve trafik analizi olarak bilinen ağ izlemelerine karşı koruma sağlayan bir özgür yazılım ve açık ağdır.</string>
+    <string name="app_description">NeblixVPN başka uygulamaların interneti daha güvenli olarak kullanmasını sağlayan özgür bir vekil sunucu uygulamasıdır. NeblixVPN, Tor kullanarak internet trafiğinizi şifreler ve dünya üzerindeki pek çok farklı bilgisayardan geçirerek gizler. Tor kişisel özgürlüğünüze ve bilgilerinize, gizli ticari işlemlerinize ve ilişkilerinize, devlet güvenliğine karşı tehdit oluşturan ve trafik analizi olarak bilinen ağ izlemelerine karşı koruma sağlayan bir özgür yazılım ve açık ağdır.</string>
     <string name="menu_settings">Orbot ayarları</string>
     <string name="menu_log">Günlük</string>
     <string name="menu_about">Hakkında</string>
@@ -162,10 +162,10 @@
     <string name="pref_detect_root_title">Root algılama</string>
     <string name="pref_detect_root_summary">Bu aygıtta root izinleri açık ise uygulama başlangıcında bildirilsin</string>
     <string name="system_vpn_settings">Android VPN ayarları</string>
-    <string name="status_starting_up">Orbot başlatılıyor…</string>
+    <string name="status_starting_up">NeblixVPN başlatılıyor…</string>
     <string name="status_activated">Tor ağına bağlandı</string>
-    <string name="status_disabled">Orbot etkisizleştirildi</string>
-    <string name="status_shutting_down">Orbot kapatılıyor</string>
+    <string name="status_disabled">NeblixVPN etkisizleştirildi</string>
+    <string name="status_shutting_down">NeblixVPN kapatılıyor</string>
     <string name="couldn_t_start_tor_process_">Tor işlemi başlatılamadı:</string>
     <string name="unable_to_start_tor">Tor başlatılamadı:</string>
     <string name="mebibyte_per_second">MiB/s</string>
@@ -201,8 +201,8 @@
     <string name="camo_samsung_instructions">Samsung Galaxy aygıtınızda, Orbot bildirimleri yalnızca Ayarlar -&gt; Bildirimler -&gt; Gelişmiş Ayarlar bölümünde \"Bildirimlerde uygulama simgesini göster\" seçeneğini kapatarak simgeleri değiştirir. Bildirim ayarlarını açmak için buraya tıklayın.</string>
     <string name="power_user_mode_permission">Alarmlar ve anımsatıcılar izni, Uzman kullanıcı kipi için gereklidir</string>
     <string name="power_user_mode_permission_msg">Uzman kullanıcı kipini kullanmak için alarm ve anımsatıcıların Orbot tarafından ayarlamasına izin verin. Bu işlem, aygıtınızda herhangi bir alarm ayarlamaz. Bu izin, sistem genelinde VPN olarak Orbot kullanılmadığında sistemin OrbotService hizmetini çalışır durumda tutması için gereklidir.</string>
-    <string name="request_notification_permission">Lütfen Orbot bildirimlerini açın</string>
-    <string name="request_notification_permission_msg">Bildirimleri açmadan Orbot, Tor VPN olarak çalışamaz veya İyilik kipini kullanamaz.\n\nAçıldığında, Orbot çalışırken yalnızca tek bir bildirim görüntülenir.</string>
+    <string name="request_notification_permission">Lütfen NeblixVPN bildirimlerini açın</string>
+    <string name="request_notification_permission_msg">Bildirimleri açmadan NeblixVPN, Tor VPN olarak çalışamaz veya İyilik kipini kullanamaz.\n\nAçıldığında, NeblixVPN çalışırken yalnızca tek bir bildirim görüntülenir.</string>
     <string name="open_settings">Ayarları aç</string>
     <string name="error_no_password_set">Kilit ekranı özelliğini kullanmak için Android aygıtınızda bir parola belirlemeniz gerekir</string>
     <string name="device_lock_unsupported">Orbot kimlik doğrulaması aygıtınızda desteklenmiyor</string>
@@ -215,10 +215,10 @@
     <string name="unlock_app_msg" formatted="true">%s kullanmak için lütfen aygıtınızın kilidini açın</string>
     <string name="run_smart_connect_">En iyi yolu bulmak için Smart Connect çalıştırın</string>
     <string name="scan_qr_code">Kare kodu tarayın</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Tor bağlantısı kurmak için Orbot uygulamasını açın</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Tor bağlantısı kurmak için NeblixVPN uygulamasını açın</string>
     <string name="connect_to_tor">Tor ağına bağlan</string>
-    <string name="orbot_config_invalid">Orbot yapılandırması geçersiz</string>
+    <string name="orbot_config_invalid">NeblixVPN yapılandırması geçersiz</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s İyilik kipi, birinin sansürü aşmasına yardımcı oldu %2$s</string>
     <string name="log_notice_unable_to_update_onions">onion adları yüklenemedi</string>
     <string name="log_notice_updating_torrc">Özel torrc yapılandırması güncelleniyor…</string>
@@ -259,10 +259,10 @@
     <string name="my_country_optional">Ülkem (isteğe bağlı)</string>
     <string name="limit_dns_tunnel_use">DNS tüneli kullanımı sınırlansın</string>
     <string name="dns_tunnel_usage_description">DNS tünelleri, hıza göre erişime öncelik verir ve daha yavaş hissedilebilir. Bunları yalnızca gerekli uygulamalar için kullanmanız önerilir. Görüntü akışı için önerilmez.</string>
-    <string name="unable_to_start_orbot_vpn_title">Orbot VPN başlatılamadı</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">\"Her zaman açık\" VPN olarak yapılandırılmış bir Özel VPN profili var. Orbot uygulamasını başlatmadan önce bunu kapatın.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">%1$s uygulaması \"Her zaman açık\" VPN olarak ayarlanmış. Orbot uygulamasını başlatmadan önce lütfen kapatın.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN izni verilmemiş veya başka bir VPN uygulamasında \"Her zaman açık VPN\" özelliği açık. Önceki VPN İsteği iletişim kutusunu yanlışlıkla kapattıysanız, bunu kapatıp yeniden bağlanabilirsiniz. Teknik kullanıcılar başka bir VPN uygulaması kullanabilir ve Orbot Uzman kullanıcı kipini açarak SOCKS vekil sunucu olarak Tor kullanabilir.</string>
+    <string name="unable_to_start_orbot_vpn_title">NeblixVPN VPN başlatılamadı</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">\"Her zaman açık\" VPN olarak yapılandırılmış bir Özel VPN profili var. NeblixVPN uygulamasını başlatmadan önce bunu kapatın.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">%1$s uygulaması \"Her zaman açık\" VPN olarak ayarlanmış. NeblixVPN uygulamasını başlatmadan önce lütfen kapatın.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN izni verilmemiş veya başka bir VPN uygulamasında \"Her zaman açık VPN\" özelliği açık. Önceki VPN İsteği iletişim kutusunu yanlışlıkla kapattıysanız, bunu kapatıp yeniden bağlanabilirsiniz. Teknik kullanıcılar başka bir VPN uygulaması kullanabilir ve NeblixVPN Uzman kullanıcı kipini açarak SOCKS vekil sunucu olarak Tor kullanabilir.</string>
     <string name="open_vpn_settings">Android VPN ayarlarını aç</string>
     <string name="country_clear">Ülkeyi kaldır</string>
     <string name="battery_optimization_title">Pil iyileştirmelerini kapat</string>

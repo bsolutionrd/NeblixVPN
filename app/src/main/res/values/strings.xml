@@ -244,8 +244,8 @@
     <string name="power_user_mode_permission">Alarms &amp; Reminders Permission Needed for Power User Mode</string>
     <string name="power_user_mode_permission_msg">Please allow Orbot to set alarms and reminders in order to use power user mode. This won\'t actually set any alarms on your device. This permission is needed to have the system keep OrbotService running when Orbot is not being used as a system-wide VPN.</string>
 
-    <string name="request_notification_permission">Please enable notifications for Orbot</string>
-    <string name="request_notification_permission_msg">Without turning on notifications Orbot can\'t act as a Tor VPN or use Kindness Mode.\n\nWhen enabled, we only show a single notification when Orbot is running.</string>
+    <string name="request_notification_permission">Please enable notifications for NeblixVPN</string>
+    <string name="request_notification_permission_msg">Without turning on notifications NeblixVPN can\'t act as a Tor VPN or use Kindness Mode.\n\nWhen enabled, we only show a single notification when NeblixVPN is running.</string>
     <string name="open_settings">Open Settings</string>
 
     <string name="error_no_password_set">You need to set a password for your Android device in order to use the Lock Screen feature</string>
@@ -264,14 +264,14 @@
     <string name="invalid_bridge_qr_code">Invalid Bridge QR Code</string>
     <string name="you_already_have_these_bridges">You\'ve already added the bridges in this QR Code</string>
 
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="status_starting_up">Orbot is Starting&#8230;</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="status_starting_up">NeblixVPN is Starting&#8230;</string>
     <string name="status_activated">Connected to the Tor Network</string>
-    <string name="status_disabled">Orbot is Deactivated</string>
-    <string name="open_orbot_to_connect_to_tor">Open Orbot to Connect to Tor</string>
-    <string name="status_shutting_down">Orbot is Shutting Down</string>
+    <string name="status_disabled">NeblixVPN is Deactivated</string>
+    <string name="open_orbot_to_connect_to_tor">Open NeblixVPN to Connect to Tor</string>
+    <string name="status_shutting_down">NeblixVPN is Shutting Down</string>
     <string name="connect_to_tor">Connect to Tor</string>
-    <string name="orbot_config_invalid">Orbot Configuration Invalid</string>
+    <string name="orbot_config_invalid">NeblixVPN Configuration Invalid</string>
 
     <string name="couldn_t_start_tor_process_">Couldn\'t start Tor process: </string>
     <string name="unable_to_start_tor">Unable to start Tor:</string>
@@ -323,10 +323,10 @@
     <string name="limit_dns_tunnel_use">Limit DNS Tunnel Use</string>
     <string name="dns_tunnel_usage_description">DNS tunnels prioritize access over speed and may feel slower. We recommend enabling them only for essential apps. Video streaming is not recommended.</string>
 
-    <string name="unable_to_start_orbot_vpn_title">Unable to start Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">There is a Custom VPN Profile configured to be an \"Always-on\" VPN. Please disable it before starting Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">The app %1$s is configured to be an \"Always-on\" VPN. Please disable it before starting Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">The VPN permission was denied or another VPN app has the \"Always-on VPN\" feature enabled. You can dismiss this and reconnect if you exited the previous VPN Request dialog by mistake. Technical users can use another VPN app and use Tor as a SOCKS Proxy by enabling Orbot\'s Power User Mode.</string>
+    <string name="unable_to_start_orbot_vpn_title">Unable to start NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">There is a Custom VPN Profile configured to be an \"Always-on\" VPN. Please disable it before starting NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">The app %1$s is configured to be an \"Always-on\" VPN. Please disable it before starting NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">The VPN permission was denied or another VPN app has the \"Always-on VPN\" feature enabled. You can dismiss this and reconnect if you exited the previous VPN Request dialog by mistake. Technical users can use another VPN app and use Tor as a SOCKS Proxy by enabling NeblixVPN\'s Power User Mode.</string>
     <string name="open_vpn_settings">Open Android VPN Settings</string>
 
     <string name="kindness_mode_disclaimer_bridge">Do not use Kindness Mode if you live in a highly censored country.</string>

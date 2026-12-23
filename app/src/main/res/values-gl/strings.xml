@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot é unha aplicación de proxy libre que permite a outras aplicacións usar a internet dun xeito máis seguro. Orbot usa Tor para encriptar o teu tráfico de internet ocultando e rebotándoo a través dunha serie de ordenadores ao redor do mundo. Tor é software libre e unha rede aberta que axuda a defenderte contra unha forma de vixiancia na rede que ameaza a liberdade e privacidade persoal, actividades confidenciáis de negocios e relacións, e estado de seguridade coñecido como análise de tráfico.</string>
+    <string name="app_description">NeblixVPN é unha aplicación de proxy libre que permite a outras aplicacións usar a internet dun xeito máis seguro. NeblixVPN usa Tor para encriptar o teu tráfico de internet ocultando e rebotándoo a través dunha serie de ordenadores ao redor do mundo. Tor é software libre e unha rede aberta que axuda a defenderte contra unha forma de vixiancia na rede que ameaza a liberdade e privacidade persoal, actividades confidenciáis de negocios e relacións, e estado de seguridade coñecido como análise de tráfico.</string>
     <string name="menu_settings">Axustes</string>
     <string name="menu_log">Rexistro (log)</string>
     <string name="menu_about">Sobre</string>
@@ -141,9 +141,9 @@
     <string name="no_internet_subtitle">Precísase conexión a Internet para utilizar Orbot.</string>
     <string name="pref_circuit_padding_summary">Activar o recheo do circuito para defenderse contra algunhas formas de análise de tráfico</string>
     <string name="direct_connect">Conexión directa con Tor</string>
-    <string name="status_starting_up">Orbot está a se iniciar…</string>
+    <string name="status_starting_up">NeblixVPN está a se iniciar…</string>
     <string name="status_activated">Conectado á rede Tor</string>
-    <string name="status_disabled">Orbot está desactivado</string>
+    <string name="status_disabled">NeblixVPN está desactivado</string>
     <string name="couldn_t_start_tor_process_">No se pudio inciar o proceso Tor:</string>
     <string name="unable_to_start_tor">Incapaz de arrancar Tor</string>
     <string name="set_transport">Establecer transporte</string>

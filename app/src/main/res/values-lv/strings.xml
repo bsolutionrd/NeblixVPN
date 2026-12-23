@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot ir starpniekserveru bezmaksas lietotne, kas sniedz iespēju citām lietotnēm drošāk lietot internetu. Orbot izmanto Tor, lai šifrētu Jūsu interneta datplūsmu, tad to paslēpj, pārsūtot to caur daudziem datoriem visā pasaulē. Tor ir bezmaksas programmatūra un atvērts tīkls, kas palīdz Jums aizsargāties pret tīkla uzraudzības veidu - datplūsmas analīzi -, ar kuras palīdzību tiek apdraudēta personiskā brīvība un privātums, konfidenciālas lietišķas darbības un attiecības, kā arī valsts drošība.</string>
+    <string name="app_description">NeblixVPN ir starpniekserveru bezmaksas lietotne, kas sniedz iespēju citām lietotnēm drošāk lietot internetu. NeblixVPN izmanto Tor, lai šifrētu Jūsu interneta datplūsmu, tad to paslēpj, pārsūtot to caur daudziem datoriem visā pasaulē. Tor ir bezmaksas programmatūra un atvērts tīkls, kas palīdz Jums aizsargāties pret tīkla uzraudzības veidu - datplūsmas analīzi -, ar kuras palīdzību tiek apdraudēta personiskā brīvība un privātums, konfidenciālas lietišķas darbības un attiecības, kā arī valsts drošība.</string>
     <string name="menu_settings">Orbot iestatījumi</string>
     <string name="menu_log">Žurnāls</string>
     <string name="menu_about">Par lietotni</string>
@@ -159,9 +159,9 @@
     <string name="app_suggested_subtitle">Orbot vislabāk darbojas ar ziņapmaiņas un sociālo mediju lietotnēm.</string>
     <string name="direct_connect_subtitle">Labākais veids, kā izveidot savienojumu ar Tor. Izmantojiet, ja Tor nav bloķēts.</string>
     <string name="many_ways">Ir vairāki veidi, kā sasniegt Tor. Daži no tiem jums var darboties labāk nekā citi.</string>
-    <string name="status_starting_up">Orbot startē…</string>
+    <string name="status_starting_up">NeblixVPN startē…</string>
     <string name="status_activated">Izveidots savienojums ar tīklu Tor</string>
-    <string name="status_disabled">Orbot ir deaktivēts</string>
+    <string name="status_disabled">NeblixVPN ir deaktivēts</string>
     <string name="couldn_t_start_tor_process_">Neizdevās palaist Tor\'a procesu:</string>
     <string name="unable_to_start_tor">Nevar startēt Tor:</string>
     <string name="set_transport">Iestatīt transportu</string>
@@ -175,7 +175,7 @@
     <string name="title_safety">Drošība</string>
     <string name="loading">Ielādē…</string>
     <string name="open_settings">Atvērt iestatījumus</string>
-    <string name="orbot_vpn">Orbot VPN</string>
+    <string name="orbot_vpn">NeblixVPN</string>
     <string name="apps_updated_msg">Lietotnes atjauninātas</string>
     <string name="setting_app_icon_title">Lietotnes ikona</string>
     <string name="country_clear">Noņemt valsti</string>

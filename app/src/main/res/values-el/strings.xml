@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Το Orbot είναι μια δωρεάν εφαρμογή μεσολάβησης που επιτρέπει σε άλλες εφαρμογές να χρησιμοποιούν το Διαδίκτυο με περισσότερη ασφάλεια. Το Orbot χρησιμοποιεί τον Tor για την κρυπτογράφηση της διαδικτυακής σας κίνησης και στη συνέχεια την κρύβει αναπηδώντας μέσω μιας σειράς υπολογιστών σε όλο τον κόσμο. Το Tor είναι ελεύθερο λογισμικό και ένα ανοιχτό δίκτυο που σας βοηθά να σταθείτε ενάντια σε μια μορφή επιτήρησης δικτύου που απειλεί την προσωπική ελευθερία και ιδιωτικότητα, εμπιστευτικές επιχειρηματικές δραστηριότητες και σχέσεις, και την κρατική ασφάλεια γνωστή ως traffic analysis.</string>
+    <string name="app_description">Το NeblixVPN είναι μια δωρεάν εφαρμογή μεσολάβησης που επιτρέπει σε άλλες εφαρμογές να χρησιμοποιούν το Διαδίκτυο με περισσότερη ασφάλεια. Το NeblixVPN χρησιμοποιεί τον Tor για την κρυπτογράφηση της διαδικτυακής σας κίνησης και στη συνέχεια την κρύβει αναπηδώντας μέσω μιας σειράς υπολογιστών σε όλο τον κόσμο. Το Tor είναι ελεύθερο λογισμικό και ένα ανοιχτό δίκτυο που σας βοηθά να σταθείτε ενάντια σε μια μορφή επιτήρησης δικτύου που απειλεί την προσωπική ελευθερία και ιδιωτικότητα, εμπιστευτικές επιχειρηματικές δραστηριότητες και σχέσεις, και την κρατική ασφάλεια γνωστή ως traffic analysis.</string>
     <string name="menu_settings">Ρυθμίσεις</string>
     <string name="menu_log">Καταγραφή</string>
     <string name="menu_about">Σχετικά</string>
@@ -161,9 +161,9 @@
     <string name="root_warning">Το Orbot εντόπισε ότι η συσκευή σας είναι ξεκλειδωμένη, γεγονός που μπορεί να προκαλέσει προβλήματα ασφαλείας.</string>
     <string name="pref_detect_root_summary">Προειδοποίηση κατά την εκκίνηση εάν είναι ενεργοποιημένα τα δικαιώματα root σε αυτήν τη συσκευή</string>
     <string name="pref_detect_root_title">Ανίχνευση Root</string>
-    <string name="status_starting_up">Το Orbot ξεκινά</string>
+    <string name="status_starting_up">Το NeblixVPN ξεκινά</string>
     <string name="status_activated">Συνδέθηκε στο δίκτυο Tor</string>
-    <string name="status_disabled">\"Το Orbot είναι Απενεργοποιημένο</string>
+    <string name="status_disabled">\"Το NeblixVPN είναι Απενεργοποιημένο</string>
     <string name="couldn_t_start_tor_process_">Αδυναμία εκκίνησης της διεργασίας Tor:</string>
     <string name="unable_to_start_tor">Αδυναμία εκκίνησης του Tor:</string>
     <string name="set_transport">Ορισμός μεταφοράς</string>

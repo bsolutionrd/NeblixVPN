@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot este o aplicaţie gratuită de proxy care permite altor aplicaţii să folosească internetul în siguranţă. Orbot foloseşte Tor pentru a cripta traficul de internet după care îl ascunde printr-o serie de calculatoare din întreaga lume. Tor este un program gratuit si o reţea deschisă care te ajută să te aperi de monitorizarea reţelelor, lucru care ameninţă libertatea personală şi intimitatea, activităţi confidenţiale legate de afaceri si relaţii personale şi de analiza traficului.</string>
+    <string name="app_description">NeblixVPN este o aplicaţie gratuită de proxy care permite altor aplicaţii să folosească internetul în siguranţă. NeblixVPN foloseşte Tor pentru a cripta traficul de internet după care îl ascunde printr-o serie de calculatoare din întreaga lume. Tor este un program gratuit si o reţea deschisă care te ajută să te aperi de monitorizarea reţelelor, lucru care ameninţă libertatea personală şi intimitatea, activităţi confidenţiale legate de afaceri si relaţii personale şi de analiza traficului.</string>
     <string name="menu_settings">Setări Orbot</string>
     <string name="menu_log">log</string>
     <string name="menu_about">Despre</string>
@@ -202,9 +202,9 @@
     <string name="built_in_bridges_obfs4_subtitle">Vă camuflează traficul. Evită unele moduri de blocare Tor. Bun dacă sunteți pe Wi-Fi public, dar într-o țară în care Tor nu este blocat.</string>
     <string name="run_smart_connect_">Rulați Conectarea Smart pentru a găsi cea mai bună cale</string>
     <string name="scan_qr_code">Scanare cod QR</string>
-    <string name="status_starting_up">Orbot porneste…</string>
+    <string name="status_starting_up">NeblixVPN porneste…</string>
     <string name="status_activated">Conectat la reteaua Tor</string>
-    <string name="status_disabled">Orbot este dezactivat</string>
+    <string name="status_disabled">NeblixVPN este dezactivat</string>
     <string name="couldn_t_start_tor_process_">Nu am putut porni procesul Tor:</string>
     <string name="unable_to_start_tor">Nu am reusit sa pornesc Tor:</string>
     <string name="kindness_mode_is_running">Modul Bunătate rulează</string>
@@ -214,14 +214,14 @@
     <string name="kindness_mode_disabled_internet">Conectați-vă la internet pentru a ajuta oamenii să eludeze cenzura</string>
     <string name="kindness_mode_disabled_wifi">Conectați-vă la Wi-Fi pentru a ajuta oamenii să eludeze cenzura</string>
     <string name="kindness_mode_disabled_power">Conectați dispozitivul dvs. la încărcător pentru a ajuta oamenii să eludeze cenzura</string>
-    <string name="request_notification_permission">Vă rugăm să activați notificări pentru Orbot</string>
-    <string name="request_notification_permission_msg">Fără a activa notificările Orbot nu poate acționa ca un VPN Tor sau să utilizați modul Bunătate.\n\nAtunci când este activat, afișăm o singură notificare atunci când Orbot rulează.</string>
+    <string name="request_notification_permission">Vă rugăm să activați notificări pentru NeblixVPN</string>
+    <string name="request_notification_permission_msg">Fără a activa notificările NeblixVPN nu poate acționa ca un VPN Tor sau să utilizați modul Bunătate.\n\nAtunci când este activat, afișăm o singură notificare atunci când NeblixVPN rulează.</string>
     <string name="open_settings">Deschide setări</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Deschideți Orbot pentru a vă conecta la Tor</string>
-    <string name="status_shutting_down">Orbot se închide</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Deschideți NeblixVPN pentru a vă conecta la Tor</string>
+    <string name="status_shutting_down">NeblixVPN se închide</string>
     <string name="connect_to_tor">Conectare la Tor</string>
-    <string name="orbot_config_invalid">Configurație Orbot Invalidă</string>
+    <string name="orbot_config_invalid">Configurație NeblixVPN Invalidă</string>
     <string name="kibibyte_per_second">KiO/s</string>
     <string name="mebibyte_per_second">MiO/s</string>
     <string name="snowflake_proxy_client_connected_msg">Modul de bunătate %1$s a ajutat pe cineva să eludeze cenzura%2$s</string>

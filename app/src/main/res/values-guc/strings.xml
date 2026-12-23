@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot shia wane a\'yataaya maliasat, akaalinjia tü wane a\'yataayaakalüirua süpüla anainjainjatüin shia\'yataaya. Orbot a\'yataasü sulu\'u \"internet\" süka wane kanüliasü Tor je süchikijee sunujuluin sulu\'u wane kojuyasü \"computador\" sainküsü mmakat. Tor maliasat je taashisü süpüla sa\'inmajüin pia suulia eekai mojulaweein pümüin wanaa sümaa pi\'yataain sulu\'u \"internet\".</string>
+    <string name="app_description">NeblixVPN shia wane a\'yataaya maliasat, akaalinjia tü wane a\'yataayaakalüirua süpüla anainjainjatüin shia\'yataaya. NeblixVPN a\'yataasü sulu\'u \"internet\" süka wane kanüliasü Tor je süchikijee sunujuluin sulu\'u wane kojuyasü \"computador\" sainküsü mmakat. Tor maliasat je taashisü süpüla sa\'inmajüin pia suulia eekai mojulaweein pümüin wanaa sümaa pi\'yataain sulu\'u \"internet\".</string>
     <string name="menu_settings">Anaata</string>
     <string name="menu_log">Sünüliamajatu</string>
     <string name="menu_about">Jautoupuna</string>
@@ -144,13 +144,13 @@ punjulaa apps, jupula  anaijatuin  pu kachuerrase</string>
     <string name="apps_suggested_title">Ain\'nes juka tu aplicación ka</string>
     <string name="apps_other_apps">Wanejet aplikación</string>
     <string name="orbot_vpn">0rbot VNP</string>
-    <string name="status_starting_up">Eepeja\'asu Orbot&#8230;</string>
+    <string name="status_starting_up">Eepeja\'asu NeblixVPN&#8230;</string>
     <string name="status_activated">Antirrawaas jumaa atalaya Tor</string>
-    <string name="status_disabled">Yokutusu\'u Orbot</string>
-    <string name="open_orbot_to_connect_to_tor">Pe\'erulaa  Orbot jupula  puyata ín juma Tor.</string>
+    <string name="status_disabled">Yokutusu\'u NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Pe\'erulaa  NeblixVPN jupula  puyata ín juma Tor.</string>
     <string name="status_shutting_down">Yokuuter  Tor</string>
     <string name="connect_to_tor">Antirrawaa sunain Tor</string>
-    <string name="orbot_config_invalid">sükumajia Orbot maliaasat</string>
+    <string name="orbot_config_invalid">sükumajia NeblixVPN maliaasat</string>
 
     <string name="couldn_t_start_tor_process_">Nojotsü o\'ottuin sukuaipa shiatain Tor</string>
     <string name="unable_to_start_tor">no jot süpüla achuajaje\'in Tor</string>

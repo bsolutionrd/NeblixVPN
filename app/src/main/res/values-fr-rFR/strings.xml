@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot est une appli libre de serveur mandataire qui permet aux applis d’utiliser Internet avec une sécurité accrue. Orbot utilise Tor pour chiffrer votre trafic Internet et le cache ensuite en le relayant au travers d’ordinateurs de par le monde. Tor est un logiciel libre et un réseau ouvert qui vous aident à vous défendre contre une forme de surveillance réseau qui menace la liberté personnelle et la protection des données personnelles, les activités professionnelles confidentielles et les relations, et l’analyse du trafic des gouvernements.</string>
+    <string name="app_description">NeblixVPN est une appli libre de serveur mandataire qui permet aux applis d’utiliser Internet avec une sécurité accrue. NeblixVPN utilise Tor pour chiffrer votre trafic Internet et le cache ensuite en le relayant au travers d’ordinateurs de par le monde. Tor est un logiciel libre et un réseau ouvert qui vous aident à vous défendre contre une forme de surveillance réseau qui menace la liberté personnelle et la protection des données personnelles, les activités professionnelles confidentielles et les relations, et l’analyse du trafic des gouvernements.</string>
     <string name="menu_settings">Paramètres</string>
     <string name="menu_log">Journal</string>
     <string name="menu_about">À propos</string>
@@ -162,11 +162,11 @@
     <string name="pref_detect_root_summary">Avertir au démarrage si les droits d\'accès root sont activés sur cet appareil</string>
     <string name="pref_detect_root_title">Détection root</string>
     <string name="status_activated">Connecté au réseau Tor</string>
-    <string name="status_disabled">Orbot est désactivé</string>
-    <string name="open_orbot_to_connect_to_tor">Ouvrez Orbot pour vous connecter à Tor</string>
+    <string name="status_disabled">NeblixVPN est désactivé</string>
+    <string name="open_orbot_to_connect_to_tor">Ouvrez NeblixVPN pour vous connecter à Tor</string>
     <string name="status_shutting_down">Le service Tor est en cours de fermeture</string>
     <string name="connect_to_tor">Se Connecter à Tor</string>
-    <string name="status_starting_up">Orbot démarre…</string>
+    <string name="status_starting_up">NeblixVPN démarre…</string>
     <string name="couldn_t_start_tor_process_">Impossible de démarrer le processus Tor : </string>
     <string name="unable_to_start_tor">Impossible de démarrer Tor :</string>
     <string name="mebibyte_per_second">Mio/s</string>
@@ -179,7 +179,7 @@
     <string name="app_icon_chooser_label_assistant">Assistant</string>
     <string name="app_icon_chooser_label_paint">Peinture</string>
     <string name="scan_qr_code">Balayer le code QR</string>
-    <string name="orbot_vpn">Orbot VPN</string>
+    <string name="orbot_vpn">NeblixVPN</string>
     <string name="custom_bridges_description">Collez ci-dessous les adresses de pont que vous recevez, ou balayez le code QR pour les ajouter. Vos amis et amies peuvent obtenir des ponts pour vous sur %1$s.</string>
     <string name="set_transport">Définir le transport</string>
     <string name="socks_port">Port SOCKS</string>
@@ -205,9 +205,9 @@
     <string name="testing_continue">Continuer</string>
     <string name="app_icon_chooser_label_fit_grit">FitGrit</string>
     <string name="app_icon_chooser_label_birdie">Birdie</string>
-    <string name="request_notification_permission">Veuillez activer les notifications pour Orbot</string>
+    <string name="request_notification_permission">Veuillez activer les notifications pour NeblixVPN</string>
     <string name="invalid_bridge_qr_code">Code QR de pont invalide</string>
-    <string name="orbot_config_invalid">La configuration d\'Orbot n\'est pas valide</string>
+    <string name="orbot_config_invalid">La configuration d\'NeblixVPN n\'est pas valide</string>
     <string name="apps_updated_msg">Applications actualisées</string>
     <string name="setting_unlock_with_biometrics_title">Utiliser la biométrie (facultatif)</string>
     <string name="status_connected_control_port">Le service Tor a démarré</string>
@@ -226,7 +226,7 @@
     <string name="my_country_optional">Mon pays (facultatif)</string>
     <string name="country_clear">Supprimer le pays</string>
     <string name="limit_dns_tunnel_use">Limiter l\'utilisation du Tunnel DNS</string>
-    <string name="unable_to_start_orbot_vpn_title">Impossible de démarrer Orbot VPN</string>
+    <string name="unable_to_start_orbot_vpn_title">Impossible de démarrer NeblixVPN VPN</string>
     <string name="open_vpn_settings">Ouvrez les Paramètres VPN d\'Android</string>
     <string name="volunteer_mode_title">Bienvenue en mode Gentillesse</string>
     <string name="volunteer_mode_weekly_label">Cette semaine</string>
@@ -313,15 +313,15 @@
     <string name="bridges_via_email_subtitle">Masque votre trafic. Contourne certains blocages de Tor. Nécessite un courriel envoyé depuis un compte Gmail ou Riseup.</string>
     <string name="bridge_meek_azure_subtitle">Masque votre trafic. Contourne certains blocages de Tor. Peut être très lent.</string>
     <string name="custom_bridges_subtitle">Renseignez-vous auprès de vos réseaux et organisations de confiance pour savoir si quelqu\'un héberge un pont. Sinon, un ami peut vous procurer des ponts.</string>
-    <string name="request_notification_permission_msg">Sans activer les notifications, Orbot ne peut pas fonctionner comme un VPN Tor ni utiliser le mode gentilesse.\n\nLorsque cette option est activée, nous n\'affichons qu\'une seule notification lorsque Orbot est en cours d\'exécution.</string>
+    <string name="request_notification_permission_msg">Sans activer les notifications, NeblixVPN ne peut pas fonctionner comme un VPN Tor ni utiliser le mode gentilesse.\n\nLorsque cette option est activée, nous n\'affichons qu\'une seule notification lorsque NeblixVPN est en cours d\'exécution.</string>
     <string name="setting_unlock_pass_description">Exiger le code PIN, le mot de passe ou le schéma de déverrouillage de votre appareil pour ouvrir Orbot</string>
     <string name="testing_explanation_other_vpn">Le mode Gentillesse ne peut être activé que si vous utilisez une autre application VPN. Pour devenir un proxy Snowflake, vous devez soit désactiver l\'autre application VPN, soit passer à Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">L\'autorisation VPN a été refusée ou une autre application VPN a activé la fonctionnalité « VPN permanent ». Vous pouvez ignorer ce message et vous reconnecter si vous avez fermé par erreur la boîte de dialogue précédente de demande de connexion VPN. Les utilisateurs techniques peuvent utiliser une autre application VPN et utiliser Tor comme proxy SOCKS en activant le mode utilisateur avancé d\'Orbot.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">L\'autorisation VPN a été refusée ou une autre application VPN a activé la fonctionnalité « VPN permanent ». Vous pouvez ignorer ce message et vous reconnecter si vous avez fermé par erreur la boîte de dialogue précédente de demande de connexion VPN. Les utilisateurs techniques peuvent utiliser une autre application VPN et utiliser Tor comme proxy SOCKS en activant le mode utilisateur avancé d\'NeblixVPN.</string>
     <string name="battery_optimization_dialog_msg">Certains appareils Android peuvent arrêter Orbot lorsqu\'il s\'exécute en arrière-plan. Pour la plupart des utilisateurs souhaitant garantir qu\'Orbot reste connecté et actif, il suffit de le configurer comme « VPN permanent » dans les paramètres du système. Toutefois, vous pouvez également empêcher votre appareil d\'appliquer des optimisations de batterie à Orbot si vous le jugez nécessaire.</string>
     <string name="battery_optimizations_dialog_msg_power_user">Certains appareils Android peuvent interrompre l\'exécution d\'Orbot lorsqu\'il fonctionne en tant que service en arrière-plan en mode utilisateur avancé. Vous pouvez toujours désactiver/réactiver les optimisations de batterie ultérieurement dans les paramètres d\'Orbot…</string>
     <string name="camo_samsung_instructions">Sur votre appareil Samsung Galaxy, les icônes des notifications d\'Orbot ne changeront que si vous ouvrez Paramètres -&gt; Notifications -&gt; Paramètres avancés et désactivez « Afficher l\'icône de l\'application dans les notifications ». Cliquez ici pour ouvrir les paramètres de notification.</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Il existe un profil VPN personnalisé configuré comme « VPN permanent ». Veuillez le désactiver avant de démarrer Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">L\'application %1$s est configurée en tant que « VPN permanent ». Veuillez le désactiver avant de démarrer Orbot.</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Il existe un profil VPN personnalisé configuré comme « VPN permanent ». Veuillez le désactiver avant de démarrer NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">L\'application %1$s est configurée en tant que « VPN permanent ». Veuillez le désactiver avant de démarrer NeblixVPN.</string>
     <string name="power_user_mode_permission_msg">Veuillez autoriser Orbot à configurer des alarmes et des rappels pour utiliser le mode utilisateur avancé. Cela ne créera pas réellement d\'alarmes sur votre appareil. Cette autorisation est nécessaire pour que le système maintienne OrbotService en cours d\'exécution lorsque Orbot n\'est pas utilisé comme VPN à l\'échelle du système.</string>
     <string name="open_proxy_needs_local_network_permission">Sous Android 17 et versions ultérieures, Orbot nécessite l\'autorisation « Autoriser l\'accès aux appareils à proximité » pour ouvrir un proxy sur toutes les interfaces.</string>
     <string name="kindness_quality_upgrade_need_local_network">Sous Android 17 et versions ultérieures, vous devez accorder l\'autorisation « Autoriser l\'accès aux appareils à proximité » pour qu\'Orbot puisse accéder à votre routeur.</string>

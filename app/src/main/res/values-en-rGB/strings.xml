@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot is a free proxy app that empowers other apps to use the Internet more securely. Orbot uses Tor to encrypt your Internet traffic and then hides it by bouncing through a series of computers around the world. Tor is free software and an open network that helps you defend against a form of network surveillance that threatens personal freedom and privacy, confidential business activities and relationships, and state security known as traffic analysis.</string>
+    <string name="app_description">NeblixVPN is a free proxy app that empowers other apps to use the Internet more securely. NeblixVPN uses Tor to encrypt your Internet traffic and then hides it by bouncing through a series of computers around the world. Tor is free software and an open network that helps you defend against a form of network surveillance that threatens personal freedom and privacy, confidential business activities and relationships, and state security known as traffic analysis.</string>
     <string name="menu_settings">Orbot Settings</string>
     <string name="menu_log">Log</string>
     <string name="menu_about">About</string>
@@ -202,17 +202,17 @@
     <string name="app_icon_chooser_label_fit_grit">FitGrit</string>
     <string name="app_icon_chooser_label_birdie">Birdie</string>
     <string name="camo_samsung_instructions">On Your Samsung Galaxy device, Orbot\'s notifications will only switch icons by opening Settings -&gt; Notifications -&gt; Advanced Settings and disabling \"Show app icon in notifications\". Click here to open Notification Settings.</string>
-    <string name="request_notification_permission">Please enable notifications for Orbot</string>
-    <string name="request_notification_permission_msg">Without turning on notifications, Orbot can\'t act as a Tor VPN or use Kindness Mode.\n\nWhen enabled, we only show a single notification when Orbot is running.</string>
+    <string name="request_notification_permission">Please enable notifications for NeblixVPN</string>
+    <string name="request_notification_permission_msg">Without turning on notifications, NeblixVPN can\'t act as a Tor VPN or use Kindness Mode.\n\nWhen enabled, we only show a single notification when NeblixVPN is running.</string>
     <string name="open_settings">Open Settings</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="status_starting_up">Orbot is Starting…</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="status_starting_up">NeblixVPN is Starting…</string>
     <string name="status_activated">Connected to the Tor Network</string>
-    <string name="status_disabled">Orbot is Deactivated</string>
-    <string name="open_orbot_to_connect_to_tor">Open Orbot to Connect to Tor</string>
-    <string name="status_shutting_down">Orbot is Shutting Down</string>
+    <string name="status_disabled">NeblixVPN is Deactivated</string>
+    <string name="open_orbot_to_connect_to_tor">Open NeblixVPN to Connect to Tor</string>
+    <string name="status_shutting_down">NeblixVPN is Shutting Down</string>
     <string name="connect_to_tor">Connect to Tor</string>
-    <string name="orbot_config_invalid">Orbot Configuration Invalid</string>
+    <string name="orbot_config_invalid">NeblixVPN Configuration Invalid</string>
     <string name="couldn_t_start_tor_process_">Couldn\'t start Tor process:</string>
     <string name="unable_to_start_tor">Unable to start Tor:</string>
     <string name="kibibyte_per_second">KiB/s</string>
@@ -261,10 +261,10 @@
     <string name="added_bridges_from_qr">Adding %1$d bridges from the QR Code</string>
     <string name="invalid_bridge_qr_code">Invalid Bridge QR Code</string>
     <string name="you_already_have_these_bridges">You\'ve already added the bridges in this QR Code</string>
-    <string name="unable_to_start_orbot_vpn_title">Unable to start Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">There is a Custom VPN Profile configured to be an \"Always-on\" VPN. Please disable it before starting Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">The app %1$s is configured to be an \"Always-on\" VPN. Please disable it before starting Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">The VPN permission was denied or another VPN app has the \"Always-on VPN\" feature enabled. You can dismiss this and reconnect if you exited the previous VPN Request dialogue by mistake. Technical users can use another VPN app and use Tor as a SOCKS Proxy by enabling Orbot\'s Power User Mode.</string>
+    <string name="unable_to_start_orbot_vpn_title">Unable to start NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">There is a Custom VPN Profile configured to be an \"Always-on\" VPN. Please disable it before starting NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">The app %1$s is configured to be an \"Always-on\" VPN. Please disable it before starting NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">The VPN permission was denied or another VPN app has the \"Always-on VPN\" feature enabled. You can dismiss this and reconnect if you exited the previous VPN Request dialogue by mistake. Technical users can use another VPN app and use Tor as a SOCKS Proxy by enabling NeblixVPN\'s Power User Mode.</string>
     <string name="open_vpn_settings">Open Android VPN Settings</string>
     <string name="country_clear">Remove Country</string>
     <string name="battery_optimization_title">Disable Battery Optimisations</string>

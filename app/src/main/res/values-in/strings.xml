@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot adalah aplikasi proksi gratis yang memungkinkan aplikasi-aplikasi lainnya untuk menggunakan internet dengan lebih aman. Orbot menggunakan Tor untuk mengenkripsi lalu lintas internet Anda dan menyembunyikannya dengan mengalihkan lalu lintas tersebut melalui serangkaian komputer di seluruh dunia. Tor adalah perangkat lunak gratis dan jaringan terbuka yang membantu Anda melindungi diri terhadap pengawasan jaringan yang dikenal sebagai analisis lalu lintas, yang mengancam kebebasan pribadi dan privasi, aktivitas bisnis dan relasi rahasia, serta keamanan negara.</string>
+    <string name="app_description">NeblixVPN adalah aplikasi proksi gratis yang memungkinkan aplikasi-aplikasi lainnya untuk menggunakan internet dengan lebih aman. NeblixVPN menggunakan Tor untuk mengenkripsi lalu lintas internet Anda dan menyembunyikannya dengan mengalihkan lalu lintas tersebut melalui serangkaian komputer di seluruh dunia. Tor adalah perangkat lunak gratis dan jaringan terbuka yang membantu Anda melindungi diri terhadap pengawasan jaringan yang dikenal sebagai analisis lalu lintas, yang mengancam kebebasan pribadi dan privasi, aktivitas bisnis dan relasi rahasia, serta keamanan negara.</string>
     <string name="menu_settings">Pengaturan Orbot</string>
     <string name="menu_log">Log</string>
     <string name="menu_about">Tentang</string>
@@ -161,9 +161,9 @@
     <string name="root_warning">Orbot telah mendeteksi bahwa perangkat Anda telah di‐root, yang dapat membuat masalah keamanan.</string>
     <string name="pref_detect_root_summary">Peringatkan pada pemulaian jika perizinan root diaktifkan di perangkat ini</string>
     <string name="pref_detect_root_title">Deteksi Root</string>
-    <string name="status_starting_up">Orbot sedang dimulai…</string>
+    <string name="status_starting_up">NeblixVPN sedang dimulai…</string>
     <string name="status_activated">Tersambung ke Jaringan Tor</string>
-    <string name="status_disabled">Orbot telah dibatalkan</string>
+    <string name="status_disabled">NeblixVPN telah dibatalkan</string>
     <string name="status_shutting_down">TorService dimatikan</string>
     <string name="couldn_t_start_tor_process_">Tidak dapat memulai proses Tor:</string>
     <string name="unable_to_start_tor">Tidak dapat memulai Tor:</string>
@@ -196,8 +196,8 @@
     <string name="camo_samsung_instructions">Pada perangkat Samsung Galaxy Anda, notifikasi Orbot hanya akan beralih ikon dengan membuka Pengaturan -&gt; Notifikasi -&gt; Pengaturan Lanjutan dan menonaktifkan \"Tampilkan ikon aplikasi dalam notifikasi\". Klik di sini untuk membuka Pengaturan Notifikasi.</string>
     <string name="power_user_mode_permission">Izin Alarm &amp; Pengingat Diperlukan untuk Mode Pengguna Lanjutan</string>
     <string name="power_user_mode_permission_msg">Silakan izinkan Orbot untuk mengatur alarm dan pengingat agar dapat menggunakan mode pengguna tingkat lanjut. Izin ini tidak akan benar-benar mengatur alarm di perangkat Anda. Izin ini diperlukan agar sistem dapat menjaga OrbotService tetap berjalan saat Orbot tidak digunakan sebagai VPN sistem.</string>
-    <string name="request_notification_permission">Silakan aktifkan notifikasi untuk Orbot</string>
-    <string name="request_notification_permission_msg">Tanpa mengaktifkan notifikasi, Orbot tidak dapat berfungsi sebagai VPN Tor atau menggunakan Mode Kebaikan.\n\nSaat diaktifkan, kami hanya menampilkan satu notifikasi saat Orbot sedang berjalan.</string>
+    <string name="request_notification_permission">Silakan aktifkan notifikasi untuk NeblixVPN</string>
+    <string name="request_notification_permission_msg">Tanpa mengaktifkan notifikasi, NeblixVPN tidak dapat berfungsi sebagai VPN Tor atau menggunakan Mode Kebaikan.\n\nSaat diaktifkan, kami hanya menampilkan satu notifikasi saat NeblixVPN sedang berjalan.</string>
     <string name="open_settings">Buka Pengaturan</string>
     <string name="error_no_password_set">Anda perlu menetapkan kata sandi untuk perangkat Android Anda agar dapat menggunakan fitur Layar Kunci</string>
     <string name="device_lock_unsupported">Otentikasi Orbot tidak didukung pada perangkat Anda</string>
@@ -210,10 +210,10 @@
     <string name="unlock_app_msg" formatted="true">Silakan buka kunci perangkat Anda untuk menggunakan %s</string>
     <string name="run_smart_connect_">Jalankan Smart Connect untuk menemukan cara terbaik</string>
     <string name="scan_qr_code">Pindai Kode QR</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Buka Orbot untuk terhubung ke Tor</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Buka NeblixVPN untuk terhubung ke Tor</string>
     <string name="connect_to_tor">Hubungkan ke Tor</string>
-    <string name="orbot_config_invalid">Konfigurasi Orbot Tidak Sah</string>
+    <string name="orbot_config_invalid">Konfigurasi NeblixVPN Tidak Sah</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Mode Kebaikan membantu seseorang menghindari sensor %2$s</string>
@@ -259,10 +259,10 @@
     <string name="my_country_optional">Negara Saya (opsional)</string>
     <string name="limit_dns_tunnel_use">Batasi Penggunaan DNS Tunnel</string>
     <string name="dns_tunnel_usage_description">DNS tunnel mengutamakan akses daripada kecepatan dan mungkin terasa lebih lambat. Kami menyarankan untuk mengaktifkannya hanya untuk aplikasi penting. Streaming video tidak disarankan.</string>
-    <string name="unable_to_start_orbot_vpn_title">Tidak dapat memulai Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Terdapat Profil VPN Kustom yang dikonfigurasi sebagai VPN \"Always-on\". Harap nonaktifkan sebelum memulai Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Aplikasi %1$s dikonfigurasi sebagai VPN \"Always-on\". Harap nonaktifkan sebelum memulai Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">Izin VPN ditolak atau aplikasi VPN lain memiliki fitur \"Always-on VPN\" yang diaktifkan. Anda dapat mengabaikan ini dan menyambung kembali jika Anda keluar dari dialog VPN Request sebelumnya secara tidak sengaja. Pengguna teknis dapat menggunakan aplikasi VPN lain dan menggunakan Tor sebagai SOCKS Proxy dengan mengaktifkan Mode Pengguna Mahir Orbot.</string>
+    <string name="unable_to_start_orbot_vpn_title">Tidak dapat memulai NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Terdapat Profil VPN Kustom yang dikonfigurasi sebagai VPN \"Always-on\". Harap nonaktifkan sebelum memulai NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Aplikasi %1$s dikonfigurasi sebagai VPN \"Always-on\". Harap nonaktifkan sebelum memulai NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">Izin VPN ditolak atau aplikasi VPN lain memiliki fitur \"Always-on VPN\" yang diaktifkan. Anda dapat mengabaikan ini dan menyambung kembali jika Anda keluar dari dialog VPN Request sebelumnya secara tidak sengaja. Pengguna teknis dapat menggunakan aplikasi VPN lain dan menggunakan Tor sebagai SOCKS Proxy dengan mengaktifkan Mode Pengguna Mahir NeblixVPN.</string>
     <string name="open_vpn_settings">Buka Pengaturan VPN Android</string>
     <string name="country_clear">Hapus Negara</string>
     <string name="battery_optimization_title">Nonaktifkan Optimasi Baterai</string>

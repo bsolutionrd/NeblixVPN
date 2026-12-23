@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot proxy aplikazio aske bat da beste aplikazioei Interneten erabilera seguruago bat egitea ahalbidetzen diena. Orbot-ek Tor erabiltzen du zure Internet trafikoa zifratzeko eta mundu osoan barrena hainbat konputagailuetatik pasatuz ezkutatzeko. Tor software askea eta sare irekia da, askatasun eta pribatutasun pertsonala, aktibitate eta erlazio komertzial konfidentzialak erasotzen dituen sare analisi moten kontra eginez babesten zaituena.</string>
+    <string name="app_description">NeblixVPN proxy aplikazio aske bat da beste aplikazioei Interneten erabilera seguruago bat egitea ahalbidetzen diena. NeblixVPN-ek Tor erabiltzen du zure Internet trafikoa zifratzeko eta mundu osoan barrena hainbat konputagailuetatik pasatuz ezkutatzeko. Tor software askea eta sare irekia da, askatasun eta pribatutasun pertsonala, aktibitate eta erlazio komertzial konfidentzialak erasotzen dituen sare analisi moten kontra eginez babesten zaituena.</string>
     <string name="menu_settings">Ezarpenak</string>
     <string name="menu_log">Egunkaria</string>
     <string name="menu_about">Honi buruz</string>
@@ -94,9 +94,9 @@
     <string name="license">Lizentzia:</string>
     <string name="menu_new_identity">Nortasun berria</string>
     <string name="next">Hurrengoa</string>
-    <string name="status_starting_up">Orbot abiarazten ari da…</string>
+    <string name="status_starting_up">NeblixVPN abiarazten ari da…</string>
     <string name="status_activated">Tor sarera konektatuta</string>
-    <string name="status_disabled">\"Orbot desaktibatuta dago</string>
+    <string name="status_disabled">\"NeblixVPN desaktibatuta dago</string>
     <string name="couldn_t_start_tor_process_">Ezin izan da Tor prozesua hasi:</string>
     <string name="unable_to_start_tor">Ezin izan da Tor hasi:</string>
     <string name="set_transport">Ezarri garraioa</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot je besplatna proxy aplikacija koja omogućuje ostalim aplikacijama da koriste internet sigurnije. Orbot koristi Tor za enkripciju Vašeg Internet prometa, a zatim ga skriva šaljući ga kroz seriju računala diljem svijeta. Tor je besplatan software i otvorena mreža koja pomaže u borbi protiv nadzora mreže koji ugrožava osobne slobode i privatnost, povjerljive poslovne aktivnosti i odnose, te pomaže u borbi protiv analize prometa.</string>
+    <string name="app_description">NeblixVPN je besplatna proxy aplikacija koja omogućuje ostalim aplikacijama da koriste internet sigurnije. NeblixVPN koristi Tor za enkripciju Vašeg Internet prometa, a zatim ga skriva šaljući ga kroz seriju računala diljem svijeta. Tor je besplatan software i otvorena mreža koja pomaže u borbi protiv nadzora mreže koji ugrožava osobne slobode i privatnost, povjerljive poslovne aktivnosti i odnose, te pomaže u borbi protiv analize prometa.</string>
     <string name="menu_settings">Orbot postavke</string>
     <string name="menu_log">Dnevnik</string>
     <string name="menu_about">Informacije</string>
@@ -89,10 +89,10 @@
     <string name="snowflake">Snowflake</string>
     <string name="snowflake_subtitle">Povezuje se preko Tor volontera. Zaobilazi neka blokiranja Tor-a.</string>
     <string name="setting_padding">Unutarnji odmak</string>
-    <string name="status_starting_up">Orbot se pokreće…</string>
+    <string name="status_starting_up">NeblixVPN se pokreće…</string>
     <string name="status_activated">Spojen na Tor mrežu</string>
-    <string name="status_disabled">Orbot je deaktiviran</string>
-    <string name="status_shutting_down">OrbotService se gasi</string>
+    <string name="status_disabled">NeblixVPN je deaktiviran</string>
+    <string name="status_shutting_down">NeblixVPNService se gasi</string>
     <string name="couldn_t_start_tor_process_">Nije moguće započeti Tor proces:</string>
     <string name="unable_to_start_tor">Nije moguće pokrenuti Tor:</string>
     <string name="set_transport">Postavi transport</string>

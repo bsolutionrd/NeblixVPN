@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbotax mä ina proxy aplikasyunawa, llikatuq jan lunthatayasiñatakiw yaqha aplikasyunanakamppachar yanapi. Orbotax Toratuqiw uraqpachan luratanak jan uñjayasiñatak atamirinaktuq jark\'aqi. Torax ina software ukhamawa, ukampirus maynin luratanakapa, aruskipatanakapa, amuyunakap jan uñjayasiñatakiw jark\'aqi.</string>
+    <string name="app_description">NeblixVPNax mä ina proxy aplikasyunawa, llikatuq jan lunthatayasiñatakiw yaqha aplikasyunanakamppachar yanapi. NeblixVPNax Toratuqiw uraqpachan luratanak jan uñjayasiñatak atamirinaktuq jark\'aqi. Torax ina software ukhamawa, ukampirus maynin luratanakapa, aruskipatanakapa, amuyunakap jan uñjayasiñatakiw jark\'aqi.</string>
     <string name="menu_settings">Mayjt\'ayaña</string>
     <string name="menu_log">Imata</string>
     <string name="menu_about">Juk\'ampi</string>

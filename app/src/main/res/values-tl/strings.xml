@@ -50,9 +50,9 @@
     <string name="menu_more">Karagdagan</string>
     <string name="connect">Kumonekta</string>
     <string name="hidden_services">Mga Serbisyo ng Onion</string>
-    <string name="status_starting_up">Nagsisimula na ang Orbot…</string>
+    <string name="status_starting_up">Nagsisimula na ang NeblixVPN…</string>
     <string name="status_activated">Konektado sa Tor network</string>
-    <string name="status_disabled">Naka-deactivate ang Orbot</string>
+    <string name="status_disabled">Naka-deactivate ang NeblixVPN</string>
     <string name="couldn_t_start_tor_process_">Hindi ma umpisahan ang proseso ng Tor:</string>
     <string name="unable_to_start_tor">Hindi masimulan ang Tor:</string>
     <string name="set_transport">Itakda ang Transport</string>

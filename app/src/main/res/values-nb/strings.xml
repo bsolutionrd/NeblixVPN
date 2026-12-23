@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot er et friprog-mellomtjeningsprogram som gjør det mulig for andre programmer å bruke Internett sikrere. Orbot bruker Tor for å kryptere din Internettrafikk, og skjuler da din trafikk ved å sende trafikken gjennom en lang rekke datamaskiner over hele verden. Tor er fri programvare, og et åpent nettverk som hjelper deg å forsvare deg mot en form for nettverksovervåking som truer din personlige frihet og privatliv, konfidensiell bedriftsvirksomhet og relasjoner, og statlig snoking kjent som trafikkanalyse.</string>
+    <string name="app_description">NeblixVPN er et friprog-mellomtjeningsprogram som gjør det mulig for andre programmer å bruke Internett sikrere. NeblixVPN bruker Tor for å kryptere din Internettrafikk, og skjuler da din trafikk ved å sende trafikken gjennom en lang rekke datamaskiner over hele verden. Tor er fri programvare, og et åpent nettverk som hjelper deg å forsvare deg mot en form for nettverksovervåking som truer din personlige frihet og privatliv, konfidensiell bedriftsvirksomhet og relasjoner, og statlig snoking kjent som trafikkanalyse.</string>
     <string name="menu_settings">Innstillinger</string>
     <string name="menu_log">Logg</string>
     <string name="menu_about">Om</string>
@@ -159,9 +159,9 @@
     <string name="direct_connect_subtitle">Den beste måten å koble til Tor på. Brukes hvis Tor ikke er blokkert.</string>
     <string name="many_ways">Det finnes mange måter å nå Tor på. Noen fungerer kanskje bedre enn andre for deg.</string>
     <string name="v3_key_hash">x25519 Privat nøkkel i Base32</string>
-    <string name="status_starting_up">Orbot starter…</string>
+    <string name="status_starting_up">NeblixVPN starter…</string>
     <string name="status_activated">Koblet til Tor-nettverket</string>
-    <string name="status_disabled">Orbot er deaktivert</string>
+    <string name="status_disabled">NeblixVPN er deaktivert</string>
     <string name="couldn_t_start_tor_process_">Kunne ikke starte Tor prosessen:</string>
     <string name="unable_to_start_tor">Klarte ikke å starte Tor:</string>
     <string name="mebibyte_per_second">MiB/s</string>

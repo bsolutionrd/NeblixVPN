@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot on vabalt kasutatav proxy rakendus, mis võimaldab teistel rakendustel Interneti turvalisemat kasutust. Orbot krüpteerib ja peidab teie Internetiliikluse Tor abil paljude maailma arvutite vahel põrgatades. Tor on vaba tarkvara ja vaba võrgustik mis aitab teil kaitsta oma privaatsust, vabadust, konfidentsiaalset äritegevust, suhteid ja riiklikku julgeolekut arvutivõrgus toimuva liikluse analüüsi eest.</string>
+    <string name="app_description">NeblixVPN on vabalt kasutatav proxy rakendus, mis võimaldab teistel rakendustel Interneti turvalisemat kasutust. NeblixVPN krüpteerib ja peidab teie Internetiliikluse Tor abil paljude maailma arvutite vahel põrgatades. Tor on vaba tarkvara ja vaba võrgustik mis aitab teil kaitsta oma privaatsust, vabadust, konfidentsiaalset äritegevust, suhteid ja riiklikku julgeolekut arvutivõrgus toimuva liikluse analüüsi eest.</string>
     <string name="menu_settings">Seadistused</string>
     <string name="menu_log">Logi</string>
     <string name="menu_about">Rakenduse teave</string>
@@ -161,9 +161,9 @@
     <string name="btn_copy_log">Logi kopeerimine</string>
     <string name="pref_detect_root_summary">Kui antud seadmes on juurkasutaja õigused kasutusel, siis käivitamisel hoiata</string>
     <string name="pref_detect_root_title">Tuvasta juurkasutaja õigused</string>
-    <string name="status_starting_up">Orbot käivitub…</string>
+    <string name="status_starting_up">NeblixVPN käivitub…</string>
     <string name="status_activated">Ühendatud Tor võrgustikku</string>
-    <string name="status_disabled">Orbot deaktiveeritud</string>
+    <string name="status_disabled">NeblixVPN deaktiveeritud</string>
     <string name="couldn_t_start_tor_process_">Tor protsessi käivitamine ebaõnnestus:</string>
     <string name="unable_to_start_tor">Tor käivitamine ebaõnnestus:</string>
     <string name="set_transport">Määra transport</string>

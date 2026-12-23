@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Is aip seachfhreastalaí saor in aisce é Orbot a chumhachtaíonn aipeanna eile an t-idirlíon a úsáid ar bhealach níos sláine. Úsáideann Orbot Tor chun do thrácht Idirlín a chriptiú agus ansin cuireann sé i bhfolach é trí phreabadh trí shraith ríomhairí ar fud an domhain. Is bogearraí saor in aisce agus líonra oscailte é Tor a chabhraíonn leat cosaint a dhéanamh i gcoinne cineál faireachais líonra a bhagraíonn saoirse phearsanta agus príobháideacht, gníomhaíochtaí agus caidrimh ghnó rúnda, agus slándáil stáit ar a dtugtar anailís tráchta.</string>
+    <string name="app_description">Is aip seachfhreastalaí saor in aisce é NeblixVPN a chumhachtaíonn aipeanna eile an t-idirlíon a úsáid ar bhealach níos sláine. Úsáideann NeblixVPN Tor chun do thrácht Idirlín a chriptiú agus ansin cuireann sé i bhfolach é trí phreabadh trí shraith ríomhairí ar fud an domhain. Is bogearraí saor in aisce agus líonra oscailte é Tor a chabhraíonn leat cosaint a dhéanamh i gcoinne cineál faireachais líonra a bhagraíonn saoirse phearsanta agus príobháideacht, gníomhaíochtaí agus caidrimh ghnó rúnda, agus slándáil stáit ar a dtugtar anailís tráchta.</string>
     <string name="menu_settings">Socruithe Orbot</string>
     <string name="system_vpn_settings">Socruithe VPN Android</string>
     <string name="menu_log">Logáil</string>
@@ -188,8 +188,8 @@
     <string name="app_icon_chooser_label_fit_grit">FitGrit</string>
     <string name="app_icon_chooser_label_birdie">Éinín</string>
     <string name="power_user_mode_permission_msg">Lig d\'Orbot aláraim agus meabhrúcháin a shocrú le go mbeidh tú in ann mód úsáideora cumhachta a úsáid. Ní shocróidh sé seo aon aláraim ar do ghléas i ndáiríre. Tá an cead seo ag teastáil chun go gcoinneoidh an córas OrbotService ag rith nuair nach bhfuil Orbot in úsáid mar VPN ar fud an chórais.</string>
-    <string name="request_notification_permission">Cumasaigh fógraí le haghaidh Orbot le do thoil</string>
-    <string name="request_notification_permission_msg">Gan fógraí a chasadh air, ní féidir le Orbot gníomhú mar VPN Tor ná Mód Cineáltais a úsáid.\n\nNuair a bhíonn sé cumasaithe, ní thaispeánaimid ach fógra amháin nuair a bhíonn Orbot ag rith.</string>
+    <string name="request_notification_permission">Cumasaigh fógraí le haghaidh NeblixVPN le do thoil</string>
+    <string name="request_notification_permission_msg">Gan fógraí a chasadh air, ní féidir le NeblixVPN gníomhú mar VPN Tor ná Mód Cineáltais a úsáid.\n\nNuair a bhíonn sé cumasaithe, ní thaispeánaimid ach fógra amháin nuair a bhíonn NeblixVPN ag rith.</string>
     <string name="open_settings">Oscail Socruithe</string>
     <string name="error_no_password_set">Ní mór duit pasfhocal a shocrú do do ghléas Android chun an ghné Glasála Scáileáin a úsáid</string>
     <string name="device_lock_unsupported">Ní thacaítear le fíordheimhniú Orbot ar do ghléas</string>
@@ -204,14 +204,14 @@
     <string name="scan_qr_code">Scanáil Cód QR</string>
     <string name="camo_samsung_instructions">Ar do ghléas Samsung Galaxy, ní athróidh fógraí Orbot deilbhíní ach amháin trí Socruithe -&gt; Fógraí -&gt; Socruithe Ardleibhéil a oscailt agus \"Taispeáin deilbhín aip i bhfógraí\" a dhíchumasú. Cliceáil anseo chun Socruithe Fógra a oscailt.</string>
     <string name="power_user_mode_permission">Cead Aláraim &amp; Meabhrúcháin Riachtanach le haghaidh Mód Úsáideora Cumhachta</string>
-    <string name="orbot_vpn">VPN Orbot</string>
-    <string name="status_starting_up">Tá Orbot ag tosú…</string>
+    <string name="orbot_vpn">VPN NeblixVPN</string>
+    <string name="status_starting_up">Tá NeblixVPN ag tosú…</string>
     <string name="status_activated">Ceangailte leis an Líonra Tor</string>
-    <string name="status_disabled">Tá Orbot Díghníomhachtaithe</string>
-    <string name="open_orbot_to_connect_to_tor">Oscail Orbot chun Ceangal le Tor</string>
-    <string name="status_shutting_down">Tá Orbot ag Dúnadh Síos</string>
+    <string name="status_disabled">Tá NeblixVPN Díghníomhachtaithe</string>
+    <string name="open_orbot_to_connect_to_tor">Oscail NeblixVPN chun Ceangal le Tor</string>
+    <string name="status_shutting_down">Tá NeblixVPN ag Dúnadh Síos</string>
     <string name="connect_to_tor">Ceangail le Tor</string>
-    <string name="orbot_config_invalid">Cumraíocht Orbot Neamhbhailí</string>
+    <string name="orbot_config_invalid">Cumraíocht NeblixVPN Neamhbhailí</string>
     <string name="couldn_t_start_tor_process_">Níorbh fhéidir próiseas Tor a thosú:</string>
     <string name="unable_to_start_tor">Ní féidir Tor a thosú:</string>
     <string name="kibibyte_per_second">KiB/s</string>
@@ -259,10 +259,10 @@
     <string name="added_bridges_from_qr">Ag cur %1$d droichead leis ón gcód QR</string>
     <string name="invalid_bridge_qr_code">Cód QR Droichid Neamhbhailí</string>
     <string name="you_already_have_these_bridges">Tá na droichid curtha leis agat sa Chód QR seo cheana féin</string>
-    <string name="unable_to_start_orbot_vpn_title">Ní féidir Orbot VPN a thosú</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Tá Próifíl VPN Saincheaptha cumraithe le bheith ina VPN \"I gcónaí ar siúl\". Díchumasaigh é sula dtosaíonn tú ar Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Tá an aip %1$s cumraithe le bheith ina VPN \"i gcónaí ar siúl\". Díchumasaigh é le do thoil sula dtosaíonn tú ar Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">Diúltaíodh an cead VPN nó tá an ghné \"VPN i gcónaí ar siúl\" cumasaithe ag aip VPN eile. Is féidir leat é seo a dhíbhe agus athcheangal má d’fhág tú an dialóg Iarratas VPN roimhe seo trí dhearmad. Is féidir le húsáideoirí teicniúla aip VPN eile a úsáid agus Tor a úsáid mar Socks Proxy trí Mhód Úsáideora Cumhachta Orbot a chumasú.</string>
+    <string name="unable_to_start_orbot_vpn_title">Ní féidir NeblixVPN VPN a thosú</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Tá Próifíl VPN Saincheaptha cumraithe le bheith ina VPN \"I gcónaí ar siúl\". Díchumasaigh é sula dtosaíonn tú ar NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Tá an aip %1$s cumraithe le bheith ina VPN \"i gcónaí ar siúl\". Díchumasaigh é le do thoil sula dtosaíonn tú ar NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">Diúltaíodh an cead VPN nó tá an ghné \"VPN i gcónaí ar siúl\" cumasaithe ag aip VPN eile. Is féidir leat é seo a dhíbhe agus athcheangal má d’fhág tú an dialóg Iarratas VPN roimhe seo trí dhearmad. Is féidir le húsáideoirí teicniúla aip VPN eile a úsáid agus Tor a úsáid mar Socks Proxy trí Mhód Úsáideora Cumhachta NeblixVPN a chumasú.</string>
     <string name="open_vpn_settings">Oscail Socruithe VPN Android</string>
     <string name="country_clear">Bain Tír</string>
     <string name="battery_optimization_title">Díchumasaigh Optamaithe Ceallraí</string>

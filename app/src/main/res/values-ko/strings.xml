@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot은 다른 앱이 인터넷을 더 안전하게 이용할 수 있도록 도와주는 무료 프록시 앱입니다. Orbot은 Tor를 이용하여 여러분의 인터넷 트래픽을 암호화하고 전 세계에 연결된 컴퓨터를 거쳐서 숨깁니다. Tor는 무료 소프트웨어이면서 개방 네트워크로서 여러분을 개인의 자유, 사생활, 은밀한 사업 활동, 관계, 국가 안보를 위협하는 네트워크 감시인 트래픽 분석으로부터 보호합니다.</string>
+    <string name="app_description">NeblixVPN은 다른 앱이 인터넷을 더 안전하게 이용할 수 있도록 도와주는 무료 프록시 앱입니다. NeblixVPN은 Tor를 이용하여 여러분의 인터넷 트래픽을 암호화하고 전 세계에 연결된 컴퓨터를 거쳐서 숨깁니다. Tor는 무료 소프트웨어이면서 개방 네트워크로서 여러분을 개인의 자유, 사생활, 은밀한 사업 활동, 관계, 국가 안보를 위협하는 네트워크 감시인 트래픽 분석으로부터 보호합니다.</string>
     <string name="menu_settings">Orbot 설정</string>
     <string name="menu_log">로그</string>
     <string name="menu_about">정보</string>
@@ -86,9 +86,9 @@
     <string name="local_port">내부 포트</string>
     <string name="onion_port">Onion 포트</string>
     <string name="copy_address_to_clipboard">주소를 클립보드에 복사</string>
-    <string name="status_starting_up">Orbot 시작 중…</string>
+    <string name="status_starting_up">NeblixVPN 시작 중…</string>
     <string name="status_activated">Tor 네트워크에 연결됨</string>
-    <string name="status_disabled">Orbot이 비활성화되어 있습니다</string>
+    <string name="status_disabled">NeblixVPN이 비활성화되어 있습니다</string>
     <string name="couldn_t_start_tor_process_">Tor 프로세스 시작 불가능:  </string>
     <string name="unable_to_start_tor">Tor 시작 불가능:</string>
     <string name="set_transport">전송 설정</string>

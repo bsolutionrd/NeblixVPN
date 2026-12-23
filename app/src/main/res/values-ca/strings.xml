@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">L\'Orbot és una aplicació de servidor intermediari gratuïta que capacita a les altres aplicacions per utilitzar internet de forma més segura. L\'Orbot utilitza Tor per xifrar les vostres comunicacions per Internet i ocultar-les fent-les saltar per una sèrie d\'ordinadors repartits per tot el món. Tor és un programari lliure i una xarxa oberta que us ajuda a defensar-vos d\'un tipus de vigilància a la xarxa que amenaça la llibertat personal i la privadesa, activitats empresarials i relacions confidencials i la seguretat en general, coneguda com a anàlisi de trànsit.</string>
+    <string name="app_description">L\'NeblixVPN és una aplicació de servidor intermediari gratuïta que capacita a les altres aplicacions per utilitzar internet de forma més segura. L\'NeblixVPN utilitza Tor per xifrar les vostres comunicacions per Internet i ocultar-les fent-les saltar per una sèrie d\'ordinadors repartits per tot el món. Tor és un programari lliure i una xarxa oberta que us ajuda a defensar-vos d\'un tipus de vigilància a la xarxa que amenaça la llibertat personal i la privadesa, activitats empresarials i relacions confidencials i la seguretat en general, coneguda com a anàlisi de trànsit.</string>
     <string name="menu_settings">Preferències de l\'Orbot</string>
     <string name="menu_log">Registre</string>
     <string name="menu_about">Quant a</string>
@@ -179,9 +179,9 @@
     <string name="unlock_app_msg" formatted="true">Desbloqueu el dispositiu per a poder utilitzar %s</string>
     <string name="error_asking_tor_for_bridges">Error en demanar al Tor com connectar</string>
     <string name="invalid_bridge_format">Format del pont no vàlid</string>
-    <string name="status_starting_up">L\'Orbot s\'està iniciant…</string>
+    <string name="status_starting_up">L\'NeblixVPN s\'està iniciant…</string>
     <string name="status_activated">Esteu connectat a la xarxa Tor</string>
-    <string name="status_disabled">L\'Orbot està desactivat</string>
+    <string name="status_disabled">L\'NeblixVPN està desactivat</string>
     <string name="couldn_t_start_tor_process_">No s\'ha pogut iniciar el procés Tor:</string>
     <string name="unable_to_start_tor">Ha estat impossible iniciar Tor:</string>
     <string name="kindness_mode_is_running">El mode altruista està activat</string>
@@ -199,8 +199,8 @@
     <string name="custom_bridges_subtitle">Demaneu en les vostres xarxes i organitzacions de confiança si algú hostatja un pont. Si no, una amistat us pot aconseguir ponts.</string>
     <string name="custom_bridges_description">Enganxeu a sota les adreces dels ponts que rebeu. O escanegeu el codi QR per a afegir-les. Les amistats us poden aconseguir ponts a %1$s.</string>
     <string name="camo_samsung_instructions">Al vostre dispositiu Samsung Galaxy, les notificacions de l\'Orbot només canviaran d\'icona si obriu la Configuració -&gt; Notificacions -&gt; Configuració avançada i desactiveu «Mostra la icona de l\'aplicació a les notificacions». Feu clic aquí per a obrir la configuració de notificacions.</string>
-    <string name="request_notification_permission">Activeu les notificacions per a l\'Orbot</string>
-    <string name="request_notification_permission_msg">Si no activeu les notificacions, l\'Orbot no pot actuar com a una VPN Tor o utilitzar el mode altruista.\n\nEn activar-les, només mostrarem una única notificació en iniciar l\'Orbot.</string>
+    <string name="request_notification_permission">Activeu les notificacions per a l\'NeblixVPN</string>
+    <string name="request_notification_permission_msg">Si no activeu les notificacions, l\'NeblixVPN no pot actuar com a una VPN Tor o utilitzar el mode altruista.\n\nEn activar-les, només mostrarem una única notificació en iniciar l\'NeblixVPN.</string>
     <string name="open_settings">Obre la configuració</string>
     <string name="device_lock_unsupported">El dispositiu no és compatible amb l\'autenticació de l\'Orbot</string>
     <string name="device_lock_security_update_needed">Cal que baixeu les actualitzacions de seguretat de l\'Android al dispositiu per a poder utilitzar l\'autenticació de l\'Orbot</string>
@@ -209,11 +209,11 @@
     <string name="built_in_bridges_obfs4_subtitle">Emmascara el vostre tràfic. Evita alguns blocatges del Tor. Bo si sou a una Wi-Fi pública, però en un país on el Tor no és blocat.</string>
     <string name="run_smart_connect_">Executa l\'Smart Connect per a trobar el millor camí</string>
     <string name="scan_qr_code">Escaneja el codi QR</string>
-    <string name="orbot_vpn">VPN de l\'Orbot</string>
-    <string name="open_orbot_to_connect_to_tor">Obriu l\'Orbot per a connectar amb Tor</string>
-    <string name="status_shutting_down">L\'Orbot s\'està aturant</string>
+    <string name="orbot_vpn">VPN de l\'NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Obriu l\'NeblixVPN per a connectar amb Tor</string>
+    <string name="status_shutting_down">L\'NeblixVPN s\'està aturant</string>
     <string name="connect_to_tor">Connecta a Tor</string>
-    <string name="orbot_config_invalid">La configuració de l\'Orbot no és vàlida</string>
+    <string name="orbot_config_invalid">La configuració de l\'NeblixVPN no és vàlida</string>
     <string name="kibibyte_per_second">KiB/s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s El mode altruista ha ajudat algú a circumval·lar la censura %2$s</string>
@@ -260,10 +260,10 @@
     <string name="country_clear">Elimina el país</string>
     <string name="limit_dns_tunnel_use">Limita l\'ús del túnel DNS</string>
     <string name="dns_tunnel_usage_description">Els túnels DNS prioritzen l\'accés sobre la velocitat i podrien semblar més lents. Recomanem activar-los només per a aplicacions essencials. No es recomana per a tramesa de vídeo.</string>
-    <string name="unable_to_start_orbot_vpn_title">No s\'ha pogut iniciar la VPN de l\'Orbot</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Hi ha un perfil VPN personalitzat configurat per a ser una VPN «sempre activa». Desactiveu-lo abans d\'iniciar l\'Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">L\'aplicació %1$s s\'ha configurat per a ser una VPN «sempre activa». Desactiveu-la abans d\'iniciar l\'Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">El permís de la VPN s\'ha denegat, o altra aplicació VPN té activada la funció «sempre activa». Ho podeu descartar i reconnectar si heu tancat el diàleg de sol·licitud de permisos de VPN anterior per error. Els usuaris més tècnics poden fer servir una altra aplicació VPN i utilitzar el Tor com a servidor SOCKS activant el mode Power User de l\'Orbot.</string>
+    <string name="unable_to_start_orbot_vpn_title">No s\'ha pogut iniciar la VPN de l\'NeblixVPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Hi ha un perfil VPN personalitzat configurat per a ser una VPN «sempre activa». Desactiveu-lo abans d\'iniciar l\'NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">L\'aplicació %1$s s\'ha configurat per a ser una VPN «sempre activa». Desactiveu-la abans d\'iniciar l\'NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">El permís de la VPN s\'ha denegat, o altra aplicació VPN té activada la funció «sempre activa». Ho podeu descartar i reconnectar si heu tancat el diàleg de sol·licitud de permisos de VPN anterior per error. Els usuaris més tècnics poden fer servir una altra aplicació VPN i utilitzar el Tor com a servidor SOCKS activant el mode Power User de l\'NeblixVPN.</string>
     <string name="open_vpn_settings">Obre la configuració VPN d\'Android</string>
     <string name="pref_proxy_no_proxy">Cap servidor</string>
     <string name="pref_proxy_ss_title">URL de la configuració del ShadowSocks</string>

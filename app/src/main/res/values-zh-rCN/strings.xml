@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot 是让其他应用更安全地使用互联网的免费代理应用。Orbot 使用 Tor 加密互联网流量，然后通过世界各地一系列计算机跳转来隐藏流量。Tor 是自由软件和开放网络，可帮您抵御称为流量分析的网络监控，网络监控威胁到个人自由和隐私、机密商业活动和关系以及政府安全。</string>
+    <string name="app_description">NeblixVPN 是让其他应用更安全地使用互联网的免费代理应用。NeblixVPN 使用 Tor 加密互联网流量，然后通过世界各地一系列计算机跳转来隐藏流量。Tor 是自由软件和开放网络，可帮您抵御称为流量分析的网络监控，网络监控威胁到个人自由和隐私、机密商业活动和关系以及政府安全。</string>
     <string name="menu_settings">Orbot 设置</string>
     <string name="menu_log">日志</string>
     <string name="menu_about">关于</string>
@@ -195,10 +195,10 @@
     <string name="run_smart_connect_">运行智能连接以查找最佳方式</string>
     <string name="camo_samsung_instructions">在您的 Samsung Galaxy 设备上，Orbot 的通知只能通过打开“设置”-&gt;“通知”-&gt;“高级设置”并禁用“在通知中显示应用图标”来切换图标。点击此处打开“通知设置”。</string>
     <string name="open_settings">打开设置</string>
-    <string name="status_starting_up">Orbot 正在启动…</string>
+    <string name="status_starting_up">NeblixVPN 正在启动…</string>
     <string name="status_activated">已连接到 Tor 网络</string>
-    <string name="status_disabled">Orbot 已停用</string>
-    <string name="status_shutting_down">Orbot 正在关闭</string>
+    <string name="status_disabled">NeblixVPN 已停用</string>
+    <string name="status_shutting_down">NeblixVPN 正在关闭</string>
     <string name="couldn_t_start_tor_process_">无法启动 Tor 进程：</string>
     <string name="unable_to_start_tor">无法启动 Tor：</string>
     <string name="mebibyte_per_second">MiB/s</string>
@@ -210,12 +210,12 @@
     <string name="kindness_mode_disabled_internet">连接到互联网以帮助他人规避审查</string>
     <string name="kindness_mode_disabled_wifi">连接到 Wi-Fi 以帮助他人规避审查</string>
     <string name="kindness_mode_disabled_power">连接您的设备电源以帮助他人规避审查</string>
-    <string name="request_notification_permission">请为 Orbot 启用通知</string>
-    <string name="request_notification_permission_msg">如果不启用通知，Orbot 将无法作为 Tor VPN 运行或使用善举模式。\n\n启用后，Orbot 仅在运行时显示一条通知。</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">打开 Orbot 以连接到 Tor</string>
+    <string name="request_notification_permission">请为 NeblixVPN 启用通知</string>
+    <string name="request_notification_permission_msg">如果不启用通知，NeblixVPN 将无法作为 Tor VPN 运行或使用善举模式。\n\n启用后，NeblixVPN 仅在运行时显示一条通知。</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">打开 NeblixVPN 以连接到 Tor</string>
     <string name="connect_to_tor">连接到 Tor</string>
-    <string name="orbot_config_invalid">Orbot 配置无效</string>
+    <string name="orbot_config_invalid">NeblixVPN 配置无效</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s 善举模式帮助某人规避审查 %2$s</string>
     <string name="log_notice_unable_to_update_onions">无法上传洋葱名称</string>
     <string name="log_notice_updating_torrc">正在更新 torrc 自定义配置…</string>
@@ -259,10 +259,10 @@
     <string name="added_bridges_from_qr">从二维码添加 %1$d 个网桥</string>
     <string name="invalid_bridge_qr_code">网桥二维码无效</string>
     <string name="you_already_have_these_bridges">您已添加此二维码中的网桥</string>
-    <string name="unable_to_start_orbot_vpn_title">无法启动 Orbot VPN</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">存在一个自定义 VPN 配置文件配置为“始终开启的 VPN”。请在启动 Orbot 之前将其禁用。</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">应用 %1$s 配置为“始终开启的 VPN”。请在启动 Orbot 之前将其禁用。</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN 权限被拒绝或其他 VPN 应用启用了“始终开启的 VPN”功能。如果您误退出了之前的 VPN 请求对话框，您可以忽略此操作并重新连接。技术用户可以使用其他 VPN 应用，并通过启用 Orbot 的高级用户模式将 Tor 作为 SOCKS 代理使用。</string>
+    <string name="unable_to_start_orbot_vpn_title">无法启动 NeblixVPN VPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">存在一个自定义 VPN 配置文件配置为“始终开启的 VPN”。请在启动 NeblixVPN 之前将其禁用。</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">应用 %1$s 配置为“始终开启的 VPN”。请在启动 NeblixVPN 之前将其禁用。</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN 权限被拒绝或其他 VPN 应用启用了“始终开启的 VPN”功能。如果您误退出了之前的 VPN 请求对话框，您可以忽略此操作并重新连接。技术用户可以使用其他 VPN 应用，并通过启用 NeblixVPN 的高级用户模式将 Tor 作为 SOCKS 代理使用。</string>
     <string name="open_vpn_settings">打开 Android VPN 设置</string>
     <string name="country_clear">移除国家/地区</string>
     <string name="battery_optimization_title">禁用电池优化</string>

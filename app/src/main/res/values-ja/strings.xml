@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot は、より安全にインターネットを使用するために他のアプリを強化する無料のプロキシーアプリです。Orbot は Tor を使ってインターネットトラフィックを暗号化し、世界中のコンピュータを経由することでトラフィックを隠します。Tor はフリーソフトウェアであり、個人の自由やプライバシーを侵害し、機密のビジネス活動や人間関係のトラフィック解析を行う国家安全保障という名目のネットワーク監視から身を守るためのオープンネットワークです。</string>
+    <string name="app_description">NeblixVPN は、より安全にインターネットを使用するために他のアプリを強化する無料のプロキシーアプリです。NeblixVPN は Tor を使ってインターネットトラフィックを暗号化し、世界中のコンピュータを経由することでトラフィックを隠します。Tor はフリーソフトウェアであり、個人の自由やプライバシーを侵害し、機密のビジネス活動や人間関係のトラフィック解析を行う国家安全保障という名目のネットワーク監視から身を守るためのオープンネットワークです。</string>
     <string name="menu_settings">Orbot の設定</string>
     <string name="menu_log">履歴</string>
     <string name="menu_about">概要</string>
@@ -193,10 +193,10 @@
     <string name="run_smart_connect_">Smart Connect を実行して最適な方法を見つける</string>
     <string name="scan_qr_code">QR コードをスキャン</string>
     <string name="enter_bridge_address">ブリッジアドレスを入力する</string>
-    <string name="status_starting_up">Orbot が起動中です…</string>
+    <string name="status_starting_up">NeblixVPN が起動中です…</string>
     <string name="status_activated">Tor ネットワークに接続済み</string>
-    <string name="status_disabled">Orbot は無効化されています</string>
-    <string name="status_shutting_down">Orbot をシャットダウンしています</string>
+    <string name="status_disabled">NeblixVPN は無効化されています</string>
+    <string name="status_shutting_down">NeblixVPN をシャットダウンしています</string>
     <string name="couldn_t_start_tor_process_">Torプロセスの起動に失敗:</string>
     <string name="unable_to_start_tor">Tor を実行できません:</string>
     <string name="kindness_mode_is_running">Kindness Mode が有効です</string>
@@ -207,13 +207,13 @@
     <string name="kindness_mode_disabled_wifi">Wi-Fi に接続して、人々が検閲を回避するのをサポートしましょう</string>
     <string name="kindness_mode_disabled_power">デバイスを電源に接続して、人々が検閲を回避するのをサポートしましょう</string>
     <string name="camo_samsung_instructions">お使いの Samsung Galaxy 端末では、Orbot の通知アイコンを変更するには、設定 -&gt; 通知 -&gt; 詳細設定 を開き、「通知にアプリアイコンを表示」を無効にします。通知設定を開くにはここをクリックしてください。</string>
-    <string name="request_notification_permission">Orbot の通知を有効にしてください</string>
-    <string name="request_notification_permission_msg">通知を有効にしない場合、Orbot は Tor VPN として機能せず、Kindness Mode も使用できません。\n\n有効にすると、Orbot が実行中である場合にのみ通知を 1 回表示します。</string>
+    <string name="request_notification_permission">NeblixVPN の通知を有効にしてください</string>
+    <string name="request_notification_permission_msg">通知を有効にしない場合、NeblixVPN は Tor VPN として機能せず、Kindness Mode も使用できません。\n\n有効にすると、NeblixVPN が実行中である場合にのみ通知を 1 回表示します。</string>
     <string name="open_settings">設定を開く</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Orbot を開いて Tor に接続します</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">NeblixVPN を開いて Tor に接続します</string>
     <string name="connect_to_tor">Tor に接続する</string>
-    <string name="orbot_config_invalid">Orbot 設定が無効です</string>
+    <string name="orbot_config_invalid">NeblixVPN 設定が無効です</string>
     <string name="kibibyte_per_second">KiB/秒</string>
     <string name="mebibyte_per_second">MiB/秒</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Kindness Mode が他のユーザーの検閲回避を支援しました %2$s</string>
@@ -259,10 +259,10 @@
     <string name="added_bridges_from_qr">QR コードから %1$d 個のブリッジを追加しています</string>
     <string name="invalid_bridge_qr_code">無効なブリッジ QR コードです</string>
     <string name="you_already_have_these_bridges">この QR コードのブリッジは既に追加されています</string>
-    <string name="unable_to_start_orbot_vpn_title">Orbot VPN を開始できません</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">「常時接続」VPN として設定されたカスタム VPN プロファイルがあります。Orbot を起動する前に無効にしてください。</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">アプリ %1$s は「常時接続」VPN として設定されています。Orbot を起動する前に無効にしてください。</string>
-    <string name="unable_to_start_unknown_reason_error_msg">VPN の権限が拒否されたか、別の VPN アプリで「常時接続 VPN」機能が有効になっています。誤って前の VPN リクエストダイアログを閉じた場合は、これを閉じて再接続できます。技術に詳しいユーザーは、別の VPN アプリを使用し、Orbot のパワーユーザーモードを有効にして Tor を SOCKS プロキシーとして利用できます。</string>
+    <string name="unable_to_start_orbot_vpn_title">NeblixVPN VPN を開始できません</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">「常時接続」VPN として設定されたカスタム VPN プロファイルがあります。NeblixVPN を起動する前に無効にしてください。</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">アプリ %1$s は「常時接続」VPN として設定されています。NeblixVPN を起動する前に無効にしてください。</string>
+    <string name="unable_to_start_unknown_reason_error_msg">VPN の権限が拒否されたか、別の VPN アプリで「常時接続 VPN」機能が有効になっています。誤って前の VPN リクエストダイアログを閉じた場合は、これを閉じて再接続できます。技術に詳しいユーザーは、別の VPN アプリを使用し、NeblixVPN のパワーユーザーモードを有効にして Tor を SOCKS プロキシーとして利用できます。</string>
     <string name="open_vpn_settings">Android の VPN 設定を開く</string>
     <string name="country_clear">国を削除</string>
     <string name="battery_optimization_title">バッテリーの最適化を無効にする</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot er frjálst og ókeypis milliþjónsforrit (proxy) sem gerir öðrum forritum kleift að nota veraldarvefinn á öruggari hátt. Orbot notar Tor til að dulkóða umferð þína á netinu og felur hana svo með að hoppa í gegnum fjölda tölva um allan heim. Tor er frjáls hugbúnaður og opið net sem aðstoðar þig við að verjast eftirliti á netinu sem vinnur gegn frelsi einkalífsins og friðhelgi; vinnur gegn viðkvæmum viðskiptamálum og samböndum og þeirri tegund ríkisöryggis sem þekkt er sem umferðargreining.</string>
+    <string name="app_description">NeblixVPN er frjálst og ókeypis milliþjónsforrit (proxy) sem gerir öðrum forritum kleift að nota veraldarvefinn á öruggari hátt. NeblixVPN notar Tor til að dulkóða umferð þína á netinu og felur hana svo með að hoppa í gegnum fjölda tölva um allan heim. Tor er frjáls hugbúnaður og opið net sem aðstoðar þig við að verjast eftirliti á netinu sem vinnur gegn frelsi einkalífsins og friðhelgi; vinnur gegn viðkvæmum viðskiptamálum og samböndum og þeirri tegund ríkisöryggis sem þekkt er sem umferðargreining.</string>
     <string name="menu_settings">Stillingar Orbot</string>
     <string name="menu_log">Atvikaskráning</string>
     <string name="menu_about">Um hugbúnaðinn</string>
@@ -171,9 +171,9 @@
     <string name="app_icon_chooser_label_tetras">Tetras</string>
     <string name="app_icon_chooser_label_birdie">Birdie</string>
     <string name="app_icon_chooser_label_fit_grit">FitGrit</string>
-    <string name="status_starting_up">Orbot er að ræsa…</string>
+    <string name="status_starting_up">NeblixVPN er að ræsa…</string>
     <string name="status_activated">Tengdur við Tor netið</string>
-    <string name="status_disabled">Orbot er slökkt</string>
+    <string name="status_disabled">NeblixVPN er slökkt</string>
     <string name="couldn_t_start_tor_process_">Gat ekki kveikt á Tor þráð:</string>
     <string name="unable_to_start_tor">Get ekki kveikt á Tor:</string>
     <string name="mebibyte_per_second">MiB/sek</string>
@@ -191,11 +191,11 @@
     <string name="invalid_bridge_format">Ógilt snið brúar</string>
     <string name="scan_qr_code">Skanna QR-kóða</string>
     <string name="invalid_bridge_qr_code">Ógildur QR-kóði brúar</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">Opna Orbot til að tengjast Tor</string>
-    <string name="status_shutting_down">Orbot er að slökkva á sér</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">Opna NeblixVPN til að tengjast Tor</string>
+    <string name="status_shutting_down">NeblixVPN er að slökkva á sér</string>
     <string name="connect_to_tor">Tengjast við Tor</string>
-    <string name="orbot_config_invalid">Grunnstilling Orbot er ógild</string>
+    <string name="orbot_config_invalid">Grunnstilling NeblixVPN er ógild</string>
     <string name="snowflake_proxy_client_connected_msg">%1$s Umhyggjuhamur hjálpaði einhverjum að komast framhjá ritskoðun %2$s</string>
     <string name="search_for_apps">Leita að forritum</string>
     <string name="apps_updated_msg">Uppfærði forrit</string>
@@ -212,7 +212,7 @@
     <string name="bridge_dnstt">DNS-göng</string>
     <string name="my_country_optional">Landið mitt (valfrjálst)</string>
     <string name="limit_dns_tunnel_use">Takmarka notkun á DNS-göngum</string>
-    <string name="unable_to_start_orbot_vpn_title">Tekst ekki að ræsa Orbot VPN</string>
+    <string name="unable_to_start_orbot_vpn_title">Tekst ekki að ræsa NeblixVPN VPN</string>
     <string name="open_vpn_settings">Opna VPN-stillingar Android</string>
     <string name="bridge_snowflake_sqs">Tengjast í gegnum aðra Tor-notendur með Snowflake (aðferð 3 - SQS)</string>
     <string name="bridges_via_telegram">Brýr frá Tor (obfs4) með Telegram</string>
@@ -222,8 +222,8 @@
     <string name="custom_bridges_subtitle">Spurðu fólk í þeim hópum sem þú treystir hvort einhver þeirra sé að hýsa brú. Ef ekki, þá gæti einhver vinur náð í brú fyrir þig.</string>
     <string name="app_icon_dialog_title" formatted="true">Skipta yfir í %1$s</string>
     <string name="app_icon_dialog_msg" formatted="true">Sé skipt yfir í %1$s mun forritið endurræsast</string>
-    <string name="request_notification_permission">Endilega virkjaðu tilkynningar fyrir Orbot</string>
-    <string name="request_notification_permission_msg">Sé ekki kveikt á tilkynningum getur Orbot ekki virkað sem Tor VPN eða notað umhyggjuham.\n\nÞegar þær eru virkjaðar birtum við aðeins eina tilkynningu þegar Orbot er í gangi.</string>
+    <string name="request_notification_permission">Endilega virkjaðu tilkynningar fyrir NeblixVPN</string>
+    <string name="request_notification_permission_msg">Sé ekki kveikt á tilkynningum getur NeblixVPN ekki virkað sem Tor VPN eða notað umhyggjuham.\n\nÞegar þær eru virkjaðar birtum við aðeins eina tilkynningu þegar NeblixVPN er í gangi.</string>
     <string name="error_no_password_set">Þú þarft að setja lykilorð fyrir Android-tækið þitt til að geta notað sljálæsingareiginleikana</string>
     <string name="device_lock_unsupported">Orbot-auðkenning er ekki studd á tækinu þínu</string>
     <string name="error_asking_tor_for_bridges">Villa við að spyrja Tor hvernig eigi að tengjast</string>
@@ -258,10 +258,10 @@
     <string name="status_onehop_create">Opna þjónaskrá Tor-netkerfis</string>
     <string name="status_enough_dirinfo">Þjónaskrá Tor-netkerfis hlaðið inn</string>
     <string name="dns_tunnel_usage_description">DNS-göng setja aðgang í forgang fram yfir hraða og gætu því sýnst hægvirk. Við mælum einungis með að virkja þau fyrir mjög mikilvæg forrit. Myndstreymi er ekki ráðlagt.</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Það er sérsniðið VPN-snið sem er stillt til að vera \"Alltaf-á\" VPN. Gerðu það óvirkt áður en þú ræsir Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Forritið %1$s er stillt til að vera \"Alltaf-á\" VPN. Gerðu það óvirkt áður en þú ræsir Orbot.</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Það er sérsniðið VPN-snið sem er stillt til að vera \"Alltaf-á\" VPN. Gerðu það óvirkt áður en þú ræsir NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Forritið %1$s er stillt til að vera \"Alltaf-á\" VPN. Gerðu það óvirkt áður en þú ræsir NeblixVPN.</string>
     <string name="bridges_via_telegram_subtitle">Líklegt til að halda tengingu þótt Tor verði fyrir alvarlegum hindrunum. Þegar þessi aðferð er notuð verður Tor-bottinn ræstur á Telegram-rásinni. Ýttu á \'Ræsa\' eða skrifaðu \'%1$s\' í spjallinu til að ná í brúavistföng.</string>
     <string name="camo_samsung_instructions">Á Samsung Galaxy tækjum, munu tilkynningar frá Orbot aðeins skipta um tákn ef farið er í Stillingar -&gt; Tilkynningar -&gt; Ítarlegar stillingar og gera óvirkt \"Birta tákn forrits í tilkynningum\". Smelltu hér til að opna stillingar á tilkynningum.</string>
     <string name="power_user_mode_permission_msg">Leyfðu Orbot að stilla áminningar og vekjara til að geta notað ham fyrir vana notendur. Það mun samt í raun ekki stilla neina vekjara á tækinu. Þessi heimild er nauðsynleg svo kerfið haldi OrbotService í gangi þegar Orbot er ekki notað sem kerfislægt VPN.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">Heimild til að nota VPN var hafnað eða að annað VPN-forrit er með \"Alltaf-á VPN\" virkt. Þú getur hunsað þetta og endurtengst ef þú fórst óvart út úr fyrri glugga með VPN-beiðni. Tæknisinnaðir notendur geta notað annað VPN-forrit og nýtt sér Tor sem SOCKS-milliþjón með því að virkja ham fyrir vana notendur í Orbot.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">Heimild til að nota VPN var hafnað eða að annað VPN-forrit er með \"Alltaf-á VPN\" virkt. Þú getur hunsað þetta og endurtengst ef þú fórst óvart út úr fyrri glugga með VPN-beiðni. Tæknisinnaðir notendur geta notað annað VPN-forrit og nýtt sér Tor sem SOCKS-milliþjón með því að virkja ham fyrir vana notendur í NeblixVPN.</string>
 </resources>

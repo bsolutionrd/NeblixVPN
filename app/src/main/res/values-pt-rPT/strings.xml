@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot é uma app de proxy livre que capacita outras aplicações a usar a internet com mais segurança. O Orbot usa o Tor para criptografar o seu tráfego na internet e então o esconde \"saltando\" entre uma série de computadores ao redor do mundo. Tor é um software livre e de rede aberta que ajuda a se defender de certas formas de vigilância que ameaçam privacidade e liberdade pessoais, atividades e relações comerciais confidenciais e segurança estatal conhecida como análise de tráfego.</string>
+    <string name="app_description">NeblixVPN é uma app de proxy livre que capacita outras aplicações a usar a internet com mais segurança. O NeblixVPN usa o Tor para criptografar o seu tráfego na internet e então o esconde \"saltando\" entre uma série de computadores ao redor do mundo. Tor é um software livre e de rede aberta que ajuda a se defender de certas formas de vigilância que ameaçam privacidade e liberdade pessoais, atividades e relações comerciais confidenciais e segurança estatal conhecida como análise de tráfego.</string>
     <string name="menu_settings">Definições do Orbot</string>
     <string name="menu_log">Registo</string>
     <string name="menu_about">Sobre</string>
@@ -180,9 +180,9 @@
     <string name="unlock_app_msg" formatted="true">É necessária a palavra-passe do seu dispositivo para desbloquear o dispositivo %s</string>
     <string name="mebibyte_per_second">MiB/s</string>
     <string name="kibibyte_per_second">KiB/s</string>
-    <string name="status_starting_up">Orbot está iniciando…</string>
+    <string name="status_starting_up">NeblixVPN está iniciando…</string>
     <string name="status_activated">Conectado à rede Tor</string>
-    <string name="status_disabled">Orbot está desativado</string>
+    <string name="status_disabled">NeblixVPN está desativado</string>
     <string name="status_shutting_down">TorService está desligando</string>
     <string name="couldn_t_start_tor_process_">Não foi possível iniciar o processo Tor: </string>
     <string name="unable_to_start_tor">Habilitar iniciar o Tor:</string>

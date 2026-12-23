@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot 是一款免費的網絡代理應用程式，用來保護其他應用程式的上網安全。Orbot 使用 Tor 在全球一系列的電腦間跳躍，達到加密並隱藏網路流量。Tor 是個自由軟體也是個開放網路，能幫您抵禦流量分析這種網路監控模式，它威脅到個人的自由與隱私、商業機密活動與商務關係、甚至威脅國家安全。</string>
+    <string name="app_description">NeblixVPN 是一款免費的網絡代理應用程式，用來保護其他應用程式的上網安全。NeblixVPN 使用 Tor 在全球一系列的電腦間跳躍，達到加密並隱藏網路流量。Tor 是個自由軟體也是個開放網路，能幫您抵禦流量分析這種網路監控模式，它威脅到個人的自由與隱私、商業機密活動與商務關係、甚至威脅國家安全。</string>
     <string name="menu_settings">Orbot 設定</string>
     <string name="menu_log">記錄檔</string>
     <string name="menu_about">關於</string>
@@ -162,12 +162,12 @@
     <string name="no_internet_title">連接到網絡</string>
     <string name="pref_detect_root_summary">如果此裝置上啟用了 root 權限，則啟動時發出警告</string>
     <string name="pref_detect_root_title">Root 檢測</string>
-    <string name="status_starting_up">Orbot 正在啟動中…</string>
+    <string name="status_starting_up">NeblixVPN 正在啟動中…</string>
     <string name="status_activated">已連線至 Tor 網路</string>
-    <string name="status_disabled">Orbot 已停用</string>
+    <string name="status_disabled">NeblixVPN 已停用</string>
     <string name="status_shutting_down">Tor服務 正在關閉</string>
     <string name="set_transport">設定傳輸方式</string>
-    <string name="open_orbot_to_connect_to_tor">打開 Orbot 以連線到 Tor</string>
+    <string name="open_orbot_to_connect_to_tor">打開 NeblixVPN 以連線到 Tor</string>
     <string name="bridges_via_telegram">透過 Telegram 取得 obfs4 橋接器</string>
     <string name="bridges_via_email">透過電子郵件取得 obfs4 橋接器</string>
     <string name="kindness_mode_active_message" formatted="true">您已幫助 %1$d 人繞過審查</string>
@@ -225,7 +225,7 @@
     <string name="camo_samsung_instructions">在您的 Samsung Galaxy 裝置上，若要讓 Orbot 的通知圖示發生變化，請開啟「設定」→「通知」→「進階設定」，並關閉「在通知中顯示應用程式圖示」選項。點擊此處以開啟「通知設定」。</string>
     <string name="power_user_mode_permission">進階使用者模式需具備鬧鐘與提醒權限</string>
     <string name="power_user_mode_permission_msg">請允許 Orbot 設定鬧鐘和提醒，以便使用進階使用者模式。這並不會實際在您的裝置上設定任何鬧鐘。此權限是為了讓系統在 Orbot 未作為全系統 VPN 使用時，仍能維持 Orbot 服務持續運行。</string>
-    <string name="request_notification_permission">請為 Orbot 啟用通知</string>
+    <string name="request_notification_permission">請為 NeblixVPN 啟用通知</string>
     <string name="open_settings">開啟設定</string>
     <string name="error_no_password_set">您需要為您的 Android 裝置設定密碼，才能使用鎖定畫面功能</string>
     <string name="device_lock_unsupported">您的裝置不支援 Orbot 驗證功能</string>
@@ -240,9 +240,9 @@
     <string name="added_bridges_from_qr">從 QR Code 新增 %1$d 個網路橋接器</string>
     <string name="invalid_bridge_qr_code">網路橋接器 QR Code 無效</string>
     <string name="you_already_have_these_bridges">您已經在這個 QR Code 中新增了網路橋接器</string>
-    <string name="orbot_vpn">Orbot VPN</string>
+    <string name="orbot_vpn">NeblixVPN</string>
     <string name="connect_to_tor">連線至 Tor</string>
-    <string name="orbot_config_invalid">Orbot 設定無效</string>
+    <string name="orbot_config_invalid">NeblixVPN 設定無效</string>
     <string name="couldn_t_start_tor_process_">無法啟動 Tor 進程：</string>
     <string name="unable_to_start_tor">無法啟動 Tor：</string>
     <string name="kibibyte_per_second">KiB/s</string>

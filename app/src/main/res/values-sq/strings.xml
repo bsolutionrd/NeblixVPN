@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot është një aplikacion i lirë ndërmjetësish që i bën aplikacionet e tjera ta përdorin internetin në mënyrë më të siguruar. Orbot-i përdor Tor-in për të fshehtëzuar trafikun tuaj Internet dhe mandej e fsheh duke e kaluar përmes një vargu kompjuterash nëpër botë. Tor-i është <em>software</em> i lirë dhe një rrjet i hapët që ju ndihmon të mbroheni nga një formë survejimi rrjetesh e cila kërcënon lirinë dhe privatësinë personale, veprimtarinë dhe marrëdhëniet rezervat në biznesi dhe sigurinë shtetërore, e njohur si analizim trafiku.</string>
+    <string name="app_description">NeblixVPN është një aplikacion i lirë ndërmjetësish që i bën aplikacionet e tjera ta përdorin internetin në mënyrë më të siguruar. NeblixVPN-i përdor Tor-in për të fshehtëzuar trafikun tuaj Internet dhe mandej e fsheh duke e kaluar përmes një vargu kompjuterash nëpër botë. Tor-i është <em>software</em> i lirë dhe një rrjet i hapët që ju ndihmon të mbroheni nga një formë survejimi rrjetesh e cila kërcënon lirinë dhe privatësinë personale, veprimtarinë dhe marrëdhëniet rezervat në biznesi dhe sigurinë shtetërore, e njohur si analizim trafiku.</string>
     <string name="menu_settings">Rregullime Orbot-i</string>
     <string name="menu_about">Mbi</string>
     <string name="menu_exit">Dalje</string>
@@ -191,8 +191,8 @@
     <string name="camo_samsung_instructions">Në pajisjen tuaj Samsung Galaxy, njoftimet e Orbot-it do të ndërrojnë ikona vetëm nëse hapni Rregullime -&gt; Njoftime -&gt; Rregullime të Mëtejshme dhe duke çaktivizuar “Shfaq ikonë aplikacioni në njoftime”. Klikoni këtu që të hapni Rregullime Njoftimesh.</string>
     <string name="power_user_mode_permission">Për Mënyrën “Përdorues i Thelluar” Lypsen Leje Alarmesh &amp; Kujtuesish</string>
     <string name="power_user_mode_permission_msg">Ju lutemi, lejojeni Orbot-in të caktojë alarme dhe kujtues, që të mund të përdorë mënyrën “përdorues i thelluar”. Kjo s’do të caktojë faktikisht ndonjë alarm në pajisjen tuaj. Kjo leje duhet që të bëhet sistemi të mbajë në punë OrbotService, kur Orbot-i nuk është duke u përdorur si një VPN për krejt sistemin.</string>
-    <string name="request_notification_permission">Ju lutemi, aktivizoni njoftime për Orbot</string>
-    <string name="request_notification_permission_msg">Pa lejuar njoftimet, Orbot-i s’mund të veprojë si një VPN Tor, apo të përdorë Mënyrën “Kindness”.\n\nKur lejohen, shfaqim vetëm një njoftim, kur Orbot-i xhiron.</string>
+    <string name="request_notification_permission">Ju lutemi, aktivizoni njoftime për NeblixVPN</string>
+    <string name="request_notification_permission_msg">Pa lejuar njoftimet, NeblixVPN-i s’mund të veprojë si një VPN Tor, apo të përdorë Mënyrën “Kindness”.\n\nKur lejohen, shfaqim vetëm një njoftim, kur NeblixVPN-i xhiron.</string>
     <string name="open_settings">Hapni Rregullimet</string>
     <string name="error_no_password_set">Që të mund të përdorni veçorinë “Kyçe Ekranin”, lypset të caktoni një fjalëkalim për pajisjen tuaj Android</string>
     <string name="device_lock_unsupported">Mirëfilltësimi Orbot s’mbulohet në pajisjen tuaj</string>
@@ -205,14 +205,14 @@
     <string name="unlock_app_msg" formatted="true">Që të mund të përdorni %s, ju lutemi, shkyçni pajisjen tuaj</string>
     <string name="run_smart_connect_">Që të gjeni rrugën më të mirë, xhironi Smart Connect</string>
     <string name="scan_qr_code">Skanoni Kodin QR</string>
-    <string name="orbot_vpn">VPN Orbot</string>
-    <string name="status_starting_up">Orbot-i po Niset…</string>
+    <string name="orbot_vpn">VPN NeblixVPN</string>
+    <string name="status_starting_up">NeblixVPN-i po Niset…</string>
     <string name="status_activated">I lidhur te Rrjeti Tor</string>
-    <string name="status_disabled">Orbot-i është i Çaktivizuar</string>
-    <string name="open_orbot_to_connect_to_tor">Që të lidheni te Tor-i, hapni Orbot-in</string>
-    <string name="status_shutting_down">Orbot-i Po Fiket</string>
+    <string name="status_disabled">NeblixVPN-i është i Çaktivizuar</string>
+    <string name="open_orbot_to_connect_to_tor">Që të lidheni te Tor-i, hapni NeblixVPN-in</string>
+    <string name="status_shutting_down">NeblixVPN-i Po Fiket</string>
     <string name="connect_to_tor">Lidhu me Tor-in</string>
-    <string name="orbot_config_invalid">Formësim i Pavlefshëm Orbot-i</string>
+    <string name="orbot_config_invalid">Formësim i Pavlefshëm NeblixVPN-i</string>
     <string name="couldn_t_start_tor_process_">S’u nis dot procesi Tor:</string>
     <string name="unable_to_start_tor">S’arrihet të niset Tor-i:</string>
     <string name="kibibyte_per_second">KiB/s</string>
@@ -263,10 +263,10 @@
     <string name="limit_dns_tunnel_use">Kufizo Përdorim Tuneli DNS</string>
     <string name="menu_kindness">I sjellshëm</string>
     <string name="dns_tunnel_usage_description">Tunelet DNS i japin përparësi aftësisë së shpejtësisë, në vend se shpejtësisë dhe mund të duken të ngadaltë. Rekomandojmë aktivizimin e tyre vetëm për aplikacione thelbësorë. Transmetimi i videove nuk rekomandohet.</string>
-    <string name="unable_to_start_orbot_vpn_title">S’arrihet të vihet në punë VPN-ja Orbot</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">Ka një Profil VPN Vetjake të formësuar të jetë një VPN “Përherë aktive”. Ju lutemi, çaktivizojeni, para se të nisni Orbot-in.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">Aplikacioni %1$s është formësuar të jetë një VPN “Përherë aktiv”. Ju lutemi, çaktivizojeni, para se të nisni Orbot-in.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">S’u dha leje për VPN, ose një tjetër aplikacion VPN ka të aktivizuar veçorinë “VPN përherë aktive”. Mund ta hidhni tej këtë sinjalizim dhe të rilidheni, nëse mbyllët gabimisht dialogun e mëparshëm Kërkesë për VPN. Përdoruesit e thelluar mund të përdorin një tjetër aplikacion VPN dhe të përdorin Tor-in si një Ndërmjetës SOCKS, duke aktivizuar Mënyrën “Përdorues i Thelluar” të Orbot-it.</string>
+    <string name="unable_to_start_orbot_vpn_title">S’arrihet të vihet në punë VPN-ja NeblixVPN</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">Ka një Profil VPN Vetjake të formësuar të jetë një VPN “Përherë aktive”. Ju lutemi, çaktivizojeni, para se të nisni NeblixVPN-in.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">Aplikacioni %1$s është formësuar të jetë një VPN “Përherë aktiv”. Ju lutemi, çaktivizojeni, para se të nisni NeblixVPN-in.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">S’u dha leje për VPN, ose një tjetër aplikacion VPN ka të aktivizuar veçorinë “VPN përherë aktive”. Mund ta hidhni tej këtë sinjalizim dhe të rilidheni, nëse mbyllët gabimisht dialogun e mëparshëm Kërkesë për VPN. Përdoruesit e thelluar mund të përdorin një tjetër aplikacion VPN dhe të përdorin Tor-in si një Ndërmjetës SOCKS, duke aktivizuar Mënyrën “Përdorues i Thelluar” të NeblixVPN-it.</string>
     <string name="open_vpn_settings">Hap Rregullime VPN-je Android</string>
     <string name="battery_optimization_title">Çaktivizo Optimizime Baterie</string>
     <string name="battery_optimization_pref_msg">Rregullim për disa përdorues që dyshojnë se pajisja e tyre po asgjëson para kohe Orbot-in teksa xhiron në prapaskenë.</string>

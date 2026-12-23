@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot ist eine kostenlose Proxy-App, die andere Apps in die Lage versetzt, das Internet sicherer zu nutzen. Orbot verwendet Tor, um deinen Datenverkehr im Internet zu verschlüsseln, und verbirgt ihn dann, indem er ihn durch eine Reihe von Computern auf der ganzen Welt hüpfen lässt. Tor ist freie Software und ein offenes Netzwerk, das dabei hilft, sich vor Formen der Netzüberwachung zu schützen, die persönliche Freiheiten und Privatsphäre, vertrauliche Geschäftsaktivitäten und -beziehungen bedrohen, sowie vor Maßnahmen der Staatssicherheit, die als Datenverkehrsanalyse bekannt sind.</string>
+    <string name="app_description">NeblixVPN ist eine kostenlose Proxy-App, die andere Apps in die Lage versetzt, das Internet sicherer zu nutzen. NeblixVPN verwendet Tor, um deinen Datenverkehr im Internet zu verschlüsseln, und verbirgt ihn dann, indem er ihn durch eine Reihe von Computern auf der ganzen Welt hüpfen lässt. Tor ist freie Software und ein offenes Netzwerk, das dabei hilft, sich vor Formen der Netzüberwachung zu schützen, die persönliche Freiheiten und Privatsphäre, vertrauliche Geschäftsaktivitäten und -beziehungen bedrohen, sowie vor Maßnahmen der Staatssicherheit, die als Datenverkehrsanalyse bekannt sind.</string>
     <string name="menu_settings">Orbot-Einstellungen</string>
     <string name="menu_log">Protokoll</string>
     <string name="menu_about">Über</string>
@@ -170,9 +170,9 @@
     <string name="pref_detect_root_summary">Beim Start warnen, wenn Root-Berechtigungen auf diesem Gerät aktiviert sind</string>
     <string name="pref_detect_root_title">Root-Erkennung</string>
     <string name="system_vpn_settings">Android-VPN-Einstellungen</string>
-    <string name="status_starting_up">Orbot startet …</string>
+    <string name="status_starting_up">NeblixVPN startet …</string>
     <string name="status_activated">Verbunden mit dem Tor-Netzwerk</string>
-    <string name="status_disabled">Orbot ist deaktiviert</string>
+    <string name="status_disabled">NeblixVPN ist deaktiviert</string>
     <string name="status_shutting_down">TorService wird heruntergefahren</string>
     <string name="couldn_t_start_tor_process_">Tor-Prozess konnte nicht gestartet werden:</string>
     <string name="unable_to_start_tor">Tor kann nicht gestartet werden:</string>
@@ -182,8 +182,8 @@
     <string name="status_loading_descriptors">Netzwerkserverinformationen werden geladen</string>
     <string name="kindness_mode_starting">Wird gestartet…</string>
     <string name="snowflake_sqs">Snowflake SQS</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="orbot_config_invalid">Orbot-Konfiguration ungültig</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="orbot_config_invalid">NeblixVPN-Konfiguration ungültig</string>
     <string name="apps_updated_msg">Apps aktualisiert</string>
     <string name="setting_unlock_with_biometrics_title">Biometrie verwenden (optional)</string>
     <string name="status_connected_control_port">Tor-Dienst wurde gestartet</string>

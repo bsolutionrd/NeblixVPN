@@ -9,7 +9,7 @@
     <!--TipsAndTricks screen-->
     <!--Transparent Proxy screen-->
     <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbot je bezplatná aplikácia proxy, ktorá umožňuje iným aplikáciám bezpečnejšie využívať internet. Orbot používa Tor na šifrovanie vášho internetového prenosu a potom ho skryje tým, že skáče po sérii počítačov po celom svete. Tor je slobodný softvér a otvorená sieť, ktorá vám pomáha brániť proti určitému druhu sieťového dohľadu, ktorý ohrozuje osobnú slobodu a súkromie, dôverné obchodné činnosti a vzťahy a štátnu bezpečnosť známu ako dopravná analýza.</string>
+    <string name="app_description">NeblixVPN je bezplatná aplikácia proxy, ktorá umožňuje iným aplikáciám bezpečnejšie využívať internet. NeblixVPN používa Tor na šifrovanie vášho internetového prenosu a potom ho skryje tým, že skáče po sérii počítačov po celom svete. Tor je slobodný softvér a otvorená sieť, ktorá vám pomáha brániť proti určitému druhu sieťového dohľadu, ktorý ohrozuje osobnú slobodu a súkromie, dôverné obchodné činnosti a vzťahy a štátnu bezpečnosť známu ako dopravná analýza.</string>
     <string name="menu_settings">Nastavenia</string>
     <string name="menu_log">Denník</string>
     <string name="menu_about">O Programe</string>
@@ -169,8 +169,8 @@
     <string name="direct_connect">Priame pripojenie k sieti Tor</string>
     <string name="pref_detect_root_summary">Varovať pri spustení, ak sú na tomto zariadení zapnuté oprávnenia root</string>
     <string name="pref_detect_root_title">Rozpoznanie root</string>
-    <string name="status_starting_up">Orbot štartuje…</string>
+    <string name="status_starting_up">NeblixVPN štartuje…</string>
     <string name="status_activated">Pripojený do Tor siete</string>
-    <string name="status_disabled">Orbot je deaktivovaný</string>
+    <string name="status_disabled">NeblixVPN je deaktivovaný</string>
     <string name="set_transport">Nastaviť transport</string>
 </resources>

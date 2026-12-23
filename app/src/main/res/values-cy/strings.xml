@@ -31,7 +31,7 @@
     <string name="menu_more">Mwy</string>
     <string name="next">Nesaf</string>
     <string name="enable">Galluogi</string>
-    <string name="app_description">Mae Orbot yn ap dirprwy rhad ac am ddim sy\'n grymuso apiau eraill i ddefnyddio\'r rhyngrwyd yn fwy diogel. Mae Orbot yn defnyddio Tor i amgryptio eich traffig Rhyngrwyd ac yna\'n ei guddio trwy bownsio trwy gyfres o gyfrifiaduron ledled y byd. Mae Tor yn feddalwedd am ddim ac yn rhwydwaith agored sy\'n eich helpu i amddiffyn yn erbyn math o wyliadwriaeth rhwydwaith sy\'n bygwth rhyddid personol a phreifatrwydd, gweithgareddau busnes cyfrinachol a pherthnasoedd, a diogelwch y wladwriaeth a elwir yn ddadansoddiad traffig.</string>
+    <string name="app_description">Mae NeblixVPN yn ap dirprwy rhad ac am ddim sy\'n grymuso apiau eraill i ddefnyddio\'r rhyngrwyd yn fwy diogel. Mae NeblixVPN yn defnyddio Tor i amgryptio eich traffig Rhyngrwyd ac yna\'n ei guddio trwy bownsio trwy gyfres o gyfrifiaduron ledled y byd. Mae Tor yn feddalwedd am ddim ac yn rhwydwaith agored sy\'n eich helpu i amddiffyn yn erbyn math o wyliadwriaeth rhwydwaith sy\'n bygwth rhyddid personol a phreifatrwydd, gweithgareddau busnes cyfrinachol a pherthnasoedd, a diogelwch y wladwriaeth a elwir yn ddadansoddiad traffig.</string>
     <string name="pref_proxy_host_summary">Enw gwesteiwr Gweinydd Dirprwy</string>
     <string name="pref_proxy_port_summary">Porth Gweinydd dirprwyol</string>
     <string name="pref_proxy_port_title">Porthladd Procsi Allan</string>
@@ -133,7 +133,7 @@
     <string name="backup_restored">Copi wrth gefn wedi\'i adfer</string>
     <string name="v3_onion">Parth .onion</string>
     <string name="v3_key_hash">x25519 Allwedd Breifat yn Sylfaen32</string>
-    <string name="status_starting_up">Mae Orbot yn cychwyn…</string>
+    <string name="status_starting_up">Mae NeblixVPN yn cychwyn…</string>
     <string name="status_activated">Wedi cysylltu â rhwydwaith Tor</string>
     <string name="set_transport">Gosod Trafnidiaeth</string>
 </resources>

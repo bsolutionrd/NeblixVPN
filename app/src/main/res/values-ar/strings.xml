@@ -211,8 +211,8 @@
     <string name="kindness_mode_is_running">وضع اللطف قيد التشغيل</string>
     <string name="kindness_mode_active_message" formatted="true">لقد ساعدت %1$d شخصًا في تجاوز الرقابة</string>
     <string name="kindness_mode_disabled_power">صلّ جهازك بالطاقة لمساعدة الناس على تجاوز الرقابة</string>
-    <string name="request_notification_permission">الرجاء تفعيل الإشعارات لتطبيق Orbot</string>
-    <string name="request_notification_permission_msg">بدون تشغيل الإشعارات، لا يمكن لـ Orbot العمل كشبكة Tor VPN أو استخدام وضع اللطف.\n\nعند التفعيل، نعرض إشعارًا واحدًا فقط عندما يكون Orbot قيد التشغيل.</string>
+    <string name="request_notification_permission">الرجاء تفعيل الإشعارات لتطبيق NeblixVPN</string>
+    <string name="request_notification_permission_msg">بدون تشغيل الإشعارات، لا يمكن لـ NeblixVPN العمل كشبكة Tor VPN أو استخدام وضع اللطف.\n\nعند التفعيل، نعرض إشعارًا واحدًا فقط عندما يكون NeblixVPN قيد التشغيل.</string>
     <string name="open_settings">افتح الإعدادات</string>
     <string name="kindness_mode_disabled">وضع اللطف معطّل</string>
     <string name="kindness_mode_starting">يبدأ…</string>
@@ -224,10 +224,10 @@
     <string name="added_bridges_from_qr">إضافة %1$d من الجسور عبر رمز QR</string>
     <string name="invalid_bridge_qr_code">رمز QR للجسر غير صالح</string>
     <string name="you_already_have_these_bridges">لقد أضفت بالفعل الجسور في رمز QR هذا</string>
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="open_orbot_to_connect_to_tor">افتح Orbot للاتصال بِتور</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="open_orbot_to_connect_to_tor">افتح NeblixVPN للاتصال بِتور</string>
     <string name="connect_to_tor">اتصل بِتور</string>
-    <string name="orbot_config_invalid">تضبيط Orbot غير صالح</string>
+    <string name="orbot_config_invalid">تضبيط NeblixVPN غير صالح</string>
     <string name="kibibyte_per_second">ك.بايت/ث</string>
     <string name="mebibyte_per_second">م.بايت/ث</string>
     <string name="snowflake_proxy_client_connected_msg">ساعد وضع اللطف (Kindness Mode) الخاص بـ %1$s شخصًا ما على تجاوز الرقابة %2$s</string>
@@ -246,7 +246,7 @@
     <string name="my_country_optional">بلدي (اختياري)</string>
     <string name="limit_dns_tunnel_use">الحد من استخدام نفق DNS</string>
     <string name="dns_tunnel_usage_description">تعطي أنفاق DNS الأولوية للوصول على حساب السرعة وقد تبدو بطيئة. نوصي بتفعيلها فقط للتطبيقات الضرورية. لا يُنصح باستخدامها لبث الفيديو.</string>
-    <string name="unable_to_start_orbot_vpn_title">تعذر بدء تشغيل Orbot VPN</string>
+    <string name="unable_to_start_orbot_vpn_title">تعذر بدء تشغيل NeblixVPN VPN</string>
     <string name="open_vpn_settings">افتح إعدادات VPN على أندرويد</string>
     <string name="search_for_apps">ابحث عن تطبيقات</string>
     <string name="apps_updated_msg">حُدثت التطبيقات</string>
@@ -270,9 +270,9 @@
     <string name="status_onehop_create">يوصل إلى دليل شبكة تور</string>
     <string name="status_enough_dirinfo">حمّل دليل شبكة تور</string>
     <string name="country_clear">أزِل البلد</string>
-    <string name="unable_to_start_legacy_vpn_error_msg">هناك ملف تعريف VPN مخصص تم إعداده ليكون \"دائم التفعيل\". يُرجى تعطيله قبل تشغيل Orbot.</string>
-    <string name="unable_to_start_other_vpn_app_error_msg">ضُبط تطبيق %1$s ليكون VPN \"دائم التفعيل\". يُرجى تعطيله قبل تشغيل Orbot.</string>
-    <string name="unable_to_start_unknown_reason_error_msg">رُفض إذن الـ VPN أو أن هناك تطبيق VPN آخر لديه ميزة \"VPN دائم التفعيل\" مفعلة. يمكنك تجاهل هذا التنبيه وإعادة الاتصال إذا كنت قد خرجت من نافذة طلب الـ VPN السابقة عن طريق الخطأ. بالنسبة للمستخدمين التقنيين، يمكنكم استخدام تطبيق VPN آخر واستخدام Tor كوسيط SOCKS عن طريق تفعيل \"وضع المستخدم المتقدم\" في Orbot.</string>
+    <string name="unable_to_start_legacy_vpn_error_msg">هناك ملف تعريف VPN مخصص تم إعداده ليكون \"دائم التفعيل\". يُرجى تعطيله قبل تشغيل NeblixVPN.</string>
+    <string name="unable_to_start_other_vpn_app_error_msg">ضُبط تطبيق %1$s ليكون VPN \"دائم التفعيل\". يُرجى تعطيله قبل تشغيل NeblixVPN.</string>
+    <string name="unable_to_start_unknown_reason_error_msg">رُفض إذن الـ VPN أو أن هناك تطبيق VPN آخر لديه ميزة \"VPN دائم التفعيل\" مفعلة. يمكنك تجاهل هذا التنبيه وإعادة الاتصال إذا كنت قد خرجت من نافذة طلب الـ VPN السابقة عن طريق الخطأ. بالنسبة للمستخدمين التقنيين، يمكنكم استخدام تطبيق VPN آخر واستخدام Tor كوسيط SOCKS عن طريق تفعيل \"وضع المستخدم المتقدم\" في NeblixVPN.</string>
     <string name="battery_optimization_title">عطّل تحسينات البطارية</string>
     <string name="battery_optimization_pref_msg">إعداد لبعض المستخدمين الذين يشكون في أن أجهزتهم تنهي عمل تطبيق Orbot قبل الأوان أثناء تشغيله في الخلفية.</string>
     <string name="battery_optimization_dialog_msg">قد تقوم بعض أجهزة أندرويد بإغلاق تطبيق Orbot أثناء تشغيله في الخلفية. بالنسبة لمعظم المستخدمين الذين يرغبون في التأكد من بقاء Orbot متصلاً وقيد التشغيل، يكفي ضبط Orbot ليعمل كـ \"VPN دائم التفعيل\" في إعدادات النظام. ومع ذلك، لا يزال بإمكانك المضي قدمًا لمنع جهازك من إجراء أي تحسينات للبطارية على Orbot إذا شعرت أن ذلك ضروريًا.</string>

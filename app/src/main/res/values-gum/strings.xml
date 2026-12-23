@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
   <string name="app_name">NeblixVPN</string>
-    <string name="app_description">Orbotpe chi anwei kɵmɵn ikpape internetyu mentra kenamarmɵ chine maramtik kɵn. Orbotpe, internet yu wammeran mentra lasrpitsɵsrkɵmɵntrappe Tor teik tɵka wetɵ ashmɵntrai isua marik kɵn, trek chippe chi wam merane esekawa ampumai imai purep ipik kɵn pɵrashmerayu ik pirau mupa kuin pɵrap. Torpe kan software kɵn mayaelai chi anwei kɵmɵ, incha chu puisrɵ, kape chu pasriksrɵpe, wam kerilan mu kɵpen wampikelɵ wetɵ ashmɵntrai purukupik kɵn, trek tɵwai chutɵ kucha maya misakwan aship pasrapik Estado teik wan purukupik kɵn, kan \"analisis de tráfico\" teik tɵka.</string>
+    <string name="app_description">NeblixVPNpe chi anwei kɵmɵn ikpape internetyu mentra kenamarmɵ chine maramtik kɵn. NeblixVPNpe, internet yu wammeran mentra lasrpitsɵsrkɵmɵntrappe Tor teik tɵka wetɵ ashmɵntrai isua marik kɵn, trek chippe chi wam merane esekawa ampumai imai purep ipik kɵn pɵrashmerayu ik pirau mupa kuin pɵrap. Torpe kan software kɵn mayaelai chi anwei kɵmɵ, incha chu puisrɵ, kape chu pasriksrɵpe, wam kerilan mu kɵpen wampikelɵ wetɵ ashmɵntrai purukupik kɵn, trek tɵwai chutɵ kucha maya misakwan aship pasrapik Estado teik wan purukupik kɵn, kan \"analisis de tráfico\" teik tɵka.</string>
     <string name="menu_settings">Tamaramtelɵ</string>
     <string name="menu_log">Munchi keeramik</string>
     <string name="menu_about">Ikwan wamɵrɵsrɵpik</string>
@@ -145,12 +145,12 @@
     <string name="apps_other_apps">Katɵkan Maram purukupelɵ tamara pɵnsreiklɵ</string>
 
 
-    <string name="orbot_vpn">Orbot VPN</string>
-    <string name="status_starting_up">Orbotpe pɵlpasrɵp pasran&#8230;</string>
+    <string name="orbot_vpn">NeblixVPN</string>
+    <string name="status_starting_up">NeblixVPNpe pɵlpasrɵp pasran&#8230;</string>
     <string name="status_activated">Toryu kelicha pasrik</string>
-    <string name="status_disabled">Orbotpe kuetsik pasran</string>
-    <string name="open_orbot_to_connect_to_tor">Orbotwan kur Toryu kelichap</string>
-    <string name="status_shutting_down">Orbotpe kasrɵp pasran</string>
+    <string name="status_disabled">NeblixVPNpe kuetsik pasran</string>
+    <string name="open_orbot_to_connect_to_tor">NeblixVPNwan kur Toryu kelichap</string>
+    <string name="status_shutting_down">NeblixVPNpe kasrɵp pasran</string>
     <string name="connect_to_tor">Tor yu kelitsik pasran</string>
     <string name="orbot_config_invalid">Orborwan tamartrentikpe kalɵ kɵn</string>
 

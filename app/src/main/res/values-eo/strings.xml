@@ -51,9 +51,9 @@
     <string name="confirm">Konfirmi</string>
     <string name="menu_new_identity">Nova idento</string>
     <string name="version">Versio:</string>
-    <string name="status_starting_up">Orbot ŝaltiĝas…</string>
+    <string name="status_starting_up">NeblixVPN ŝaltiĝas…</string>
     <string name="status_activated">Konektita al Tor-reto</string>
-    <string name="status_disabled">Orbot estas malaktivigita</string>
+    <string name="status_disabled">NeblixVPN estas malaktivigita</string>
     <string name="couldn_t_start_tor_process_">Tor-procedo ne sukcesis stariĝi:</string>
     <string name="unable_to_start_tor">Ne eblas startigi Tor:</string>
     <string name="set_transport">Agordi Transporton</string>
